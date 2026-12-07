@@ -9,13 +9,19 @@ docs it links), then make your choice and record a one-line justification in `CH
 
 ## Decision → reading map
 
-| When you're deciding…                                                          | Read                                                                                                                   |
+| **Design tokens** (colours, shadows, sizes, radii) | [Emotion — Theming](https://emotion.sh/docs/theming) · [MDN — CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties) |
+| **Styling approach** (CSS-in-JS vs other options) | [Emotion — Introduction](https://emotion.sh/docs/introduction) |
+| **Path aliases** | [Vite — resolve.alias](https://vite.dev/config/shared-options#resolve-alias) · [TypeScript — paths](https://www.typescriptlang.org/tsconfig/#paths) | |
 | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| **State tool** for the saved-locations collection (`useState` vs `useReducer`) | `hooks.md` → _Basic Hooks_ (`useState`) and _Advanced Hooks_ (`useReducer`)                                            |
-| **Data fetching & cleanup** (search + per-item refetch)                        | `hooks.md` → _Basic Hooks_ (`useEffect`)                                                                               |
-| **Extracting a custom hook** (e.g. `useLocalStorage`)                          | `hooks.md` → _Custom Hooks_                                                                                            |
-| **Error Boundary** design (where it sits, fallback, recovery)                  | [React — Error Boundary](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary) |
-| **Testing strategy** (what to test, how to mock the network)                   | [Vitest](https://vitest.dev/) · [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) |
+| **State tool** for the saved-locations collection (`useState` vs `useReducer`) | `hooks.md` → _Basic Hooks_ (`useState`) and _Advanced Hooks_ (`useReducer`) |
+| **Data fetching & cleanup** (search + per-item refetch) | `hooks.md` → _Basic Hooks_ (`useEffect`) |
+| **Extracting a custom hook** (e.g. `useLocalStorage`) | `hooks.md` → _Custom Hooks_ |
+| **Error Boundary** design (where it sits, fallback, recovery) | [React — Error Boundary](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary) |
+| **Testing strategy** (what to test, how to mock the network) | [Vitest](https://vitest.dev/) · [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) |
+| **Testing strategy** (what to test, how to mock the network) | [Vitest](https://vitest.dev/) · [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) |
+| **Design tokens** (colours, shadows, sizes, radii) | [Emotion — Theming](https://emotion.sh/docs/theming) · [MDN — CSS custom properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties) |
+| **Styling approach** (CSS-in-JS) | [Emotion — Introduction](https://emotion.sh/docs/introduction) |
+| **Path aliases** | [Vite — resolve.alias](https://vite.dev/config/shared-options#resolve-alias) · [TypeScript — paths](https://www.typescriptlang.org/tsconfig/#paths) |
 
 > The feature requirements themselves live in `TASK.md`. This folder is for the **background reading** that
 > helps you make the task's decisions yourself.
