@@ -122,3 +122,11 @@
 - **Decision & justification:** (b). Student's reason: extra features not shown in the task cost time and do not affect the grade.
 - **Concepts explained:** None this step.
 - **TODO:** None.
+
+## 2026-12-08 — Layer folders and path aliases
+
+- **Did:** Added base layer folders with stub files and index.ts re-exports; switched imports to path aliases (`@constants` in vite.config.ts and tsconfig.json). pnpm lint, format, test, build pass.
+- **Options considered:** Commit message variants: (1) `feat(phase-2): add layer folders and path aliases`, (2) `refactor(phase-2): move imports to path aliases`, (3) `build(phase-2): add path aliases for constants`. Student wrote her own: `refactor(phase-2): move imports to path aliases, add base folder`.
+- **Decision & justification:** Commit message `refactor(phase-2): move imports to path aliases, add base folder`. Reason for the alias change, in the student's words: "more clean and readable import; moving an import to another file causes no problems". Reason for the `refactor` type: not given, justification still owed.
+- **Concepts explained:** path aliases; index.ts re-exports.
+- **TODO:** none for this step.
