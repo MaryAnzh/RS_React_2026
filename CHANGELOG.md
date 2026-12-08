@@ -101,3 +101,24 @@
 - **TODO:** Write the script and the hook (Phase 2, first item).
 
 > **2026-12-08 — Note:** Justification added to "Commit-msg check: own script, no new dependency". Student's reason: "Simpler option; no new dependencies needed." Justification no longer owed.
+
+## 2026-12-08 — Commit-msg check: rule details
+
+- **Did:** Fixed the rule details for the commit-msg check before writing the script. No code changed yet.
+- **Options considered:** Open edge cases: (1) auto-generated messages (merge, revert); (2) breaking-change marker `!`; (3) hotfix scope; (4) subject format; (5) body and trailers. Criteria: whether git or a person writes the message, whether a script can check it, what PLAN.md already says.
+- **Decision & justification:**
+  1. Merge and revert messages: pass without checks. Student's reason: so the commit stays visibly system-generated.
+  2. Breaking-change marker `!`: rejected. Student's reason: not needed.
+  3. Hotfix scope: kept as PLAN.md says (`hotfix: <text>`, no scope). `hotfix(phase-2)` is rejected.
+  4. Format: `<type>` from the PLAN.md list, `(phase-N)` required for phase work, N any integer, colon and space, free text. Student's reason: the format is already fixed in PLAN.md.
+  5. Body and trailers: not checked by the script. Student's reason: not needed.
+- **Concepts explained:** None this step.
+- **TODO:** Decide whether an empty text after `: ` is valid. Write the script and the Husky commit-msg hook.
+
+## 2026-12-08 — Commit-msg check removed from Phase 2
+
+- **Did:** Removed the commit-msg check item from Phase 2 in docs/PLAN.md (edited by the student). No code changed in this step.
+- **Options considered:** (a) keep the commit-msg check as a Phase 2 item; (b) remove it. Criteria: whether the requirement is in docs/TASK.md, time cost, effect on the grade. Reading: docs/TASK.md, Feature 1.
+- **Decision & justification:** (b). Student's reason: extra features not shown in the task cost time and do not affect the grade.
+- **Concepts explained:** None this step.
+- **TODO:** None.

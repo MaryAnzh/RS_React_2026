@@ -24,7 +24,6 @@ How to use this file:
 
 ## Phase 2 — Foundations (Feature 1, 5 pts, plus our architecture choices)
 
-- [ ] Commit-msg check: a Husky `commit-msg` hook rejects messages that do not follow the rule in "How to use this file"
 - [ ] Decision logged: remaining layers (`utils`, `api`, `state`, `layout`, `pages`)
 - [ ] Decision logged: which layers get path aliases
 - [ ] Aliases set in `vite.config.ts` and `tsconfig.json`
@@ -111,3 +110,6 @@ How to use this file:
 - [ ] App deployed; live link ready
 - [ ] `CHANGELOG.md` reviewed: every decision has a justification, or is marked Declined or Deferred
 - [ ] PR opened into `functional-components` (not `main`), with the live link in the description
+
+Tokens diary:
+8.12 - 128
