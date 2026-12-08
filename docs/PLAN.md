@@ -5,30 +5,34 @@ How to use this file:
 - `[ ]` = not done, `[x]` = done.
 - Tick an item only after the decision it depends on is logged in `CHANGELOG.md`.
 - Points come from `docs/TASK.md`.
+- On Windows, if `pnpm` is not on PATH, run scripts as `corepack pnpm <script>`.
 
 ## Phase 1 — Harness (coaching setup)
 
-- [ ] CLAUDE.md §12 added
-- [ ] Mirrors regenerated with `pnpm instructions:sync`
-- [ ] Harness check passes with `pnpm verify:harness`
-- [ ] Custom agent may edit only `CHANGELOG.md`
+- [x] CLAUDE.md §12 added
+- [x] Mirrors regenerated with `pnpm instructions:sync`
+- [x] Harness check passes with `pnpm verify:harness`
+- [x] Custom agent edits only `CHANGELOG.md`
+- [x] Working branch `functional-components_Maryanzh` created from `functional-components`
+- [x] `pnpm lint` passes
+- [x] `pnpm format` passes (`docs/PLAN.md` saved with LF line endings)
+- [ ] Decision logged: branch name kept as `functional-components_Maryanzh`
 
-## Phase 2 — Foundations (Feature 1, 5 pts)
+## Phase 2 — Foundations (Feature 1, 5 pts, plus our architecture choices)
 
 - [ ] Template check: `pnpm lint`, `pnpm format`, `pnpm test`, `pnpm build` pass
 - [ ] Husky pre-commit runs lint and format
+- [ ] Decision logged: remaining layers (`utils`, `api`, `state`, `layout`, `pages`)
 - [ ] Decision logged: which layers get path aliases
 - [ ] Aliases set in `vite.config.ts` and `tsconfig.json`
-- [ ] Decision logged: styling (Emotion); `@emotion/react` installed
+- [ ] Decision logged: styling (Emotion), with justification
+- [ ] `@emotion/react` installed
 - [ ] Decision logged: design token split and `:root` file location
 - [ ] Tokens created: `:root` CSS variables, typed TS object in `src/constants/`
 - [ ] Layer folders created as in CLAUDE.md §10
+- [ ] Components decomposed as in TASK (Technical Requirement 3): `SearchBar`, `WeatherCard`, `SavedLocations`
 
 ## Phase 3 — Features
-
-Decision before Feature 3:
-
-- [ ] Decision logged: state tool for the saved-locations collection (`useState` vs `useReducer`)
 
 ### Feature 2 — Layout, search input & units selector (10 pts)
 
@@ -39,14 +43,17 @@ Decision before Feature 3:
 
 ### Feature 3 — Fetch, loading & error (15 pts)
 
+- [ ] Decision logged: how imperial temperature is stored in `weather` (the field is named `tempC`)
 - [ ] Fetch current weather for the entered city in the selected units
 - [ ] Loading indicator shown while fetching, hidden when done
-- [ ] Human-readable error message; console stays clean
+- [ ] Human-readable error message; no console errors from failed requests
 - [ ] Tests: loading and error UI, network mocked
 
 ### Feature 4 — Saved-locations list (15 pts)
 
+- [ ] Decision logged: state tool for the saved-locations collection (`useState` vs `useReducer`)
 - [ ] Data shape matches `SavedLocation` from TASK.md
+- [ ] Each saved item stores the `units` chosen at search time
 - [ ] Add the current result to the saved list
 - [ ] Remove an item
 - [ ] Refetch each item individually
@@ -56,12 +63,14 @@ Decision before Feature 3:
 ### Feature 5 — Persistence via `useLocalStorage` (10 pts)
 
 - [ ] Decision logged: what belongs in the custom hook vs inline
+- [ ] Decision logged: what is persisted (for example, not a `loading` status)
 - [ ] `useLocalStorage` implemented as a reusable hook
 - [ ] Saved locations survive a reload
 - [ ] Tests: hook behaviour
 
 ### Feature 6 — Data fetching via `useEffect` (10 pts)
 
+- [ ] Decision logged: how submit triggers the `useEffect` fetch
 - [ ] Decision logged: stale-response handling (abort or ignore)
 - [ ] Search and per-item refetch run through `useEffect`
 - [ ] Cleanup: no state updates after unmount, no duplicate requests
@@ -70,6 +79,7 @@ Decision before Feature 3:
 ### Feature 7 — Error Boundary (15 pts)
 
 - [ ] Decision logged: boundary placement, fallback, recovery
+- [ ] Decision logged: what the boundary logs and where
 - [ ] Class-based `ErrorBoundary` (the only class component)
 - [ ] Fallback UI shown when a child throws
 - [ ] Test button triggers an error; the error is logged
@@ -77,15 +87,19 @@ Decision before Feature 3:
 
 ### Feature 8 — Unit tests (20 pts)
 
+- [ ] Decision logged: how to mock the network (`vi.mock` or MSW)
 - [ ] Decision logged: test strategy
-- [ ] Vitest + RTL tests for components, the hook, and the update logic
+- [ ] Vitest + RTL tests for components, the custom hook, and the reducer (if `useReducer` is chosen)
 - [ ] All external calls mocked; no real network
 - [ ] Coverage: statements ≥80%, branch/function/line ≥50% (`pnpm coverage`)
 
 ## Phase 4 — Delivery
 
-- [ ] `pnpm lint`, `pnpm format`, `pnpm coverage`, `pnpm build` pass
+- [ ] Decision logged: deploy target
+- [ ] No component libraries; no class components except `ErrorBoundary`; no direct DOM manipulation
 - [ ] No `any`, no `ts-ignore`
+- [ ] No console errors during normal use
+- [ ] `pnpm lint`, `pnpm format`, `pnpm coverage`, `pnpm build` pass
 - [ ] App deployed; live link ready
 - [ ] `CHANGELOG.md` reviewed: every decision has a justification, or is marked Declined or Deferred
 - [ ] PR opened into `functional-components` (not `main`), with the live link in the description

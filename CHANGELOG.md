@@ -47,3 +47,21 @@
 - **Decision & justification:** (b). Student's reason: "чеклист четкого выполнения задания по пунктам" (a clear checklist for doing the task point by point).
 - **Concepts explained:** Difference between the course spec (fixed text) and the working plan (status, changes over time).
 - **TODO:** Keep `docs/PLAN.md` ticked as phases complete. Each phase is worked in its own chat session.
+
+## 2026-12-07 — Local tooling: running pnpm via Corepack
+
+- **Did:** Installed dependencies with `corepack pnpm install` (pnpm 12.4.1 from `packageManager`). Husky hooks installed via `prepare`. `corepack pnpm instructions:sync` regenerated the mirrors, and `corepack pnpm verify:harness` passed. `corepack pnpm lint` passed with 0 errors.
+- **Options considered:** (a) repair the global pnpm shim with `corepack enable` (may need admin rights); (b) `npm i -g pnpm@12.4.1`; (c) run pnpm through `corepack pnpm` without changing the system. Criteria: admin rights, the same pnpm version for everyone, number of commands to type. Reading: [pnpm — Installation](https://pnpm.io/installation) · [Node — Corepack](https://nodejs.org/api/corepack.html).
+- **Decision & justification:** Declined by student — chose (c), justification still owed.
+- **Concepts explained:** Corepack reads `packageManager` in `package.json` and runs the pinned pnpm version. `npm install` is blocked by the `preinstall` script (`only-allow pnpm`).
+- **TODO:** Hooks were installed after commit `adfc716`, so that commit did not pass through pre-commit. `corepack pnpm format` reports a formatting issue in `docs/PLAN.md`; fix it, then re-run `format`.
+
+## 2026-12-08 — Feature specs: none, PLAN.md is the checklist
+
+- **Did:** Decided where feature specs live. No separate spec files; feature details stay in `docs/PLAN.md`.
+- **Options considered:** (a) no separate specs, feature details in PLAN.md checklists; (b) `docs/spec/`, one file per feature; (c) specs in the PR description or this log. Criteria: duplication with `docs/TASK.md`, cost of keeping several files in sync, visibility for the reviewer. Reading: `docs/TASK.md` (Feature 1–8), `docs/PLAN.md`.
+- **Decision & justification:** (a). PLAN.md already covers the feature details, and it is the checklist.
+- **Concepts explained:** None this step.
+- **TODO:** Remove the "Spec written" item from Phase 3 in PLAN.md if it is still there.
+
+> **2026-12-08 — Note:** TODO "Spec written" is closed: there is no such item in docs/PLAN.md, nothing to remove.
