@@ -149,3 +149,11 @@
   3. `variables.css` on `:root`: for variables in the root (student's words).
 - **Concepts explained:** None this step.
 - **TODO:** Justification for the styles folder. Typed TS object for sizes and radii in `src/constants/` (not created yet).
+
+## 2026-12-09 — Theme switching via data-theme attribute
+
+- **Did:** Added theme tokens on `:root` for the dark theme and under `[data-theme="light"]` for the light theme in `src/styles/variable.css`.
+- **Options considered:** None recorded by the student.
+- **Decision & justification:** The theme is switched through the `data-theme` attribute, with tokens as CSS variables. Student's reason: CSS variables are lighter and the theme switches faster.
+- **Concepts explained:** None this step.
+- **TODO:** Add state in `App.tsx` for switching the theme.
