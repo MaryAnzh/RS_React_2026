@@ -20,6 +20,7 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

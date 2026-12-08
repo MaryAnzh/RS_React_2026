@@ -130,3 +130,22 @@
 - **Decision & justification:** Commit message `refactor(phase-2): move imports to path aliases, add base folder`. Reason for the alias change, in the student's words: "more clean and readable import; moving an import to another file causes no problems". Reason for the `refactor` type: not given, justification still owed.
 - **Concepts explained:** path aliases; index.ts re-exports.
 - **TODO:** none for this step.
+
+## 2026-12-08 — Styling justification: Emotion
+
+- **Did:** No code changed. Added the student's justification for the styling decision logged earlier.
+- **Options considered:** See the earlier styling entry in this log.
+- **Decision & justification:** Emotion (CSS-in-JS). Student's reason: CSS-in-JS lets JavaScript be embedded in CSS, which simplifies working with styles and typing values. Known trade-off named by the student: Next.js would not load styles from the server; to be considered later if the project moves to Next.js.
+- **Concepts explained:** None this step.
+- **TODO:** Install `@emotion/react` (Phase 2 in docs/PLAN.md).
+
+## 2026-12-08 — Styling setup: Emotion, styles folder, normalize, root variables
+
+- **Did:** Installed `@emotion/react`. Added `src/styles/` with a normalize file and `variables.css` (CSS custom properties on `:root`).
+- **Options considered:** None recorded by the student.
+- **Decision & justification:**
+  1. Styles folder: Declined by student, no reason given. Justification still owed.
+  2. Normalize file: to reset browser styles (student's words).
+  3. `variables.css` on `:root`: for variables in the root (student's words).
+- **Concepts explained:** None this step.
+- **TODO:** Justification for the styles folder. Typed TS object for sizes and radii in `src/constants/` (not created yet).

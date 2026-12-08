@@ -24,11 +24,11 @@ How to use this file:
 
 ## Phase 2 — Foundations (Feature 1, 5 pts, plus our architecture choices)
 
-- [ ] Decision logged: remaining layers (`utils`, `api`, `state`, `layout`, `pages`)
-- [ ] Decision logged: which layers get path aliases
-- [ ] Aliases set in `vite.config.ts` and `tsconfig.json`
-- [ ] Decision logged: styling (Emotion), with justification
-- [ ] `@emotion/react` installed
+- [x] Decision logged: remaining layers (`utils`, `api`, `state`, `constants`, `pages`)
+- [x] Decision logged: which layers get path aliases
+- [x] Aliases set in `vite.config.ts` and `tsconfig.json`
+- [x] Decision logged: styling (Emotion), with justification
+- [x] `@emotion/react` installed
 - [ ] Decision logged: design token split and `:root` file location
 - [ ] Tokens created: `:root` CSS variables, typed TS object in `src/constants/`
 - [x] Favicon placeholder: `src/assets/svg/favicon.svg` linked in `index.html`, no 404
