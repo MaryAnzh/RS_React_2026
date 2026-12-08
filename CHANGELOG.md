@@ -65,3 +65,39 @@
 - **TODO:** Remove the "Spec written" item from Phase 3 in PLAN.md if it is still there.
 
 > **2026-12-08 — Note:** TODO "Spec written" is closed: there is no such item in docs/PLAN.md, nothing to remove.
+
+## 2026-12-08 — Branch naming: lowercase
+
+- **Did:** Renamed the working branch to `functional-components_maryanzh` (lowercase user part) and pushed it to origin.
+- **Options considered:** (a) keep `functional-components_Maryanzh`; (b) lowercase `functional-components_maryanzh`. Criteria: consistency of names across case-sensitive and case-insensitive systems.
+- **Decision & justification:** (b). Student's reason: "Lowercase is the best practice for branch names, so there are no problems with case-sensitive and case-insensitive systems."
+- **Concepts explained:** None this step.
+- **TODO:** Check whether `functional-components_Maryanzh` was ever pushed to origin; if so, delete the remote copy.
+
+> **2026-12-08 — Note:** TODO closed: `functional-components_Maryanzh` was never pushed to origin; only `functional-components_maryanzh` exists on the remote.
+
+## 2026-12-08 — Favicon: placeholder now, final SVG with the palette
+
+- **Did:** Added a placeholder `src/assets/svg/favicon.svg` and linked it in `index.html` to remove the 404 for `/favicon.ico`. The final SVG replaces it once the colour tokens exist.
+- **Options considered:** (a) favicon file; (b) empty inline icon `data:,` in `index.html`; (c) leave until Phase 4. Criteria: whether the icon is part of the product, the cost of changing the template, when the console check runs. Reading: [MDN — Favicon](https://developer.mozilla.org/en-US/docs/Glossary/Favicon).
+- **Decision & justification:** (a). Student's reason: "Better to fix it right away: placeholder now, final SVG when the site colour palette is added."
+- **Concepts explained:** None this step.
+- **TODO:** Replace the placeholder with the final SVG built from the palette tokens. Commit as `hotfix: ...`.
+
+## 2026-12-08 — Commit message convention
+
+- **Did:** Agreed the commit format. Work inside a phase: `<type>(phase-N): <text>`. Work outside phases (errors between phases or affecting several phases): `hotfix: <text>`, no scope. Types: the standard list from the RS School guidelines. Commit messages are in English. The rule goes in docs/PLAN.md ("How to use this file"); the reasoning goes in this log.
+- **Options considered:** (a) rule only in CHANGELOG; (b) rule in the "How to use this file" section of docs/PLAN.md. Criteria: where a reviewer looks, duplication between files, keeping the harness files unchanged. Reading: the RS School commit guidelines.
+- **Decision & justification:** (a) and (b) together. Types: the standard ones, as in the RS School rules. Hotfix: "Errors between phases, or affecting several phases, are hotfixes; that is why the name fits."
+- **Concepts explained:** Conventional commit types. The message check belongs in a `commit-msg` hook, because `pre-commit` runs before the message is written.
+- **TODO:** Commit body: no justification in the message (student's choice; reason not given, justification owed). Commit-msg check in Phase 2: implementation choice still open.
+
+## 2026-12-08 — Commit-msg check: own script, no new dependency
+
+- **Did:** Chose how the commit message check is built, for the first Phase 2 item. No code changed yet.
+- **Options considered:** (a) commitlint with a config that allows `hotfix` and `phase-N`; (b) a short script in `scripts/` with a regex check, called from a Husky `commit-msg` hook. Criteria: new dependencies (manifest change), how the custom `hotfix` type and `phase-N` scope are expressed, maintenance cost. Reading: [commitlint](https://commitlint.js.org/), [Husky — Git hooks](https://typicode.github.io/husky/).
+- **Decision & justification:** (b). Declined by student — no reason given; justification still owed.
+- **Concepts explained:** None this step.
+- **TODO:** Write the script and the hook (Phase 2, first item).
+
+> **2026-12-08 — Note:** Justification added to "Commit-msg check: own script, no new dependency". Student's reason: "Simpler option; no new dependencies needed." Justification no longer owed.

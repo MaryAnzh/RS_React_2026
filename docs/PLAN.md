@@ -6,6 +6,10 @@ How to use this file:
 - Tick an item only after the decision it depends on is logged in `CHANGELOG.md`.
 - Points come from `docs/TASK.md`.
 - On Windows, if `pnpm` is not on PATH, run scripts as `corepack pnpm <script>`.
+- Commit message: `<type>(phase-N): <text>` for work inside a phase, for example `feat(phase-2): add design tokens`.
+- Work outside phases (errors between phases or affecting several phases): `hotfix: <text>`, no scope.
+- Types: `feat`, `fix`, `refactor`, `docs`, `style`, `test`, `perf`, `build`, `ci`, `chore`, `revert`, plus `hotfix`.
+- Language: English. The commit body carries no justification; the reasoning is in `CHANGELOG.md`.
 
 ## Phase 1 — Harness (coaching setup)
 
@@ -16,12 +20,11 @@ How to use this file:
 - [x] Working branch `functional-components_Maryanzh` created from `functional-components`
 - [x] `pnpm lint` passes
 - [x] `pnpm format` passes (`docs/PLAN.md` saved with LF line endings)
-- [ ] Decision logged: branch name kept as `functional-components_Maryanzh`
+- [x] Decision logged: branch name lowercase `functional-components_maryanzh` (changed from `_Maryanzh`, see CHANGELOG 2026-12-08)
 
 ## Phase 2 — Foundations (Feature 1, 5 pts, plus our architecture choices)
 
-- [ ] Template check: `pnpm lint`, `pnpm format`, `pnpm test`, `pnpm build` pass
-- [ ] Husky pre-commit runs lint and format
+- [ ] Commit-msg check: a Husky `commit-msg` hook rejects messages that do not follow the rule in "How to use this file"
 - [ ] Decision logged: remaining layers (`utils`, `api`, `state`, `layout`, `pages`)
 - [ ] Decision logged: which layers get path aliases
 - [ ] Aliases set in `vite.config.ts` and `tsconfig.json`
@@ -29,8 +32,13 @@ How to use this file:
 - [ ] `@emotion/react` installed
 - [ ] Decision logged: design token split and `:root` file location
 - [ ] Tokens created: `:root` CSS variables, typed TS object in `src/constants/`
+- [x] Favicon placeholder: `src/assets/svg/favicon.svg` linked in `index.html`, no 404
+- [ ] Create SVG icons (preview at 16×16 and 64×64) for the favicon and the site logo, using the app colour palette
 - [ ] Layer folders created as in CLAUDE.md §10
 - [ ] Components decomposed as in TASK (Technical Requirement 3): `SearchBar`, `WeatherCard`, `SavedLocations`
+- [ ] Simple UI kit: `Button`, `Icon`, `Typography`, `Input` (more components are added in later phases, only when a feature needs them)
+- [ ] Template check: `pnpm lint`, `pnpm format`, `pnpm test`, `pnpm build` pass
+- [ ] Husky pre-commit runs lint and format
 
 ## Phase 3 — Features
 
