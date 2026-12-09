@@ -29,9 +29,10 @@ How to use this file:
 - [x] Aliases set in `vite.config.ts` and `tsconfig.json`
 - [x] Decision logged: styling (Emotion), with justification
 - [x] `@emotion/react` installed
-- [ ] Decision logged: design token split and `:root` file location
-- [ ] Tokens created: `:root` CSS variables, typed TS object in `src/constants/`
+- [x] Decision logged: design token split and `:root` file location
+- [x] Tokens created: `:root` CSS variables
 - [x] Favicon placeholder: `src/assets/svg/favicon.svg` linked in `index.html`, no 404
+- [x] Create script for UI component
 - [ ] Create SVG icons (preview at 16×16 and 64×64) for the favicon and the site logo, using the app colour palette
 - [ ] Layer folders created as in CLAUDE.md §10
 - [ ] Components decomposed as in TASK (Technical Requirement 3): `SearchBar`, `WeatherCard`, `SavedLocations`
@@ -113,3 +114,4 @@ How to use this file:
 
 Tokens diary:
 8.12 - 128
+9,12 - 216

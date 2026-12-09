@@ -157,3 +157,29 @@
 - **Decision & justification:** The theme is switched through the `data-theme` attribute, with tokens as CSS variables. Student's reason: CSS variables are lighter and the theme switches faster.
 - **Concepts explained:** None this step.
 - **TODO:** Add state in `App.tsx` for switching the theme.
+
+## 2026-12-09 — SVG icons as React components and @assets alias
+
+- **Did:** No code changed yet in this step. Decided how SVG icons are imported; `@assets` alias is set in vite.config.ts and tsconfig.json.
+- **Options considered:** (a) `vite-plugin-svgr` with `?react` imports; (b) plain Vite import as a URL string for `<img src>`. Criteria: whether icons are coloured through the theme tokens, number of icons, new dependency cost.
+- **Decision & justification:**
+  1. SVG import: (a) `vite-plugin-svgr`. Student's reason: "I made tokens for the themes."
+  2. `@assets` alias: set in both config files. Justification still owed.
+- **Concepts explained:** None this step.
+- **TODO:** Install `vite-plugin-svgr` as a dev dependency with pnpm and add it to vite.config.ts; add its type reference in src/vite-env.d.ts. Decide the name of the `@types` alias (possible clash with `@types/*` packages). Write `ICON_PICKER` in src/constants.
+
+## 2026-12-09 — Google Fonts (Roboto, Inter) declared in CSS
+
+- **Did:** added Roboto and Inter from Google Fonts in a separate fonts CSS file.
+- **Options considered:** link in index.html; @import in CSS; @fontsource packages; own @font-face files with local .woff2. Criteria: external requests, new dependencies, where the code lives, font-display, which weights are used. Reading: docs/README.md, MDN @font-face and font-display.
+- **Decision & justification:** Google Fonts declared in CSS. Justification: separation of concerns, so the head is not overloaded, and a separate fonts file is easier to read.
+- **Concepts explained:** none beyond the options above.
+- **TODO:** confirm the font weights used; decide font-family tokens (where they live); decide font-display.
+
+## 2026-12-09 — UI component generator: one generic template
+
+- **Did:** Added `scripts/create-component.mjs` and the `ui:component` script in `package.json`. The script creates a component folder in `src/components/ui/<Name>` with `index.ts`, `Name.tsx`, `styled.ts`, `types.ts`, and an optional `constants.ts`. Marked the "Create script for UI component" item done in `docs/PLAN.md`.
+- **Options considered:** Scope: all UI primitives with one template, or only simple wrappers such as Typography. Parameters: a tag and props type passed to the script, or one template for all. `children`: optional in the template, or separate templates per component. Criteria: how much code each option adds and how easy it is to delete or change later.
+- **Decision & justification:** One generic template for all UI primitives, with no script parameters for tag or props type. Student's reason: it is routine work, the script simplifies it and saves time, and it is cheaper to delete a template than to add one for each component.
+- **Concepts explained:** None this step.
+- **TODO:** Decide `children` (optional, or separate templates); the student's example puts variant constants (for example `View = { heading1: {} }` for Typography) in the styled component; align the naming of the constants file with that example. Fix the usage text in the script (`pnpm component` vs the `ui:component` script name). Decide how the template types the rest props (Button and Input need their own HTML props).

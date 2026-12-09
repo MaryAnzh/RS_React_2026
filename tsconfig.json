@@ -25,14 +25,14 @@
     /* Types available in tests + Vite config */
     "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
     "paths": {
-      "@assets": ["./src/assets"],
-      "@constants": ["./src/constants"],
-      "@types": ["./src/types"],
-      "@utils": ["./src/utils"],
-      "@hooks": ["./src/hooks"],
-      "@styles": ["./src/styles"],
-      "@components": ["./src/components"],
-      "@pages": ["./src/pages"]
+      "~assets/*": ["./src/assets/*"],
+      "~constants": ["./src/constants"],
+      "~types": ["./src/types"],
+      "~utils": ["./src/utils"],
+      "~hooks": ["./src/hooks"],
+      "~styles": ["./src/styles"],
+      "~components": ["./src/components"],
+      "~pages": ["./src/pages"]
     }
   },
   "include": ["src", "vitest.setup.ts", "vite.config.ts"]
