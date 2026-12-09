@@ -17,9 +17,12 @@
     "verify:harness": "node scripts/verify-harness.mjs",
     "instructions:sync": "node scripts/sync-instructions.mjs",
     "prepare": "husky",
-    "preinstall": "npx only-allow pnpm"
+    "preinstall": "npx only-allow pnpm",
+    "ui:component": "node scripts/create-component.mjs"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
@@ -27,6 +30,7 @@
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.7",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.1",
@@ -37,6 +41,7 @@
     "oxlint": "^1.82.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.0",
+    "vite-plugin-svgr": "^5.2.0",
     "vitest": "^5.0.0"
   },
   "engines": {

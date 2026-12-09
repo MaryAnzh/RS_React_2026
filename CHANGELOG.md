@@ -1,1 +1,193 @@
 # Decision log — Weather Dashboard (Task 1)
+
+## 2026-12-07 — Working mode: ask-style, assistant edits only CHANGELOG.md
+
+- **Did:** Agreed how the assistant works in this repo. Advice, examples and drafts go in chat. Files are not edited and checks are not run, except appending to this log after the student confirms the text.
+- **Options considered:** (a) assistant edits all harness files; (b) assistant only drafts, student applies everything; (c) assistant edits only CHANGELOG.md, student applies the rest. Criteria: who writes what the student must defend, review effort, risk of unreviewed changes. Reading: CLAUDE.md §0 (decision gate) and §5 (decision log).
+- **Decision & justification:** (c). Student's reason: "Я предпочитаю режим аск и ты правишь только один файл."
+- **Concepts explained:** Difference between ask mode and agent mode in chat. The custom agent's tool list does not restrict files; the restriction lives in its instructions.
+- **TODO:** Narrow the custom agent's editable files to CHANGELOG.md. Student applies CLAUDE.md §12 and runs `pnpm instructions:sync` and `pnpm verify:harness`.
+
+## 2026-12-07 — Design tokens: split by value type
+
+- **Did:** Chose to split tokens by value type. Colours and shadows go in CSS custom properties on `:root`. Sizes and radii go in a typed TS object under `src/constants/`, used through Emotion.
+- **Options considered:** (a) typed TS object only (readable from CSS-in-JS, not from plain CSS); (b) CSS custom properties only (readable from CSS, not typed); (c) split by value type. Criteria: one source of truth per value, type safety, which styling layer reads each value. Reading: [Emotion — Theming](https://emotion.sh/docs/theming).
+- **Decision & justification:** (c). Declined by student: justification still owed (asked, not given).
+- **Concepts explained:** CSS custom properties vs TS constants. Tokens in CSS carry no penalty under course rules.
+- **TODO:** Decide where the `:root` stylesheet lives. Reconcile the "one place" wording in CLAUDE.md §9 (see §12 draft).
+
+## 2026-12-07 — Styling approach: Emotion
+
+- **Did:** Chose Emotion (CSS-in-JS) for component styles. Course answer: CSS-in-JS is allowed and carries no penalty. Source: https://discord.com/channels/794806036506607647/1391649337313988682/1579504247513550972
+- **Options considered:** Emotion (CSS-in-JS), CSS Modules, plain CSS, SCSS. Criteria: course rules, whether tokens reach the styles, dependency weight, how each component's styles stay together. Reading: [Emotion — Introduction](https://emotion.sh/docs/introduction).
+- **Decision & justification:** Emotion. Declined by student: justification still owed (asked, not given).
+- **Concepts explained:** A component library (MUI, AntD, Chakra) is not the same as a styling library. Emotion is the second kind, so "no component libraries" still applies to UI kits only.
+- **TODO:** Install `@emotion/react` (manifest change, done by the student). Reconcile "plain React + CSS" in CLAUDE.md §6 (see §12 draft).
+
+## 2026-12-07 — Path aliases: enabled
+
+- **Did:** Chose to use path aliases. No code changed yet.
+- **Options considered:** (a) relative imports only; (b) aliases such as `@constants/*` set in both `vite.config.ts` (`resolve.alias`, which Vitest reads) and `tsconfig.json` (`paths`). Criteria: import readability, number of places to keep in sync, how often files move between folders. Reading: [Vite — resolve.alias](https://vite.dev/config/shared-options#resolve-alias), [TypeScript — paths](https://www.typescriptlang.org/tsconfig/#paths).
+- **Decision & justification:** (b). Declined by student: chose "simpler" when asked for a criterion, justification still owed.
+- **Concepts explained:** Aliases must be configured in two places, and Vitest needs the Vite one to resolve them.
+- **TODO:** Decide which layers besides `constants`, `types`, `components/ui` get aliases. Student sets the aliases in `vite.config.ts` and `tsconfig.json`, keeping the existing AI-COACH-RULES block unchanged.
+
+## 2026-12-07 — Import rule enforcement: Oxlint only
+
+- **Did:** No extra tool for import rules. Oxlint stays the only linter. Layer rules are checked in code review against CLAUDE.md §10.
+- **Options considered:** (a) eslint-plugin-boundaries + madge (requires ESLint, not in the template); (b) Oxlint only, with review against CLAUDE.md §10. Criteria: fit with the template, extra dependencies, maintenance cost. Reading: CLAUDE.md §10.
+- **Decision & justification:** (b). Student's reason: "подстраиваемся под проект" (adapt to the project).
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-07 — Plan location: docs/PLAN.md as a phased checklist
+
+- **Did:** Chose to keep the plan in a separate `docs/PLAN.md`, structured as phases with checkboxes. The course spec in `docs/TASK.md` is not edited.
+- **Options considered:** (a) no plan file, progress tracked only in this log; (b) separate `docs/PLAN.md` with a feature-by-feature checklist; (c) plan items written into `docs/TASK.md`. Criteria: course spec stays unchanged, one place for status, detail per feature. Reading: docs/TASK.md (the requirements) and docs/README.md.
+- **Decision & justification:** (b). Student's reason: "чеклист четкого выполнения задания по пунктам" (a clear checklist for doing the task point by point).
+- **Concepts explained:** Difference between the course spec (fixed text) and the working plan (status, changes over time).
+- **TODO:** Keep `docs/PLAN.md` ticked as phases complete. Each phase is worked in its own chat session.
+
+## 2026-12-07 — Local tooling: running pnpm via Corepack
+
+- **Did:** Installed dependencies with `corepack pnpm install` (pnpm 12.4.1 from `packageManager`). Husky hooks installed via `prepare`. `corepack pnpm instructions:sync` regenerated the mirrors, and `corepack pnpm verify:harness` passed. `corepack pnpm lint` passed with 0 errors.
+- **Options considered:** (a) repair the global pnpm shim with `corepack enable` (may need admin rights); (b) `npm i -g pnpm@12.4.1`; (c) run pnpm through `corepack pnpm` without changing the system. Criteria: admin rights, the same pnpm version for everyone, number of commands to type. Reading: [pnpm — Installation](https://pnpm.io/installation) · [Node — Corepack](https://nodejs.org/api/corepack.html).
+- **Decision & justification:** Declined by student — chose (c), justification still owed.
+- **Concepts explained:** Corepack reads `packageManager` in `package.json` and runs the pinned pnpm version. `npm install` is blocked by the `preinstall` script (`only-allow pnpm`).
+- **TODO:** Hooks were installed after commit `adfc716`, so that commit did not pass through pre-commit. `corepack pnpm format` reports a formatting issue in `docs/PLAN.md`; fix it, then re-run `format`.
+
+## 2026-12-08 — Feature specs: none, PLAN.md is the checklist
+
+- **Did:** Decided where feature specs live. No separate spec files; feature details stay in `docs/PLAN.md`.
+- **Options considered:** (a) no separate specs, feature details in PLAN.md checklists; (b) `docs/spec/`, one file per feature; (c) specs in the PR description or this log. Criteria: duplication with `docs/TASK.md`, cost of keeping several files in sync, visibility for the reviewer. Reading: `docs/TASK.md` (Feature 1–8), `docs/PLAN.md`.
+- **Decision & justification:** (a). PLAN.md already covers the feature details, and it is the checklist.
+- **Concepts explained:** None this step.
+- **TODO:** Remove the "Spec written" item from Phase 3 in PLAN.md if it is still there.
+
+> **2026-12-08 — Note:** TODO "Spec written" is closed: there is no such item in docs/PLAN.md, nothing to remove.
+
+## 2026-12-08 — Branch naming: lowercase
+
+- **Did:** Renamed the working branch to `functional-components_maryanzh` (lowercase user part) and pushed it to origin.
+- **Options considered:** (a) keep `functional-components_Maryanzh`; (b) lowercase `functional-components_maryanzh`. Criteria: consistency of names across case-sensitive and case-insensitive systems.
+- **Decision & justification:** (b). Student's reason: "Lowercase is the best practice for branch names, so there are no problems with case-sensitive and case-insensitive systems."
+- **Concepts explained:** None this step.
+- **TODO:** Check whether `functional-components_Maryanzh` was ever pushed to origin; if so, delete the remote copy.
+
+> **2026-12-08 — Note:** TODO closed: `functional-components_Maryanzh` was never pushed to origin; only `functional-components_maryanzh` exists on the remote.
+
+## 2026-12-08 — Favicon: placeholder now, final SVG with the palette
+
+- **Did:** Added a placeholder `src/assets/svg/favicon.svg` and linked it in `index.html` to remove the 404 for `/favicon.ico`. The final SVG replaces it once the colour tokens exist.
+- **Options considered:** (a) favicon file; (b) empty inline icon `data:,` in `index.html`; (c) leave until Phase 4. Criteria: whether the icon is part of the product, the cost of changing the template, when the console check runs. Reading: [MDN — Favicon](https://developer.mozilla.org/en-US/docs/Glossary/Favicon).
+- **Decision & justification:** (a). Student's reason: "Better to fix it right away: placeholder now, final SVG when the site colour palette is added."
+- **Concepts explained:** None this step.
+- **TODO:** Replace the placeholder with the final SVG built from the palette tokens. Commit as `hotfix: ...`.
+
+## 2026-12-08 — Commit message convention
+
+- **Did:** Agreed the commit format. Work inside a phase: `<type>(phase-N): <text>`. Work outside phases (errors between phases or affecting several phases): `hotfix: <text>`, no scope. Types: the standard list from the RS School guidelines. Commit messages are in English. The rule goes in docs/PLAN.md ("How to use this file"); the reasoning goes in this log.
+- **Options considered:** (a) rule only in CHANGELOG; (b) rule in the "How to use this file" section of docs/PLAN.md. Criteria: where a reviewer looks, duplication between files, keeping the harness files unchanged. Reading: the RS School commit guidelines.
+- **Decision & justification:** (a) and (b) together. Types: the standard ones, as in the RS School rules. Hotfix: "Errors between phases, or affecting several phases, are hotfixes; that is why the name fits."
+- **Concepts explained:** Conventional commit types. The message check belongs in a `commit-msg` hook, because `pre-commit` runs before the message is written.
+- **TODO:** Commit body: no justification in the message (student's choice; reason not given, justification owed). Commit-msg check in Phase 2: implementation choice still open.
+
+## 2026-12-08 — Commit-msg check: own script, no new dependency
+
+- **Did:** Chose how the commit message check is built, for the first Phase 2 item. No code changed yet.
+- **Options considered:** (a) commitlint with a config that allows `hotfix` and `phase-N`; (b) a short script in `scripts/` with a regex check, called from a Husky `commit-msg` hook. Criteria: new dependencies (manifest change), how the custom `hotfix` type and `phase-N` scope are expressed, maintenance cost. Reading: [commitlint](https://commitlint.js.org/), [Husky — Git hooks](https://typicode.github.io/husky/).
+- **Decision & justification:** (b). Declined by student — no reason given; justification still owed.
+- **Concepts explained:** None this step.
+- **TODO:** Write the script and the hook (Phase 2, first item).
+
+> **2026-12-08 — Note:** Justification added to "Commit-msg check: own script, no new dependency". Student's reason: "Simpler option; no new dependencies needed." Justification no longer owed.
+
+## 2026-12-08 — Commit-msg check: rule details
+
+- **Did:** Fixed the rule details for the commit-msg check before writing the script. No code changed yet.
+- **Options considered:** Open edge cases: (1) auto-generated messages (merge, revert); (2) breaking-change marker `!`; (3) hotfix scope; (4) subject format; (5) body and trailers. Criteria: whether git or a person writes the message, whether a script can check it, what PLAN.md already says.
+- **Decision & justification:**
+  1. Merge and revert messages: pass without checks. Student's reason: so the commit stays visibly system-generated.
+  2. Breaking-change marker `!`: rejected. Student's reason: not needed.
+  3. Hotfix scope: kept as PLAN.md says (`hotfix: <text>`, no scope). `hotfix(phase-2)` is rejected.
+  4. Format: `<type>` from the PLAN.md list, `(phase-N)` required for phase work, N any integer, colon and space, free text. Student's reason: the format is already fixed in PLAN.md.
+  5. Body and trailers: not checked by the script. Student's reason: not needed.
+- **Concepts explained:** None this step.
+- **TODO:** Decide whether an empty text after `: ` is valid. Write the script and the Husky commit-msg hook.
+
+## 2026-12-08 — Commit-msg check removed from Phase 2
+
+- **Did:** Removed the commit-msg check item from Phase 2 in docs/PLAN.md (edited by the student). No code changed in this step.
+- **Options considered:** (a) keep the commit-msg check as a Phase 2 item; (b) remove it. Criteria: whether the requirement is in docs/TASK.md, time cost, effect on the grade. Reading: docs/TASK.md, Feature 1.
+- **Decision & justification:** (b). Student's reason: extra features not shown in the task cost time and do not affect the grade.
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-08 — Layer folders and path aliases
+
+- **Did:** Added base layer folders with stub files and index.ts re-exports; switched imports to path aliases (`@constants` in vite.config.ts and tsconfig.json). pnpm lint, format, test, build pass.
+- **Options considered:** Commit message variants: (1) `feat(phase-2): add layer folders and path aliases`, (2) `refactor(phase-2): move imports to path aliases`, (3) `build(phase-2): add path aliases for constants`. Student wrote her own: `refactor(phase-2): move imports to path aliases, add base folder`.
+- **Decision & justification:** Commit message `refactor(phase-2): move imports to path aliases, add base folder`. Reason for the alias change, in the student's words: "more clean and readable import; moving an import to another file causes no problems". Reason for the `refactor` type: not given, justification still owed.
+- **Concepts explained:** path aliases; index.ts re-exports.
+- **TODO:** none for this step.
+
+## 2026-12-08 — Styling justification: Emotion
+
+- **Did:** No code changed. Added the student's justification for the styling decision logged earlier.
+- **Options considered:** See the earlier styling entry in this log.
+- **Decision & justification:** Emotion (CSS-in-JS). Student's reason: CSS-in-JS lets JavaScript be embedded in CSS, which simplifies working with styles and typing values. Known trade-off named by the student: Next.js would not load styles from the server; to be considered later if the project moves to Next.js.
+- **Concepts explained:** None this step.
+- **TODO:** Install `@emotion/react` (Phase 2 in docs/PLAN.md).
+
+## 2026-12-08 — Styling setup: Emotion, styles folder, normalize, root variables
+
+- **Did:** Installed `@emotion/react`. Added `src/styles/` with a normalize file and `variables.css` (CSS custom properties on `:root`).
+- **Options considered:** None recorded by the student.
+- **Decision & justification:**
+  1. Styles folder: Declined by student, no reason given. Justification still owed.
+  2. Normalize file: to reset browser styles (student's words).
+  3. `variables.css` on `:root`: for variables in the root (student's words).
+- **Concepts explained:** None this step.
+- **TODO:** Justification for the styles folder. Typed TS object for sizes and radii in `src/constants/` (not created yet).
+
+## 2026-12-09 — Theme switching via data-theme attribute
+
+- **Did:** Added theme tokens on `:root` for the dark theme and under `[data-theme="light"]` for the light theme in `src/styles/variable.css`.
+- **Options considered:** None recorded by the student.
+- **Decision & justification:** The theme is switched through the `data-theme` attribute, with tokens as CSS variables. Student's reason: CSS variables are lighter and the theme switches faster.
+- **Concepts explained:** None this step.
+- **TODO:** Add state in `App.tsx` for switching the theme.
+
+## 2026-12-09 — SVG icons as React components and @assets alias
+
+- **Did:** No code changed yet in this step. Decided how SVG icons are imported; `@assets` alias is set in vite.config.ts and tsconfig.json.
+- **Options considered:** (a) `vite-plugin-svgr` with `?react` imports; (b) plain Vite import as a URL string for `<img src>`. Criteria: whether icons are coloured through the theme tokens, number of icons, new dependency cost.
+- **Decision & justification:**
+  1. SVG import: (a) `vite-plugin-svgr`. Student's reason: "I made tokens for the themes."
+  2. `@assets` alias: set in both config files. Justification still owed.
+- **Concepts explained:** None this step.
+- **TODO:** Install `vite-plugin-svgr` as a dev dependency with pnpm and add it to vite.config.ts; add its type reference in src/vite-env.d.ts. Decide the name of the `@types` alias (possible clash with `@types/*` packages). Write `ICON_PICKER` in src/constants.
+
+## 2026-12-09 — Google Fonts (Roboto, Inter) declared in CSS
+
+- **Did:** added Roboto and Inter from Google Fonts in a separate fonts CSS file.
+- **Options considered:** link in index.html; @import in CSS; @fontsource packages; own @font-face files with local .woff2. Criteria: external requests, new dependencies, where the code lives, font-display, which weights are used. Reading: docs/README.md, MDN @font-face and font-display.
+- **Decision & justification:** Google Fonts declared in CSS. Justification: separation of concerns, so the head is not overloaded, and a separate fonts file is easier to read.
+- **Concepts explained:** none beyond the options above.
+- **TODO:** confirm the font weights used; decide font-family tokens (where they live); decide font-display.
+
+## 2026-12-09 — UI component generator: one generic template
+
+- **Did:** Added `scripts/create-component.mjs` and the `ui:component` script in `package.json`. The script creates a component folder in `src/components/ui/<Name>` with `index.ts`, `Name.tsx`, `styled.ts`, `types.ts`, and an optional `constants.ts`. Marked the "Create script for UI component" item done in `docs/PLAN.md`.
+- **Options considered:** Scope: all UI primitives with one template, or only simple wrappers such as Typography. Parameters: a tag and props type passed to the script, or one template for all. `children`: optional in the template, or separate templates per component. Criteria: how much code each option adds and how easy it is to delete or change later.
+- **Decision & justification:** One generic template for all UI primitives, with no script parameters for tag or props type. Student's reason: it is routine work, the script simplifies it and saves time, and it is cheaper to delete a template than to add one for each component.
+- **Concepts explained:** None this step.
+- **TODO:** Decide `children` (optional, or separate templates); the student's example puts variant constants (for example `View = { heading1: {} }` for Typography) in the styled component; align the naming of the constants file with that example. Fix the usage text in the script (`pnpm component` vs the `ui:component` script name). Decide how the template types the rest props (Button and Input need their own HTML props).
+
+## 2026-12-09 — UI component template: keep children as required
+
+- **Did:** No code changed. Recorded the decision on `children` for the generic UI template in `scripts/create-component.mjs`.
+- **Options considered:** Keep `children` in the template, or remove them and add per component. Criteria: how many primitives render children, and the cost of removing them later.
+- **Decision & justification:** Keep `children` in the template, required. Student's reason: most components will use them; if a component does not, she removes them, because the template is built for the majority.
+- **Concepts explained:** None this step.
+- **TODO:** Remove `children` from components that do not render them (for example Icon or Input, if they do not need them). Open items from the previous entry: constants file naming, usage text, typing of rest props.

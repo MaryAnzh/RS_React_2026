@@ -1,0 +1,56 @@
+:root {
+  --font-main: 'Roboto', sans-serif;
+  --font-secondary: 'Inter', sans-serif;
+
+  --black: #000;
+  --white: #fff;
+
+  --base00: #071521;
+  --base01: #102334;
+  --base02: #294255;
+  --base03: #a6bccb;
+  --base04: #eff7fc;
+
+  --secondary00: #112a3b;
+  --secondary01: #174562;
+  --secondary02: #24739c;
+  --secondary03: #58bce9;
+  --secondary04: #a7e4ff;
+
+  --accent00: #259ee8;
+  --accent01: #0876c9;
+  --accent02: #0962a7;
+  --accent03: #074a8a;
+  --accent04: #053f6f;
+
+  --s-0: 4px;
+  --s-1: 8px;
+  --s-1-2: 10px;
+  --s-1-4: 12px;
+  --s-1-6: 14px;
+  --s-2: 16px;
+  --s-2-2: 18px;
+  --s-2-4: 20px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 40px;
+  --s-6: 48px;
+  --s-7: 56px;
+  --s-8: 64px;
+  --s-9: 72px;
+  --s-10: 80px;
+}
+
+[data-theme='light'] {
+  --base00: #ffffff;
+  --base01: #f3f8fc;
+  --base02: #dce7ef;
+  --base03: #526779;
+  --base04: #172b3a;
+
+  --secondary00: #eff9ff;
+  --secondary01: #cceeff;
+  --secondary02: #8ad5ff;
+  --secondary03: #3fb7f2;
+  --secondary04: #087ab8;
+}
