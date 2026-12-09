@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/RS_React_2026/',
   plugins: [react(), svgr()],
   test: {
     globals: true,

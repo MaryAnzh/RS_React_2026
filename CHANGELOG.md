@@ -183,3 +183,11 @@
 - **Decision & justification:** One generic template for all UI primitives, with no script parameters for tag or props type. Student's reason: it is routine work, the script simplifies it and saves time, and it is cheaper to delete a template than to add one for each component.
 - **Concepts explained:** None this step.
 - **TODO:** Decide `children` (optional, or separate templates); the student's example puts variant constants (for example `View = { heading1: {} }` for Typography) in the styled component; align the naming of the constants file with that example. Fix the usage text in the script (`pnpm component` vs the `ui:component` script name). Decide how the template types the rest props (Button and Input need their own HTML props).
+
+## 2026-12-09 — UI component template: keep children as required
+
+- **Did:** No code changed. Recorded the decision on `children` for the generic UI template in `scripts/create-component.mjs`.
+- **Options considered:** Keep `children` in the template, or remove them and add per component. Criteria: how many primitives render children, and the cost of removing them later.
+- **Decision & justification:** Keep `children` in the template, required. Student's reason: most components will use them; if a component does not, she removes them, because the template is built for the majority.
+- **Concepts explained:** None this step.
+- **TODO:** Remove `children` from components that do not render them (for example Icon or Input, if they do not need them). Open items from the previous entry: constants file naming, usage text, typing of rest props.
