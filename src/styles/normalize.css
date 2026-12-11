@@ -7,18 +7,6 @@
   vertical-align: baseline;
 }
 
-body {
-  width: 100vw;
-  height: 100vh;
-  font-family: var(--main-font);
-  font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--base04);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
 p,
 h1,
 h2,

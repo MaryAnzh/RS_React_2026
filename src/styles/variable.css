@@ -5,11 +5,11 @@
   --black: #000;
   --white: #fff;
 
-  --base00: #071521;
-  --base01: #102334;
+  --base00: #eff7fc;
+  --base01: #a6bccb;
   --base02: #294255;
-  --base03: #a6bccb;
-  --base04: #eff7fc;
+  --base03: #102334;
+  --base04: #071521;
 
   --secondary00: #112a3b;
   --secondary01: #174562;
@@ -42,11 +42,11 @@
 }
 
 [data-theme='light'] {
-  --base00: #ffffff;
-  --base01: #f3f8fc;
+  --base00: #172b3a;
+  --base01: #526779;
   --base02: #dce7ef;
-  --base03: #526779;
-  --base04: #172b3a;
+  --base03: #f3f8fc;
+  --base04: #ffffff;
 
   --secondary00: #eff9ff;
   --secondary01: #cceeff;

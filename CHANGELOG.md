@@ -216,6 +216,22 @@
 - **Concepts explained:** None.
 - **TODO:** Student to decide rem vs px and log the justification.
 
+## 2026-12-11 — Icon: one size prop, styling props stay out of the DOM
+
+- **Did:** Icon takes `iconName` from `ICONS_PICKER`, sizes through `size` and `width`, and `rotate`. `iconSize` removed. `size`, `rotate` and `width` are read in `styled.ts`, not forwarded to the SVG.
+- **Options considered:** `iconSize` (from ELEMENT_SIZES) vs numeric `size`; forwarding styling props vs filtering them.
+- **Decision & justification:** Student's choice: `size` only, styling props not in the DOM (checked in DevTools).
+- **Concepts explained:** None.
+- **TODO:** None.
+
+## 2026-12-12 — Checkpoint: Phase 2 UI kit progress
+
+- **Did:** No code changed in this step. Checked the Icon folder: no `console.` calls are left. Last test run: 12 tests in 3 files passed.
+- **Options considered:** None this step.
+- **Decision & justification:** None this step.
+- **Concepts explained:** None.
+- **TODO:** Add the readiness rule to `docs/PLAN.md` (already decided in the 2026-12-10 entry). Next components: Button, Input. Open items from earlier entries: rem vs px, `MEDIA_BREAKPOINTS` use, duplicate 1600 value, `--constants` flag wiring.
+
 ## 2026-12-10 — UI component tests and plan checkboxes
 
 - **Did:** The `ui:component` script keeps the `--constants` flag for components that may need constants. PLAN: each simple UI component has its own checkbox; a component is ticked only when it is created, its test is written, and `pnpm test` passes.

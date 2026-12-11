@@ -1,14 +1,15 @@
+import { Icon, Typography } from './components/ui';
 import './styles/app.css';
 
 export function App() {
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <Typography as="h1" view="heading-md">
+        <span>
+          <Icon iconName="logo" width={100} />
+        </span>
+        Weather Dashboard — start here
+      </Typography>
     </main>
   );
 }

@@ -1,3 +1,16 @@
 @import './fonts.css';
 @import './variable.css';
 @import './normalize.css';
+
+body {
+  width: 100vw;
+  height: 100vh;
+  font-family: var(--main-font);
+  font-weight: 400;
+  font-size: var(--s-2);
+  line-height: 1.5;
+  color: var(--base00);
+  background-color: var(--base04);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
