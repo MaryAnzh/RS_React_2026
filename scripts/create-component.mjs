@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const [, , name = "", ...flags] = process.argv;
@@ -9,9 +9,13 @@ if (!/^[A-Z][A-Za-z0-9]*$/.test(name)) {
   process.exit(1);
 }
 
+const uiDir = path.resolve("src/components/ui");
+const componentDir = path.join(uiDir, name);
+const indexPath = path.join(uiDir, "index.ts");
+const rel = (target) => path.relative(process.cwd(), target);
+
 const files = {
   "index.ts": `export { ${name} } from './${name}';
-export type { ${name}Props } from './types';
 `,
   [`${name}.tsx`]: `import type { ${name}Props } from './types';
 import * as S from './styled';
@@ -30,20 +34,51 @@ export type ${name}Props = {
   children: ReactNode;
 };
 `,
+  [`${name}.test.tsx`]: `import { render, screen } from '@testing-library/react';
+import { ${name} } from './${name}';
+
+describe('${name}', () => {
+  it('renders children', () => {
+    render(<${name}>Hello</${name}>);
+    expect(screen.getByText('Hello')).toBeInTheDocument();
+  });
+});
+`,
   ...(withConstants && {
     "constants.ts": `export const ${name.toUpperCase()}_CONSTANTS = {} as const;
 `,
   }),
 };
 
-const dir = path.resolve("src/components/ui", name);
+const indexExport = `export * from './${name}';`;
 
 try {
-  await mkdir(dir); // throws EEXIST if the folder already exists
+  await mkdir(componentDir); // throws EEXIST if the folder already exists
+
+  const createdFiles = [];
   for (const [file, content] of Object.entries(files)) {
-    await writeFile(path.join(dir, file), content, { flag: "wx" });
+    const filePath = path.join(componentDir, file);
+    await writeFile(filePath, content, { flag: "wx" });
+    createdFiles.push(rel(filePath));
   }
-  console.log(`Created ${path.relative(process.cwd(), dir)}`);
+
+  const indexSource = await readFile(indexPath, "utf8");
+  const hasExport = indexSource.split(/\r?\n/).includes(indexExport);
+  if (!hasExport) {
+    const separator =
+      indexSource === "" || indexSource.endsWith("\n") ? "" : "\n";
+    await writeFile(indexPath, `${indexSource}${separator}${indexExport}\n`);
+  }
+
+  console.log(`Created folder: ${rel(componentDir)}`);
+  for (const file of createdFiles) {
+    console.log(`  - ${file}`);
+  }
+  console.log(
+    hasExport
+      ? `Already exported in: ${rel(indexPath)}`
+      : `Updated: ${rel(indexPath)}`,
+  );
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
   process.exit(1);

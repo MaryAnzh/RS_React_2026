@@ -191,3 +191,35 @@
 - **Decision & justification:** Keep `children` in the template, required. Student's reason: most components will use them; if a component does not, she removes them, because the template is built for the majority.
 - **Concepts explained:** None this step.
 - **TODO:** Remove `children` from components that do not render them (for example Icon or Input, if they do not need them). Open items from the previous entry: constants file naming, usage text, typing of rest props.
+
+## 2026-12-11 — Media breakpoints: split by direction, mobile first
+
+- **Did:** Split breakpoints in `src/constants/media.ts` into `MEDIA_MAX_WIDTH` (max-width queries), `MEDIA_BREAKPOINTS` (numeric widths) and `MEDIA_MIN_WIDTH` (min-width queries for desktop). Typography media query uses `MEDIA_MAX_WIDTH.MOBILE`.
+- **Options considered:** One object with mixed directions vs. one object per direction. Boundary 1600: shared by DESKTOP_MD (max-width) and DESKTOP_LG (min-width), or max-width 1599px. Criteria: a name means one thing inside an object; no gaps for fractional widths.
+- **Decision & justification:** Mobile is the default, so mobile styles use max-width and desktop starts at min-width 1600px. Kept 1600: with max-width 1599px, fractional widths such as 1599.5px fall into the gap.
+- **Concepts explained:** Mobile-first media queries; gaps between max-width and min-width.
+- **TODO:** Decide whether `MEDIA_BREAKPOINTS` is needed (not used yet) and remove the duplicate 1600 value from one of the objects.
+
+## 2026-12-11 — Typography: first-letter capitalization
+
+- **Did:** Removed `text-transform` from Typography styles. `withoutUppercase` now controls `display: block` and `::first-letter` capitalization. Mobile media uses `media.size` and `media.lineHeight`.
+- **Options considered:** Not presented before the change; recorded as the student's choice.
+- **Decision & justification:** `display: block` is set only when the first letter is capitalized, because `::first-letter` works on block elements. Student's reasoning: without block display the first letter does not change.
+- **Concepts explained:** `::first-letter` and block display.
+- **TODO:** Decide whether the name `withoutUppercase` should describe the effect (it only turns off first-letter capitalization). Add a test for the capitalization branch.
+
+## 2026-12-11 — Tests: explicit Vitest imports; font units in px
+
+- **Did:** Typography tests import `vi`, `describe`, `it`, `expect` from `vitest` explicitly. Font sizes in `src/constants/typography.ts` stay in px.
+- **Options considered:** Global Vitest globals vs. explicit imports; rem (CLAUDE.md §9) vs. px.
+- **Decision & justification:** Explicit imports: student's reasoning: it is clear that the test runner is Vitest. px: Declined by student — justification still owed; the harness rule says rem.
+- **Concepts explained:** None.
+- **TODO:** Student to decide rem vs px and log the justification.
+
+## 2026-12-10 — UI component tests and plan checkboxes
+
+- **Did:** The `ui:component` script keeps the `--constants` flag for components that may need constants. PLAN: each simple UI component has its own checkbox; a component is ticked only when it is created, its test is written, and `pnpm test` passes.
+- **Options considered:** Write tests after all components are built vs. write a test together with each component.
+- **Decision & justification:** Test stub is created together with each component and is filled in as the component is written.
+- **Concepts explained:** None.
+- **TODO:** None.

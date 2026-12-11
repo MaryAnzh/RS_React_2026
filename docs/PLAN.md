@@ -4,6 +4,7 @@ How to use this file:
 
 - `[ ]` = not done, `[x]` = done.
 - Tick an item only after the decision it depends on is logged in `CHANGELOG.md`.
+- A UI component is ticked `[x]` only when it is created with `pnpm ui:component`, its test is written, and `pnpm test` passes.
 - Points come from `docs/TASK.md`.
 - On Windows, if `pnpm` is not on PATH, run scripts as `corepack pnpm <script>`.
 - Commit message: `<type>(phase-N): <text>` for work inside a phase, for example `feat(phase-2): add design tokens`.
@@ -17,7 +18,7 @@ How to use this file:
 - [x] Mirrors regenerated with `pnpm instructions:sync`
 - [x] Harness check passes with `pnpm verify:harness`
 - [x] Custom agent edits only `CHANGELOG.md`
-- [x] Working branch `functional-components_Maryanzh` created from `functional-components`
+- [x] Working branch `functional-components_maryanzh` created from `functional-components`
 - [x] `pnpm lint` passes
 - [x] `pnpm format` passes (`docs/PLAN.md` saved with LF line endings)
 - [x] Decision logged: branch name lowercase `functional-components_maryanzh` (changed from `_Maryanzh`, see CHANGELOG 2026-12-08)
@@ -32,11 +33,13 @@ How to use this file:
 - [x] Decision logged: design token split and `:root` file location
 - [x] Tokens created: `:root` CSS variables
 - [x] Favicon placeholder: `src/assets/svg/favicon.svg` linked in `index.html`, no 404
+- [x] Create SVG icons (preview at 16×16 and 64×64) for the favicon and the site logo, using the app colour palette
 - [x] Create script for UI component
-- [ ] Create SVG icons (preview at 16×16 and 64×64) for the favicon and the site logo, using the app colour palette
-- [ ] Layer folders created as in CLAUDE.md §10
+
+- [ ] Simple UI kit: `Button`, `Icon`, `Typography`, `Input` (more components are added in later phases, only when a feature needs them) -[ ] Typography component -[ ] Icon component -[ ] Button component
+
 - [ ] Components decomposed as in TASK (Technical Requirement 3): `SearchBar`, `WeatherCard`, `SavedLocations`
-- [ ] Simple UI kit: `Button`, `Icon`, `Typography`, `Input` (more components are added in later phases, only when a feature needs them)
+
 - [ ] Template check: `pnpm lint`, `pnpm format`, `pnpm test`, `pnpm build` pass
 - [ ] Husky pre-commit runs lint and format
 
@@ -112,6 +115,8 @@ How to use this file:
 - [ ] `CHANGELOG.md` reviewed: every decision has a justification, or is marked Declined or Deferred
 - [ ] PR opened into `functional-components` (not `main`), with the live link in the description
 
+it mine, don't check
 Tokens diary:
 8.12 - 128
-9,12 - 216
+9,12 - 216 change model remove -50 tokens, so don't change it, current model Haiku 5.5
+10,12 - 235,8
