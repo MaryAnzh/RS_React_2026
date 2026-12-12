@@ -120,3 +120,31 @@ Tokens diary:
 8.12 - 128
 9,12 - 216 change model remove -50 tokens, so don't change it, current model Haiku 5.5
 10,12 - 235,8
+11,12 - 311
+
+Баллы за задание (25 / 100):
+
+[x] Feature 1, проект (5): Vite react-ts, Oxlint, Oxfmt, Husky с pre-commit (lint + format), TypeScript без any и ts-ignore.
+
+[ ] Feature 2, layout и поиск (10): понятный layout с зоной поиска и результатов, контролируемый input через useState, селектор units (metric/imperial) рядом с кнопкой Search.
+
+[ ] Feature 3, fetch, loading, error (15): запрос погоды в выбранных units, индикатор загрузки, понятное сообщение об ошибке, чистая консоль.
+
+[ ] Feature 4, список сохранённых (15): добавить, удалить, обновить каждый элемент отдельно; список по форме SavedLocation.
+
+[ ] Feature 5, persistence (10): сохранение между перезагрузками через кастомный хук useLocalStorage.
+
+[ ] Feature 6, useEffect (10): запросы через useEffect, cleanup (abort или игнор устаревших ответов, без обновления после unmount, без дублей).
+
+[ ] Feature 7, Error Boundary (15): class-компонент с fallback UI, кнопка-триггер ошибки, ошибка логируется.
+
+[x] Feature 8, тесты (20): Vitest + RTL для компонентов, хука и reducer; сеть замокана; покрытие statements ≥80%, branches/functions/lines ≥50%.
+Штрафы:
+
+Class-компоненты, кроме Error Boundary: −50 за каждый.
+Прямые манипуляции DOM в компонентах: −50 за каждую.
+any: −20 за каждый; ts-ignore: −20 за каждый.
+Компонентная библиотека (MUI/AntD): −100.
+Покрытие ниже порогов: −10, −30 или −50 в зависимости от уровня.
+Нет CHANGELOG.md: −90.
+Нет деплоя: −20.

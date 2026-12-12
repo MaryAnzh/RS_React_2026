@@ -1,9 +1,10 @@
 import type { HTMLAttributes } from 'react';
-import type { ElementSizeType, IconPickerType } from '~types';
+import type { IconPickerType } from '~types';
+import type { LG, MD, SM } from '../../../constants/props';
 
 export type IconProps = {
   iconName: IconPickerType;
-  iconSize?: ElementSizeType;
+  iconSize?: typeof SM | typeof MD | typeof LG;
   rotate?: number;
   size?: number;
   width?: number;

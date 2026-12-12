@@ -239,3 +239,11 @@
 - **Decision & justification:** Test stub is created together with each component and is filled in as the component is written.
 - **Concepts explained:** None.
 - **TODO:** None.
+
+## 2026-12-12 — Button styles: split into three files
+
+- **Did:** Split Button styles into `styled.ts` (ButtonWrap), `styled-base.ts` (ButtonDefault reset), and `styled-actions.ts` (hover, focus, active and disabled states via `buttonActions`). `pnpm format`, `pnpm build`, `pnpm test` and `pnpm coverage` pass.
+- **Options considered:** Not presented before the change; recorded as the student's choice.
+- **Decision & justification:** Styles split into three files. Student's reason: the linter does not allow files longer than 50 lines. Note: the rule reported by `pnpm lint` is `max-lines-per-function` (50 lines per function), and a warning remains in `styled.ts` (the ButtonWrap interpolation function, 58 lines).
+- **Concepts explained:** None this step.
+- **TODO:** Resolve the `max-lines-per-function` warning in `styled.ts` (student's decision). Confirm where the rule is configured: it was not found in `.oxlintrc.json`, `package.json` or `.oxfmtrc.json`.
