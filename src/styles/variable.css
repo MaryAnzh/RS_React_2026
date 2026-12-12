@@ -25,6 +25,13 @@
 
   --error00: #ff6b6b;
 
+  --field-bg: var(--base04);
+  --field-bg-focus: var(--base03);
+  --field-text: var(--base00);
+  --field-placeholder: var(--secondary02);
+  --field-border: var(--base01);
+  --label-text: var(--base00);
+
   --s-0: 4px;
   --s-1: 8px;
   --s-1-2: 10px;
@@ -57,4 +64,11 @@
   --secondary04: #087ab8;
 
   --error00: #c62828;
+
+  --field-bg: var(--base03);
+  --field-bg-focus: var(--secondary01);
+  --field-text: var(--base00);
+  --field-placeholder: var(--base01);
+  --field-border: var(--base01);
+  --label-text: var(--base00);
 }

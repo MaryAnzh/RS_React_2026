@@ -24,6 +24,7 @@ export const ButtonWrap = styled(ButtonDefault)<ButtonStyleProps>`
       width: ${buttonWidth};
       height: ${height};
       border-radius: ${borderRadius};
+      text-transform: uppercase;
       padding: ${
         isGhostButton ? `${paddingVertical} 0` : `${paddingVertical} ${paddingHorizontal}`
       };

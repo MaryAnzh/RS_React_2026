@@ -10,34 +10,36 @@ export const InputWrap = styled.div`
 
 export const InputLabel = styled.label`
   font-size: 1.125rem;
-  color: var(--base04);
+  color: var(--label-text);
 `;
 
 export const InputFieldWrap = styled.div<{ hasError: boolean }>`
   box-sizing: border-box;
   width: 100%;
-  border: 1px solid ${({ hasError }) => (hasError ? 'var(--error00)' : 'var(--base02)')};
+  height: var(--s-5);
+  display: flex;
+  align-items: center;
+  padding: var(--s-1) var(--s-2);
+  border: 1px solid ${({ hasError }) => (hasError ? 'var(--error00)' : 'var(--field-border)')};
   border-radius: var(--s-1);
-  background: var(--base00);
-  color: var(--base04);
+  background: var(--field-bg);
+  color: var(--field-text);
 
   &:focus-within {
-    background: var(--secondary00);
+    background: var(--field-bg-focus);
   }
 `;
 
 export const InputField = styled.input`
   box-sizing: border-box;
   width: 100%;
-  padding: var(--s-1-4) var(--s-2);
-  border: none;
   background: transparent;
   color: inherit;
   font-family: inherit;
   font-size: 1rem;
 
   &::placeholder {
-    color: var(--secondary04);
+    color: var(--field-placeholder);
     font-size: 0.875rem;
   }
 

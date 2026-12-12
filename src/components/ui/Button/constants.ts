@@ -32,8 +32,8 @@ export const BUTTON_SIZES = {
 } as const;
 
 export const BUTTON_TEXT_SIZE = {
-  [LG]: 'body-lg',
-  [MD]: 'body-md',
+  [LG]: 'body-md',
+  [MD]: 'body-sm',
   [SM]: 'body-sm',
   [XS]: 'body-sm',
 } as const;

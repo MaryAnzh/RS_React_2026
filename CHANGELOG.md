@@ -287,3 +287,27 @@
 - **Decision & justification:** Split into three files. Student's reason: the code is cleaner and easier to read.
 - **Concepts explained:** None this step.
 - **TODO:** None.
+
+## 2026-12-13 — Units: one source of truth; SearchBar in layout; custom select deferred
+
+- **Did:** Added `UNITS` (`metric`, `imperial`) in `src/constants/units.ts` and `UnitsType` derived from it in `src/types/units.ts`. Added `SearchBar` in `src/layout/SearchBar`, built from the `Input` and `Button` UI components. Units use a native `select`. `pnpm test` passes (27 tests), `pnpm lint` reports 0 warnings, `pnpm format` and `pnpm build` pass.
+- **Options considered:** Where `SearchBar` lives: `components/`, `layout/`, or a page. Criteria: what it gets (props or state), how many places use it, what role the folder has. Reading: CLAUDE.md §10 (layers).
+- **Decision & justification:** `layout/`. Student's reason: layout holds the components that build the site grid.
+- **Concepts explained:** None this step.
+- **TODO:** Replace the native `select` with a custom select (planned, if time allows). Rules for imports from `layout` are still PENDING (CLAUDE.md §10). Tick SearchBar in PLAN.md (student edits it).
+
+## 2026-12-13 — Custom select: deferred
+
+- **Did:** No change. Units use a native `select` in `SearchBar`.
+- **Options considered:** Keep the native `select` or build a custom one. Criteria: time left after the graded features.
+- **Decision & justification:** Deferred by student — the graded task features come first; a custom select is added only if time is left.
+- **Concepts explained:** None this step.
+- **TODO:** Revisit after all Phase 3 features are done.
+
+## 2026-12-13 — SearchBar: form with city input, units and submit
+
+- **Did:** Added `SearchBar` in `src/layout/SearchBar`, built from the `Input` and `Button` UI components. The units `select` is native (°C by default, °F as the second option). On submit it calls `onSearch` with the trimmed city and the selected units. A blank city is not submitted. Enter in the city field submits. 4 tests in `SearchBar.test.tsx`.
+- **Options considered:** Not presented separately; the behaviour follows the task (city search, units selector).
+- **Decision & justification:** Trim the city, because spaces carry no information and a user may type them by accident or on purpose. Do not submit a blank city, because searching for nothing makes no sense. Student's reasoning.
+- **Concepts explained:** None this step.
+- **TODO:** Connect `onSearch` to the fetch layer (Phase 3). Tick SearchBar in PLAN.md (student edits it).
