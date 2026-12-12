@@ -247,3 +247,43 @@
 - **Decision & justification:** Styles split into three files. Student's reason: the linter does not allow files longer than 50 lines. Note: the rule reported by `pnpm lint` is `max-lines-per-function` (50 lines per function), and a warning remains in `styled.ts` (the ButtonWrap interpolation function, 58 lines).
 - **Concepts explained:** None this step.
 - **TODO:** Resolve the `max-lines-per-function` warning in `styled.ts` (student's decision). Confirm where the rule is configured: it was not found in `.oxlintrc.json`, `package.json` or `.oxfmtrc.json`.
+
+## 2026-12-12 — Input: error comes from the parent, optional
+
+- **Did:** Raw Input component written (`Input.tsx`, `types.ts`, `styled.ts`). No test yet.
+- **Options considered:** Where the error state lives: inside Input (validation) or in the parent (request result). Error required or optional. Whether to link the error to the field with `aria-invalid` and `aria-describedby`. Criteria: who owns the error state; what the user sees and hears. Reading: TASK.md Feature 3; MDN `aria-invalid` and `aria-describedby`.
+- **Decision & justification:** The error comes from the parent, because the server error must be shown (TASK Feature 3). The error is optional, because a request can succeed without an error. `aria-invalid` and `aria-describedby` are used, because it is clearer to the user that an error happened. Student's reasoning.
+- **Concepts explained:** None this step.
+- **TODO:** Decide how the error element gets its `id` for `aria-describedby`. Fix `htmlFor="{id}"` and `id="{id}"` (string literals, not expressions). Align `label` and `error` types with the code. Write tests, including the aria link (student is thinking about how). Decide on the input length limit (open, not logged).
+
+## 2026-12-12 — Button: disabled test uses fireEvent
+
+- **Did:** Disabled test uses `fireEvent.click` instead of `user.click`. Checked: `user.click` throws on an element with `pointer-events: none`, which the disabled style sets.
+- **Options considered:** Keep `fireEvent.click`; use `userEvent` with the pointer-events check disabled; remove `pointer-events` from the disabled style. Criteria: does the test check the user-visible behaviour (no click handler call) without fighting the library. Reading: MDN `:disabled`; user-event docs on `pointerEventsCheck`.
+- **Decision & justification:** `fireEvent.click`. Student's reasoning: `userEvent` throws on `pointer-events: none` before the click happens, so the test would fail for the wrong reason.
+- **Concepts explained:** None this step.
+- **TODO:** None for this test. The `max-lines-per-function` warning in `styled.ts` is still open (see the entry above).
+
+## 2026-12-12 — Input: tests cover label, onChange and aria links
+
+- **Did:** Wrote Input tests: value from parent, `onChange`, controlled value, `aria-invalid` and `aria-describedby` when there is an error, no description without an error. Fixed `htmlFor` and `id` to use JSX expressions. `pnpm test` passes (22 tests).
+- **Options considered:** How to check the error link: `toHaveAccessibleDescription` or checking the `id` attribute directly. Criteria: does the test check what a screen reader user gets. Reading: MDN `aria-describedby`; Testing Library accessible queries.
+- **Decision & justification:** `toHaveAccessibleDescription`. Student's reasoning: it is the description a screen reader reads, so the test checks behaviour, not the internal `id`.
+- **Concepts explained:** None this step.
+- **TODO:** Tick Input in PLAN.md (student edits it).
+
+## 2026-12-12 — Input: length limit deferred
+
+- **Did:** No change. The task has no input length requirement.
+- **Options considered:** Limit in the component (`maxLength`) or no limit. Criteria: where the limit is enforced; what the API accepts.
+- **Decision & justification:** Deferred by student — the task has no length requirement, so no limit is written for now. No revisit condition stated.
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-12 — Button: max-lines-per-function warning resolved
+
+- **Did:** Button styles split into three files (see the entry above). `pnpm lint` reports 0 warnings and 0 errors.
+- **Options considered:** Not presented separately; the split was the student's approach to the 50-line limit.
+- **Decision & justification:** Split into three files. Student's reason: the code is cleaner and easier to read.
+- **Concepts explained:** None this step.
+- **TODO:** None.

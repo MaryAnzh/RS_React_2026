@@ -23,6 +23,8 @@
   --accent03: #074a8a;
   --accent04: #053f6f;
 
+  --error00: #ff6b6b;
+
   --s-0: 4px;
   --s-1: 8px;
   --s-1-2: 10px;
@@ -53,4 +55,6 @@
   --secondary02: #8ad5ff;
   --secondary03: #3fb7f2;
   --secondary04: #087ab8;
+
+  --error00: #c62828;
 }
