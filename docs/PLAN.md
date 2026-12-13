@@ -36,9 +36,9 @@ How to use this file:
 - [x] Create SVG icons (preview at 16×16 and 64×64) for the favicon and the site logo, using the app colour palette
 - [x] Create script for UI component
 
-- [ ] Simple UI kit: `Button`, `Icon`, `Typography`, `Input` (more components are added in later phases, only when a feature needs them) -[x] Typography component -[x] Icon component -[x] Button component -[ ] Input component
+- [x] Simple UI kit: `Button`, `Icon`, `Typography`, `Input` (more components are added in later phases, only when a feature needs them) -[x] Typography component -[x] Icon component -[x] Button component -[x] Input component
 
-- [ ] Components decomposed as in TASK (Technical Requirement 3): `SearchBar`, `WeatherCard`, `SavedLocations`
+- [ ] Components decomposed as in TASK (Technical Requirement 3): -[x] `SearchBar`, #currentStep - [ ] `WeatherCard`, -[ ]`SavedLocations`
 
 - [ ] Template check: `pnpm lint`, `pnpm format`, `pnpm test`, `pnpm build` pass
 - [ ] Husky pre-commit runs lint and format
@@ -121,6 +121,7 @@ Tokens diary:
 9,12 - 216 change model remove -50 tokens, so don't change it, current model Haiku 5.5
 10,12 - 235,8
 11,12 - 311
+12,12 - 344
 
 Баллы за задание (25 / 100):
 

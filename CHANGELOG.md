@@ -311,3 +311,19 @@
 - **Decision & justification:** Trim the city, because spaces carry no information and a user may type them by accident or on purpose. Do not submit a blank city, because searching for nothing makes no sense. Student's reasoning.
 - **Concepts explained:** None this step.
 - **TODO:** Connect `onSearch` to the fetch layer (Phase 3). Tick SearchBar in PLAN.md (student edits it).
+
+## 2026-12-13 — Weather icons and condition mapping
+
+- **Did:** Added AI-generated weather icons and a weather-condition mapping in utils.
+- **Options considered:** Not discussed.
+- **Decision & justification:** Student used another AI to generate icons because of token usage and the number of questions. Student placed the mapping in utils as utility logic.
+- **Concepts explained:** `img` is the ARIA role for a meaningful icon; its accessible name comes from `aria-label`.
+- **TODO:** Update the icon role and the corresponding test.
+
+## 2026-12-13 — WeatherCard: display and tests
+
+- **Did:** Added a display-only WeatherCard in layout. Tests cover city, rounded temperature, metric and imperial symbols, weather labels and the unknown-code fallback. Student-reported checks passed: 31 tests, lint with no warnings or errors, format, build and verify:harness.
+- **Options considered:** Keep inline SVG with a targeted lint exception, or use a native img. Discussed role-based queries versus label-based queries.
+- **Decision & justification:** Student removed the role to resolve the lint error and changed the weather-icon assertions to getByLabelText.
+- **Concepts explained:** Label-based queries verify the label, not image-role semantics. The max-lines-per-function warning applied to the describe callback.
+- **TODO:** Revisit accessible SVG semantics; passing label-based tests does not establish an image role. Student to update the WeatherCard checkbox in PLAN.md.
