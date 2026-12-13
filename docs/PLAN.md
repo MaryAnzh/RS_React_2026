@@ -54,14 +54,14 @@ How to use this file:
 ### Feature 3 — Fetch, loading & error (15 pts)
 
 - [x] Decision logged: how imperial temperature is stored in `weather` (the field is named `temp`)
-- [ ] Fetch current weather for the entered city in the selected units
-- [ ] Loading indicator shown while fetching, hidden when done
-- [ ] Human-readable error message; no console errors from failed requests
-- [ ] Tests: loading and error UI, network mocked
+- [x] Fetch current weather for the entered city in the selected units
+- [x] Loading indicator shown while fetching, hidden when done
+- [x] Human-readable error message; no console errors from failed requests
+- [x] Tests: loading and error UI, network mocked
 
 ### Feature 4 — Saved-locations list (15 pts)
 
-- [ ] Decision logged: state tool for the saved-locations collection (`useReducer`)
+- [x] Decision logged: state tool for the saved-locations collection (`useReducer`)
 - [ ] Data shape matches `SavedLocation` from TASK.md
 - [ ] Each saved item stores the `units` chosen at search time
 - [ ] Add the current result to the saved list
@@ -97,7 +97,7 @@ How to use this file:
 
 ### Feature 8 — Unit tests (20 pts)
 
-- [ ] Decision logged: how to mock the network (`vi.mock` or MSW)
+- [x] Decision logged: how to mock the network (`vi.mock`)
 - [ ] Decision logged: test strategy
 - [ ] Vitest + RTL tests for components, the custom hook, and the reducer (if `useReducer` is chosen)
 - [ ] All external calls mocked; no real network
@@ -122,19 +122,19 @@ Tokens diary:
 11,12 - 311
 12,12 - 344
 
-Баллы за задание (25 / 100):
+Баллы за задание (5+10+20+15=50 / 100):
 
 [x] Feature 1, проект (5): Vite react-ts, Oxlint, Oxfmt, Husky с pre-commit (lint + format), TypeScript без any и ts-ignore.
 
-[ ] Feature 2, layout и поиск (10): понятный layout с зоной поиска и результатов, контролируемый input через useState, селектор units (metric/imperial) рядом с кнопкой Search.
+[x] Feature 2, layout и поиск (10): понятный layout с зоной поиска и результатов, контролируемый input через useState, селектор units (metric/imperial) рядом с кнопкой Search.
 
-[ ] Feature 3, fetch, loading, error (15): запрос погоды в выбранных units, индикатор загрузки, понятное сообщение об ошибке, чистая консоль.
+[x] Feature 3, fetch, loading, error (15): запрос погоды в выбранных units, индикатор загрузки, понятное сообщение об ошибке, чистая консоль.
 
-[ ] Feature 4, список сохранённых (15): добавить, удалить, обновить каждый элемент отдельно; список по форме SavedLocation.
+[+/-] Feature 4, список сохранённых (15): добавить, удалить, обновить каждый элемент отдельно; список по форме SavedLocation.
 
 [ ] Feature 5, persistence (10): сохранение между перезагрузками через кастомный хук useLocalStorage.
 
-[ ] Feature 6, useEffect (10): запросы через useEffect, cleanup (abort или игнор устаревших ответов, без обновления после unmount, без дублей).
+[+/-] Feature 6, useEffect (10): запросы через useEffect, cleanup (abort или игнор устаревших ответов, без обновления после unmount, без дублей).
 
 [ ] Feature 7, Error Boundary (15): class-компонент с fallback UI, кнопка-триггер ошибки, ошибка логируется.
 

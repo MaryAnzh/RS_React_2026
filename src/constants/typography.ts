@@ -53,8 +53,7 @@ export const TYPOGRAPHY_STYLES = {
       lineHeight: '20px',
     },
   },
-  //default */
-
+  /* default */
   'body-md': {
     size: '16px',
     lineHeight: '20px',

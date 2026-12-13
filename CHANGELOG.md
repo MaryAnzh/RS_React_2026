@@ -359,3 +359,53 @@
 - **Decision & justification:** Student deferred onSearch and onRefetch until Feature 6. WeatherCard will show the current result once result state is populated in Feature 3.
 - **Concepts explained:** The remove callback dispatches an action with the selected location ID.
 - **TODO:** Connect search, result state and refetch; verify the updated app with lint, format, tests and build.
+
+## 2026-12-13 — Temperature storage and conversion clarified
+
+- **Did:** Clarified that `tempC` in TASK.md is an illustrative field name; the app stores the value as `temp` and converts it when the selected unit system changes. Closed the follow-up TODO about how conversion stays consistent. No code changed.
+- **Options considered:** Keep the example field name `tempC` or use the unit-neutral name `temp`. Reading: TASK.md Feature 4 and the 2026-12-13 Temperature storage entry.
+- **Decision & justification:** “The Celsius field in the task is only an example; we store the value as `temp` and show Fahrenheit or Celsius based on the selected units.”
+- **Concepts explained:** The name `temp` does not imply Celsius; the selected units determine conversion and display.
+- **TODO:** None for temperature storage and conversion.
+
+## 2026-12-13 — Geocoding provider
+
+- **Did:** No code changed. Chose Open-Meteo Geocoding for city lookup.
+- **Options considered:** Open-Meteo Geocoding or another free, keyless geocoder. Criteria: cost and whether an API key is required. Reading: Open-Meteo Geocoding API documentation.
+- **Decision & justification:** Open-Meteo Geocoding, because it is free and does not require an API key.
+- **Concepts explained:** None.
+- **TODO:** Decide how to handle multiple city matches: use the first result or show a list.
+
+## 2026-12-13 — Handling multiple geocoding matches
+
+- **Did:** No code changed. Chose to use the first geocoding result when multiple cities match.
+- **Options considered:** Use the first result or show a list. Criteria: avoid adding interaction steps while considering the risk of a wrong match. Reading: Open-Meteo Geocoding API documentation.
+- **Decision & justification:** Use the first result. Student's reason: “It’s annoying to make a million choices. The user just wants to see the weather, not make ten choices.”
+- **Concepts explained:** None.
+- **TODO:** None.
+
+**2026-12-13 — Note:** Student asked to defer design decisions until after writing code. I declined that timing and will keep questions brief and focused on the next decision needed.
+
+## 2026-12-13 — Search state in App
+
+- **Did:** No code changed. Chose to keep the current search state in `App` using `useState`.
+- **Options considered:** `useState` in `App`, a custom hook, or the shared reducer. Criteria: where loading, error and result state is easiest to connect and test. Reading: `docs/hooks.md` → Basic Hooks and Custom Hooks.
+- **Decision & justification:** `useState` in `App`, because the app is small and this will be clearer and simpler.
+- **Concepts explained:** None.
+- **TODO:** None.
+
+## 2026-12-14 — Request cancellation and network mocks
+
+- **Did:** Student added AbortController to the search effect and API requests. Student reported 46 tests passing, plus lint, format, and harness checks.
+- **Options considered:** Abort requests or ignore stale responses; mock fetch with vi.spyOn or use MSW. Reading: docs/hooks.md → useEffect; docs/README.md → testing links.
+- **Decision & justification:** AbortController, because it is a modern best-practice approach. vi.spyOn(fetch), because it is built in, needs no additional dependency, and is sufficient for the tests.
+- **Concepts explained:** Aborting cancels requests; ignoring stale responses prevents their results from updating state.
+- **TODO:** Verify imperial search and build. Complete and test per-item refetch.
+
+## 2026-12-14 — API helpers and response validation
+
+- **Did:** Student added shared request helpers, a RequestError type, and type guards for geocoding and weather responses.
+- **Options considered:** Treat the response as unknown and validate it, or use a type assertion. Reading: TypeScript — Narrowing.
+- **Decision & justification:** Use unknown and check the required fields: this is more accurate than simply asserting a type.
+- **Concepts explained:** Type assertions do not validate API data at runtime; type guards can check its shape.
+- **TODO:** None for response validation.

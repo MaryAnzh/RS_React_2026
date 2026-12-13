@@ -26,6 +26,7 @@
     "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
     "paths": {
       "~assets/*": ["./src/assets/*"],
+      "~api": ["./src/api"],
       "~constants": ["./src/constants"],
       "~types": ["./src/types"],
       "~utils": ["./src/utils"],

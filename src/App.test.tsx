@@ -1,8 +1,67 @@
 import { render, screen } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { APP_TITLE } from '~constants';
 import { App } from './App';
+
+const respond = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
+
+const BERLIN = {
+  results: [{ name: 'Berlin', latitude: 52.52, longitude: 13.41 }],
+};
+const PARIS = {
+  results: [{ name: 'Paris', latitude: 48.85, longitude: 2.35 }],
+};
+const FORECAST = { current: { temperature_2m: 12.4, weather_code: 3 } };
+
+const mockNetwork = (geocode: (signal?: AbortSignal | null) => Promise<Response>) =>
+  vi
+    .spyOn(globalThis, 'fetch')
+    .mockImplementation((input, init) =>
+      String(input).includes('geocoding')
+        ? geocode(init?.signal)
+        : Promise.resolve(respond(FORECAST)),
+    );
+
+const deferred = <T,>() => {
+  let resolve!: (value: T) => void;
+  const promise = new Promise<T>((r) => {
+    resolve = r;
+  });
+  return { promise, resolve };
+};
+
+const abortable = (promise: Promise<Response>, signal?: AbortSignal | null) =>
+  new Promise<Response>((resolve, reject) => {
+    signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
+    promise.then(resolve, reject);
+  });
+
+const flush = () =>
+  new Promise<void>((resolve) => {
+    setTimeout(resolve, 0);
+  });
+
+const submitCity = async (user: ReturnType<typeof userEvent.setup>, city: string) => {
+  const input = screen.getByRole('textbox', { name: 'City' });
+  await user.clear(input);
+  await user.type(input, city);
+  await user.click(screen.getByRole('button', { name: 'Search' }));
+};
+
+beforeEach(() => {
+  vi.spyOn(console, 'error');
+});
+
+afterEach(() => {
+  expect(console.error).not.toHaveBeenCalled();
+  vi.restoreAllMocks();
+});
 
 describe('App', () => {
   it('renders the app title as the main heading', () => {
@@ -15,5 +74,59 @@ describe('App', () => {
     expect(screen.getByRole('textbox', { name: 'City' })).toBeInTheDocument();
     expect(screen.getByRole('combobox', { name: 'Units' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Search' })).toBeInTheDocument();
+  });
+});
+
+describe('search', () => {
+  it('shows loading, then the weather card', async () => {
+    const user = userEvent.setup();
+    const berlin = deferred<Response>();
+    mockNetwork(() => berlin.promise);
+    render(<App />);
+
+    await submitCity(user, 'Berlin');
+    expect(screen.getByRole('status')).toHaveTextContent('Loading…');
+
+    berlin.resolve(respond(BERLIN));
+    expect(await screen.findByText('Berlin')).toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('shows an error and clears it on the next successful search', async () => {
+    const user = userEvent.setup();
+    mockNetwork(vi.fn().mockResolvedValueOnce(respond({})).mockResolvedValueOnce(respond(BERLIN)));
+    render(<App />);
+
+    await submitCity(user, 'Nowhere');
+    expect(await screen.findByRole('alert')).toHaveTextContent('City not found');
+
+    await submitCity(user, 'Berlin');
+    expect(await screen.findByText('Berlin')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+});
+
+describe('stale search', () => {
+  it('ignores the answer of a search that was replaced', async () => {
+    const user = userEvent.setup();
+    const berlin = deferred<Response>();
+    const fetchMock = mockNetwork(
+      vi
+        .fn()
+        .mockImplementationOnce((signal?: AbortSignal | null) => abortable(berlin.promise, signal))
+        .mockResolvedValueOnce(respond(PARIS)),
+    );
+    render(<App />);
+
+    await submitCity(user, 'Berlin');
+    await submitCity(user, 'Paris');
+    expect(await screen.findByText('Paris')).toBeInTheDocument();
+
+    berlin.resolve(respond(BERLIN));
+    await flush();
+
+    expect(screen.queryByText('Berlin')).not.toBeInTheDocument();
+    const forecastCalls = fetchMock.mock.calls.filter(([url]) => String(url).includes('forecast'));
+    expect(forecastCalls).toHaveLength(1);
   });
 });
