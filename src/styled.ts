@@ -22,3 +22,9 @@ export const AppHeading = styled(Typography)`
   align-items: center;
   gap: var(--s-2);
 `;
+
+export const Results = styled.section`
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+`;

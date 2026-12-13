@@ -343,3 +343,19 @@
 - **Decision & justification:** Student chose useReducer because the collection has more complex state. A city is saved once; its temperature is converted when the unit system changes.
 - **Concepts explained:** Type assertions do not validate API responses at runtime.
 - **TODO:** Validate the API response. Cleanup approach deferred by student; revisit when connecting requests to useEffect. Determine how unit conversion stays consistent with saved units.
+
+## 2026-12-13 — SavedLocations display
+
+- **Did:** Added a list component with loading, error and empty states, weather cards, and remove/refetch callbacks. Student reported 37 tests passing and lint without warnings or errors.
+- **Options considered:** Explicit status role on a paragraph or the native output element.
+- **Decision & justification:** Student used output for loading; it has an implicit status role and passes lint.
+- **Concepts explained:** SavedLocations receives typed locations and callbacks through props.
+- **TODO:** Connect the list and callbacks to application state.
+
+## 2026-12-13 — App composition
+
+- **Did:** Student exported layout components, added the state alias, and connected the saved-locations reducer and remove callback in App.
+- **Options considered:** Not discussed separately.
+- **Decision & justification:** Student deferred onSearch and onRefetch until Feature 6. WeatherCard will show the current result once result state is populated in Feature 3.
+- **Concepts explained:** The remove callback dispatches an action with the selected location ID.
+- **TODO:** Connect search, result state and refetch; verify the updated app with lint, format, tests and build.

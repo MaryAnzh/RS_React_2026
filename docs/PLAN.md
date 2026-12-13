@@ -36,25 +36,24 @@ How to use this file:
 - [x] Create SVG icons (preview at 16×16 and 64×64) for the favicon and the site logo, using the app colour palette
 - [x] Create script for UI component
 
-- [x] Simple UI kit: `Button`, `Icon`, `Typography`, `Input` (more components are added in later phases, only when a feature needs them) -[x] Typography component -[x] Icon component -[x] Button component -[x] Input component
-
-- [ ] Components decomposed as in TASK (Technical Requirement 3): -[x] `SearchBar`, - [x] `WeatherCard`, #currentStep -[ ]`SavedLocations`
-
-- [ ] Template check: `pnpm lint`, `pnpm format`, `pnpm test`, `pnpm build` pass
-- [ ] Husky pre-commit runs lint and format
+- [x] Simple UI kit: `Button`, `Icon`, `Typography`, `Input`
+- [x] Components decomposed as in TASK (Technical Requirement 3): `SearchBar`, `WeatherCard`
+- [x] `SavedLocations`
+- [x] Template check: `pnpm lint`, `pnpm format`, `pnpm test`, `pnpm build` pass
+- [x] Husky pre-commit runs lint and format
 
 ## Phase 3 — Features
 
 ### Feature 2 — Layout, search input & units selector (10 pts)
 
-- [ ] Layout with a search area and a results area
-- [ ] Controlled search input (`useState`)
-- [ ] Units selector (`metric` / `imperial`) next to the Search button
-- [ ] Tests: input and selector behaviour as the user sees it
+- [x] Layout with a search area and a results area
+- [x] Controlled search input (`useState`)
+- [x] Units selector (`metric` / `imperial`) next to the Search button
+- [x] Tests: input and selector behaviour as the user sees it
 
 ### Feature 3 — Fetch, loading & error (15 pts)
 
-- [ ] Decision logged: how imperial temperature is stored in `weather` (the field is named `tempC`)
+- [x] Decision logged: how imperial temperature is stored in `weather` (the field is named `temp`)
 - [ ] Fetch current weather for the entered city in the selected units
 - [ ] Loading indicator shown while fetching, hidden when done
 - [ ] Human-readable error message; no console errors from failed requests
@@ -62,7 +61,7 @@ How to use this file:
 
 ### Feature 4 — Saved-locations list (15 pts)
 
-- [ ] Decision logged: state tool for the saved-locations collection (`useState` vs `useReducer`)
+- [ ] Decision logged: state tool for the saved-locations collection (`useReducer`)
 - [ ] Data shape matches `SavedLocation` from TASK.md
 - [ ] Each saved item stores the `units` chosen at search time
 - [ ] Add the current result to the saved list

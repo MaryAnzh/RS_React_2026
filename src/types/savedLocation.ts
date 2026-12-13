@@ -14,7 +14,7 @@ export type SavedLocation = {
   latitude: number;
   longitude: number;
   units: UnitsType;
-  weather?: WeatherSnapshot;
   status: FetchStatus;
+  weather?: WeatherSnapshot;
   error?: string;
 };
