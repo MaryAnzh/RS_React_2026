@@ -5,3 +5,4 @@ export * from './props';
 export * from './typography';
 export * from './units';
 export * from './dictionary';
+export * from './weather';

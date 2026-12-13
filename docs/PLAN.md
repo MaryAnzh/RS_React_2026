@@ -38,7 +38,7 @@ How to use this file:
 
 - [x] Simple UI kit: `Button`, `Icon`, `Typography`, `Input` (more components are added in later phases, only when a feature needs them) -[x] Typography component -[x] Icon component -[x] Button component -[x] Input component
 
-- [ ] Components decomposed as in TASK (Technical Requirement 3): -[x] `SearchBar`, #currentStep - [ ] `WeatherCard`, -[ ]`SavedLocations`
+- [ ] Components decomposed as in TASK (Technical Requirement 3): -[x] `SearchBar`, - [x] `WeatherCard`, #currentStep -[ ]`SavedLocations`
 
 - [ ] Template check: `pnpm lint`, `pnpm format`, `pnpm test`, `pnpm build` pass
 - [ ] Husky pre-commit runs lint and format

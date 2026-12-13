@@ -327,3 +327,19 @@
 - **Decision & justification:** Student removed the role to resolve the lint error and changed the weather-icon assertions to getByLabelText.
 - **Concepts explained:** Label-based queries verify the label, not image-role semantics. The max-lines-per-function warning applied to the describe callback.
 - **TODO:** Revisit accessible SVG semantics; passing label-based tests does not establish an image role. Student to update the WeatherCard checkbox in PLAN.md.
+
+## 2026-12-13 — Temperature storage: selected units
+
+- **Did:** Recorded the student's decision to store temperature in the units selected by the user. No code changed in this step.
+- **Options considered:** Store Celsius and convert for display, or store temperature in each location's selected units.
+- **Decision & justification:** Store temperature in the user's selected units. Student cited the task-chat clarification that the provided data shape is an example and may be changed with justification; the storage-specific reason remains to be recorded.
+- **Concepts explained:** The name tempC implies Celsius and would be misleading for a Fahrenheit value.
+- **TODO:** Choose a unit-neutral field name and record the storage-specific justification. Keep units alongside the temperature.
+
+## 2026-12-13 — Saved locations and request cleanup
+
+- **Did:** Student added reducer logic and an API request. No code changed by the assistant.
+- **Options considered:** useState or useReducer for the collection; abort requests or ignore stale results for effect cleanup.
+- **Decision & justification:** Student chose useReducer because the collection has more complex state. A city is saved once; its temperature is converted when the unit system changes.
+- **Concepts explained:** Type assertions do not validate API responses at runtime.
+- **TODO:** Validate the API response. Cleanup approach deferred by student; revisit when connecting requests to useEffect. Determine how unit conversion stays consistent with saved units.
