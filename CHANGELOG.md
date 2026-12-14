@@ -482,3 +482,35 @@
 - **Decision & justification:** Disable it for safety and to avoid possible application problems.
 - **Concepts explained:** None.
 - **TODO:** None.
+
+## 2026-12-14 — Error Boundary placement
+
+- **Did:** Student added a root boundary and local boundaries around the search result and saved locations.
+- **Options considered:** A root boundary, local boundaries, or both. Criterion: whether a failure should hide neighboring blocks.
+- **Decision & justification:** Use both: saved locations should not hide search; the result boundary resets when a new search unmounts it. SearchBar is covered by the root boundary.
+- **Concepts explained:** Unmounting the result boundary clears its error state.
+- **TODO:** Confirm fallback, recovery and logging; add a test trigger and tests.
+
+## 2026-12-14 — Error Boundary fallback and logging
+
+- **Did:** Student added a title per boundary, a retry button, logging and a test trigger.
+- **Options considered:** General or block-specific messages; reload or retry; where to log errors.
+- **Decision & justification:** Pass a title so it is clearer which block failed and specific messages can be added. Log in the class to reduce operations.
+- **Concepts explained:** The trigger throws during render so the boundary can catch it.
+- **TODO:** Test retry and isolation between blocks.
+
+## 2026-12-14 — Failed refetch display revised
+
+- **Did:** Student kept the error-only display for a failed refetch.
+- **Options considered:** Show the error with previous weather or show only the error.
+- **Decision & justification:** Show only the error so the user immediately understands that the request failed.
+- **Concepts explained:** None.
+- **TODO:** None.
+
+## 2026-12-14 — Coverage scope and course clarification
+
+- **Did:** Student ran coverage: statements 96.92%, branches 94.96%, functions 94.79%, lines 98.84%.
+- **Options considered:** Coverage scope was not changed.
+- **Decision & justification:** Unresolved (not student's call) — student reports that coverage penalties were removed; the clarification has not been independently verified.
+- **Concepts explained:** Without `coverage.include`, the report does not necessarily cover all source files; configured exclusions also apply.
+- **TODO:** Reconcile the course clarification with `docs/TASK.md`, which still lists coverage penalties.

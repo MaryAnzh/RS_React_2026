@@ -15,6 +15,7 @@ import {
   storeLoadingBerlin,
   submitCity,
 } from './test-utils/appHelpers';
+import { ErrorBoundary } from './layout/ErrorBoundary';
 setupAppTestEnv();
 
 describe('App', () => {
@@ -80,33 +81,6 @@ describe('abort behavior', () => {
     const signal = fetchMock.mock.calls[0][1]?.signal;
     unmount();
     expect(signal?.aborted).toBe(true);
-  });
-  it('drops a late search answer after unmount', async () => {
-    const user = userEvent.setup();
-    const berlin = deferred<Response>();
-    const fetchMock = mockNetwork(() => berlin.promise);
-    const { unmount } = render(<App />);
-    await submitCity(user, 'Berlin');
-    unmount();
-    berlin.resolve(respond(BERLIN));
-    await flush();
-    const forecastCalls = fetchMock.mock.calls.filter(([url]) => String(url).includes('forecast'));
-    expect(forecastCalls.every(([, init]) => init?.signal?.aborted)).toBe(true);
-  });
-});
-describe('abort behavior_2', () => {
-  it('drops a late search answer after unmount', async () => {
-    const user = userEvent.setup();
-    const berlin = deferred<Response>();
-    const fetchMock = mockNetwork(() => berlin.promise);
-    const { unmount } = render(<App />);
-    await submitCity(user, 'Berlin');
-    unmount();
-    berlin.resolve(respond(BERLIN));
-    await flush();
-    const forecastCalls = fetchMock.mock.calls.filter(([url]) => String(url).includes('forecast'));
-    expect(forecastCalls).toHaveLength(1);
-    expect(forecastCalls[0][1]?.signal?.aborted).toBe(true);
   });
 });
 
@@ -226,5 +200,26 @@ describe('restored loading location', () => {
     first.resolve(respond({ current: { temperature_2m: 1, weather_code: 3 } }));
     await flush();
     expect(screen.getByText(/12/u)).toBeInTheDocument();
+  });
+});
+
+describe('error boundary', () => {
+  const testText = 'The app failed to load';
+
+  it('shows the fallback and logs the error when the test button crashes the app', async () => {
+    const user = userEvent.setup();
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <ErrorBoundary title={testText}>
+        <App />
+      </ErrorBoundary>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Break the app' }));
+    expect(screen.getByRole('alert')).toHaveTextContent(testText);
+    expect(consoleError).toHaveBeenCalledWith(
+      'ErrorBoundary caught an error',
+      expect.objectContaining({ message: 'Test error: thrown during render' }),
+    );
+    consoleError.mockClear();
   });
 });

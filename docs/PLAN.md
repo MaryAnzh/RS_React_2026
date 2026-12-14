@@ -88,12 +88,12 @@ How to use this file:
 
 ### Feature 7 — Error Boundary (15 pts)
 
-- [ ] Decision logged: boundary placement, fallback, recovery
-- [ ] Decision logged: what the boundary logs and where
-- [ ] Class-based `ErrorBoundary` (the only class component)
-- [ ] Fallback UI shown when a child throws
-- [ ] Test button triggers an error; the error is logged
-- [ ] Tests: fallback rendered
+- [x] Decision logged: boundary placement, fallback, recovery
+- [x] Decision logged: what the boundary logs and where
+- [x] Class-based `ErrorBoundary` (the only class component)
+- [x] Fallback UI shown when a child throws
+- [x] Test button triggers an error; the error is logged
+- [x] Tests: fallback rendered
 
 ### Feature 8 — Unit tests (20 pts)
 
@@ -135,7 +135,7 @@ Tokens diary:
 
 [x] Feature 5, persistence (10): сохранение между перезагрузками через кастомный хук useLocalStorage.
 
-[+/-] Feature 6, useEffect (10): запросы через useEffect, cleanup (abort или игнор устаревших ответов, без обновления после unmount, без дублей).
+[x] Feature 6, useEffect (10): запросы через useEffect, cleanup (abort или игнор устаревших ответов, без обновления после unmount, без дублей).
 
 [ ] Feature 7, Error Boundary (15): class-компонент с fallback UI, кнопка-триггер ошибки, ошибка логируется.
 
