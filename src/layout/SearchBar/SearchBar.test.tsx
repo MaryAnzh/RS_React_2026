@@ -52,3 +52,14 @@ describe('SearchBar', () => {
     expect(onSearch).not.toHaveBeenCalled();
   });
 });
+
+describe('SearchBar while loading', () => {
+  it('ignores submit while loading', async () => {
+    const user = userEvent.setup();
+    const onSearch = vi.fn();
+    render(<SearchBar onSearch={onSearch} isLoading />);
+    await user.type(screen.getByLabelText('City'), 'Paris{Enter}');
+    expect(screen.getByRole('button', { name: 'Search' })).toBeDisabled();
+    expect(onSearch).not.toHaveBeenCalled();
+  });
+});

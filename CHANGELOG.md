@@ -442,3 +442,43 @@
 - **Decision & justification:** Separate storage, reducer integration, and rendering to divide responsibilities and follow the task. Persist `loading` so reload starts a new request and continues the previous operation.
 - **Concepts explained:** None.
 - **TODO:** Complete validation and error reporting; test restored loading and run checks.
+
+## 2026-12-14 — Search effect trigger
+
+- **Did:** Search submit stores a query object; the effect fetches when it changes.
+- **Options considered:** Store a query object or a separate trigger identifier. Criterion: repeating the same search.
+- **Decision & justification:** Store the query object: the app is small and this is more convenient. The task requires fetching through useEffect.
+- **Concepts explained:** The task requires an effect, not a particular trigger.
+- **TODO:** Test repeated searches.
+
+## 2026-12-14 — Repeated requests
+
+- **Did:** No code changed.
+- **Options considered:** Disable the buttons or check loading in the handlers. Criteria: user feedback and handler protection. Reading: `docs/hooks.md` → `useEffect`.
+- **Decision & justification:** Deferred by student — compare the approaches while working on Feature 6.
+- **Concepts explained:** None.
+- **TODO:** Revisit the choice and test repeated clicks.
+
+## 2026-12-14 — Search during loading
+
+- **Did:** Student chose to disable Search while a request is loading.
+- **Options considered:** Disable the button or check loading in the handler.
+- **Decision & justification:** Disable Search; student expected fewer unnecessary checks and memory savings.
+- **Concepts explained:** Disabling the button prevents repeat clicks; significant memory savings are not guaranteed.
+- **TODO:** Revisit Refetch behavior and test repeated submission.
+
+## 2026-12-14 — Refetch during loading
+
+- **Did:** Student disabled Refetch during loading and added a repeated-click test.
+- **Options considered:** Disable the button or check loading in the handler.
+- **Decision & justification:** Disable Refetch to prevent another request while the previous one is running.
+- **Concepts explained:** None.
+- **TODO:** None for repeated Refetch clicks.
+
+## 2026-12-14 — Remove during loading
+
+- **Did:** Student disabled Remove while the location is loading.
+- **Options considered:** Disable Remove during loading; alternatives were not discussed.
+- **Decision & justification:** Disable it for safety and to avoid possible application problems.
+- **Concepts explained:** None.
+- **TODO:** None.

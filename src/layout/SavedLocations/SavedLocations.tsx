@@ -23,12 +23,16 @@ function SavedLocationItem({
         <Button
           text="Refetch"
           aria-label={`Refetch ${location.name}`}
+          disabled={location.status === 'loading'}
           onClick={() => dispatch({ type: 'refetchStarted', id: location.id })}
+          colorVariant="ACCENT"
         />
         <Button
           text="Remove"
           aria-label={`Remove ${location.name}`}
           onClick={() => dispatch({ type: 'removed', id: location.id })}
+          disabled={location.status === 'loading'}
+          colorVariant="SECONDARY"
         />
       </S.Actions>
     </S.Item>

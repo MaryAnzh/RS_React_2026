@@ -72,11 +72,11 @@ How to use this file:
 
 ### Feature 5 — Persistence via `useLocalStorage` (10 pts)
 
-- [ ] Decision logged: what belongs in the custom hook vs inline
-- [ ] Decision logged: what is persisted (for example, not a `loading` status)
-- [ ] `useLocalStorage` implemented as a reusable hook
-- [ ] Saved locations survive a reload
-- [ ] Tests: hook behaviour
+- [x] Decision logged: what belongs in the custom hook vs inline
+- [x] Decision logged: what is persisted (for example, not a `loading` status)
+- [x] `useLocalStorage` implemented as a reusable hook
+- [x] Saved locations survive a reload
+- [x] Tests: hook behaviour
 
 ### Feature 6 — Data fetching via `useEffect` (10 pts)
 
@@ -123,7 +123,7 @@ Tokens diary:
 12,12 - 344
 13,12 - 441
 
-Баллы за задание (5+10+20+15+15=65 / 100):
+Баллы за задание (5+10+20+15+15+10=75 / 100):
 
 [x] Feature 1, проект (5): Vite react-ts, Oxlint, Oxfmt, Husky с pre-commit (lint + format), TypeScript без any и ts-ignore.
 
@@ -133,7 +133,7 @@ Tokens diary:
 
 [+] Feature 4, список сохранённых (15): добавить, удалить, обновить каждый элемент отдельно; список по форме SavedLocation.
 
-[ ] Feature 5, persistence (10): сохранение между перезагрузками через кастомный хук useLocalStorage.
+[x] Feature 5, persistence (10): сохранение между перезагрузками через кастомный хук useLocalStorage.
 
 [+/-] Feature 6, useEffect (10): запросы через useEffect, cleanup (abort или игнор устаревших ответов, без обновления после unmount, без дублей).
 

@@ -9,14 +9,14 @@ import { Input } from '../../components/ui';
 const isUnits = (value: string): value is UnitsType =>
   value === UNITS.METRIC || value === UNITS.IMPERIAL;
 
-export function SearchBar({ onSearch }: SearchBarProps) {
+export function SearchBar({ onSearch, isLoading = false }: SearchBarProps) {
   const [city, setCity] = useState('');
   const [units, setUnits] = useState<UnitsType>(UNITS.METRIC);
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmedCity = city.trim();
-    if (!trimmedCity) return;
+    if (isLoading || !trimmedCity) return;
     onSearch({ city: trimmedCity, units });
   };
 
@@ -43,7 +43,13 @@ export function SearchBar({ onSearch }: SearchBarProps) {
         <option value={UNITS.METRIC}>°C</option>
         <option value={UNITS.IMPERIAL}>°F</option>
       </S.UnitsSelect>
-      <S.SubmitButton type="submit" text="Search" colorVariant="ACCENT" size="LG" />
+      <S.SubmitButton
+        type="submit"
+        text="Search"
+        colorVariant="ACCENT"
+        size="LG"
+        disabled={isLoading}
+      />
     </S.SearchForm>
   );
 }

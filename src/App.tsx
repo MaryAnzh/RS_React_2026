@@ -29,7 +29,7 @@ export function App() {
   return (
     <S.AppWrap>
       <AppHeading />
-      <SearchBar onSearch={handleSearch} />
+      <SearchBar onSearch={handleSearch} isLoading={search.status === 'loading'} />{' '}
       {search.status === 'loading' && <output>Loading…</output>}
       {search.status === 'error' && <p role="alert">{search.message}</p>}
       {search.status === 'success' && (

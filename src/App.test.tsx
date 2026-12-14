@@ -1,68 +1,21 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { APP_TITLE, SAVED_LOCATIONS_KEY } from '~constants';
+import { StrictMode } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import { APP_TITLE } from '~constants';
 import { App } from './App';
-
-const respond = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { 'Content-Type': 'application/json' },
-  });
-
-const BERLIN = {
-  results: [{ name: 'Berlin', latitude: 52.52, longitude: 13.41 }],
-};
-const PARIS = {
-  results: [{ name: 'Paris', latitude: 48.85, longitude: 2.35 }],
-};
-const FORECAST = { current: { temperature_2m: 12.4, weather_code: 3 } };
-
-const mockNetwork = (geocode: (signal?: AbortSignal | null) => Promise<Response>) =>
-  vi
-    .spyOn(globalThis, 'fetch')
-    .mockImplementation((input, init) =>
-      String(input).includes('geocoding')
-        ? geocode(init?.signal)
-        : Promise.resolve(respond(FORECAST)),
-    );
-
-const deferred = <T,>() => {
-  let resolve!: (value: T) => void;
-  const promise = new Promise<T>((r) => {
-    resolve = r;
-  });
-  return { promise, resolve };
-};
-
-const abortable = (promise: Promise<Response>, signal?: AbortSignal | null) =>
-  new Promise<Response>((resolve, reject) => {
-    signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
-    promise.then(resolve, reject);
-  });
-
-const flush = () =>
-  new Promise<void>((resolve) => {
-    setTimeout(resolve, 0);
-  });
-
-const submitCity = async (user: ReturnType<typeof userEvent.setup>, city: string) => {
-  const input = screen.getByRole('textbox', { name: 'City' });
-  await user.clear(input);
-  await user.type(input, city);
-  await user.click(screen.getByRole('button', { name: 'Search' }));
-};
-
-beforeEach(() => {
-  localStorage.clear();
-  vi.spyOn(console, 'error');
-});
-
-afterEach(() => {
-  expect(console.error).not.toHaveBeenCalled();
-  vi.restoreAllMocks();
-});
+import {
+  BERLIN,
+  deferred,
+  FORECAST,
+  flush,
+  mockNetwork,
+  respond,
+  setupAppTestEnv,
+  storeLoadingBerlin,
+  submitCity,
+} from './test-utils/appHelpers';
+setupAppTestEnv();
 
 describe('App', () => {
   it('renders the app title as the main heading', () => {
@@ -107,28 +60,53 @@ describe('search', () => {
   });
 });
 
-describe('stale search', () => {
-  it('ignores the answer of a search that was replaced', async () => {
+describe('abort behavior', () => {
+  it('does not start a second search while one is loading', async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn<typeof fetch>(() => new Promise<Response>(() => {}));
+    vi.stubGlobal('fetch', fetchMock);
+    render(<App />);
+    await submitCity(user, 'Berlin');
+    await user.type(screen.getByRole('textbox', { name: 'City' }), 'Paris{Enter}');
+    expect(screen.getByRole('button', { name: 'Search' })).toBeDisabled();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+  it('aborts a pending search on unmount', async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn<typeof fetch>(() => new Promise<Response>(() => {}));
+    vi.stubGlobal('fetch', fetchMock);
+    const { unmount } = render(<App />);
+    await submitCity(user, 'Berlin');
+    const signal = fetchMock.mock.calls[0][1]?.signal;
+    unmount();
+    expect(signal?.aborted).toBe(true);
+  });
+  it('drops a late search answer after unmount', async () => {
     const user = userEvent.setup();
     const berlin = deferred<Response>();
-    const fetchMock = mockNetwork(
-      vi
-        .fn()
-        .mockImplementationOnce((signal?: AbortSignal | null) => abortable(berlin.promise, signal))
-        .mockResolvedValueOnce(respond(PARIS)),
-    );
-    render(<App />);
-
+    const fetchMock = mockNetwork(() => berlin.promise);
+    const { unmount } = render(<App />);
     await submitCity(user, 'Berlin');
-    await submitCity(user, 'Paris');
-    expect(await screen.findByText('Paris')).toBeInTheDocument();
-
+    unmount();
     berlin.resolve(respond(BERLIN));
     await flush();
-
-    expect(screen.queryByText('Berlin')).not.toBeInTheDocument();
+    const forecastCalls = fetchMock.mock.calls.filter(([url]) => String(url).includes('forecast'));
+    expect(forecastCalls.every(([, init]) => init?.signal?.aborted)).toBe(true);
+  });
+});
+describe('abort behavior_2', () => {
+  it('drops a late search answer after unmount', async () => {
+    const user = userEvent.setup();
+    const berlin = deferred<Response>();
+    const fetchMock = mockNetwork(() => berlin.promise);
+    const { unmount } = render(<App />);
+    await submitCity(user, 'Berlin');
+    unmount();
+    berlin.resolve(respond(BERLIN));
+    await flush();
     const forecastCalls = fetchMock.mock.calls.filter(([url]) => String(url).includes('forecast'));
     expect(forecastCalls).toHaveLength(1);
+    expect(forecastCalls[0][1]?.signal?.aborted).toBe(true);
   });
 });
 
@@ -180,13 +158,29 @@ describe('refetch saved location', () => {
       expect(forecastCalls).toHaveLength(2);
     });
   });
+
+  it('does not send another forecast request when Refetch is clicked again while loading', async () => {
+    const user = userEvent.setup();
+    const fetchMock = mockNetwork(() => Promise.resolve(respond(BERLIN)));
+    render(<App />);
+    await submitCity(user, 'Berlin');
+    await user.click(await screen.findByRole('button', { name: 'Save' }));
+
+    fetchMock.mockImplementation(() => new Promise<Response>(() => {}));
+    const refetch = screen.getByRole('button', { name: 'Refetch Berlin' });
+    await user.click(refetch);
+    fireEvent.click(refetch);
+
+    expect(refetch).toBeDisabled();
+    const forecastCalls = fetchMock.mock.calls.filter(([url]) => String(url).includes('forecast'));
+    expect(forecastCalls).toHaveLength(2);
+  });
 });
 
 describe('saved locations persistence', () => {
   it('keeps saved locations after a reload', async () => {
     const user = userEvent.setup();
     mockNetwork(() => Promise.resolve(respond(BERLIN)));
-
     const first = render(<App />);
     await submitCity(user, 'Berlin');
     await user.click(await screen.findByRole('button', { name: 'Save' }));
@@ -195,23 +189,12 @@ describe('saved locations persistence', () => {
     render(<App />);
     expect(await screen.findByText('Berlin')).toBeInTheDocument();
   });
+});
 
+describe('restored loading location', () => {
   it('requests the forecast again when a location was loading at reload', async () => {
-    localStorage.setItem(
-      SAVED_LOCATIONS_KEY,
-      JSON.stringify([
-        {
-          id: '52.52,13.41',
-          name: 'Berlin',
-          latitude: 52.52,
-          longitude: 13.41,
-          units: 'metric',
-          status: 'loading',
-        },
-      ]),
-    );
+    storeLoadingBerlin();
     const fetchMock = mockNetwork(() => Promise.resolve(respond(BERLIN)));
-
     render(<App />);
 
     await waitFor(() => {
@@ -221,5 +204,27 @@ describe('saved locations persistence', () => {
       expect(forecastCalls).toHaveLength(1);
     });
     expect(await screen.findByRole('button', { name: 'Refetch Berlin' })).toBeInTheDocument();
+  });
+
+  it('applies only the second request of a restored loading location in StrictMode', async () => {
+    storeLoadingBerlin();
+    const first = deferred<Response>();
+    const fetchMock = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementationOnce(() => first.promise)
+      .mockImplementation(() => Promise.resolve(respond(FORECAST)));
+
+    render(
+      <StrictMode>
+        <App />
+      </StrictMode>,
+    );
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    expect(await screen.findByText(/12/u)).toBeInTheDocument();
+
+    first.resolve(respond({ current: { temperature_2m: 1, weather_code: 3 } }));
+    await flush();
+    expect(screen.getByText(/12/u)).toBeInTheDocument();
   });
 });

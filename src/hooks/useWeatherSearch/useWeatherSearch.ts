@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { SearchQuery } from '~layout';
+import type { SearchQuery } from '~types';
 import { loadWeather, type SearchState } from '~state';
 
 export function useWeatherSearch() {
