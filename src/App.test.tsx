@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { APP_TITLE } from '~constants';
+import { APP_TITLE, SAVED_LOCATIONS_KEY } from '~constants';
 import { App } from './App';
 
 const respond = (body: unknown, status = 200) =>
@@ -55,6 +55,7 @@ const submitCity = async (user: ReturnType<typeof userEvent.setup>, city: string
 };
 
 beforeEach(() => {
+  localStorage.clear();
   vi.spyOn(console, 'error');
 });
 
@@ -160,8 +161,10 @@ describe('saved locations', () => {
     expect(await screen.findByRole('button', { name: 'Already saved' })).toBeDisabled();
     expect(screen.getAllByRole('button', { name: 'Remove Berlin' })).toHaveLength(1);
   });
+});
 
-  it('refetches a saved location with a second forecast request', async () => {
+describe('refetch saved location', () => {
+  it('re-fetches a saved location with a second forecast request', async () => {
     const user = userEvent.setup();
     const fetchMock = mockNetwork(() => Promise.resolve(respond(BERLIN)));
     render(<App />);
@@ -176,5 +179,47 @@ describe('saved locations', () => {
       );
       expect(forecastCalls).toHaveLength(2);
     });
+  });
+});
+
+describe('saved locations persistence', () => {
+  it('keeps saved locations after a reload', async () => {
+    const user = userEvent.setup();
+    mockNetwork(() => Promise.resolve(respond(BERLIN)));
+
+    const first = render(<App />);
+    await submitCity(user, 'Berlin');
+    await user.click(await screen.findByRole('button', { name: 'Save' }));
+    first.unmount();
+
+    render(<App />);
+    expect(await screen.findByText('Berlin')).toBeInTheDocument();
+  });
+
+  it('requests the forecast again when a location was loading at reload', async () => {
+    localStorage.setItem(
+      SAVED_LOCATIONS_KEY,
+      JSON.stringify([
+        {
+          id: '52.52,13.41',
+          name: 'Berlin',
+          latitude: 52.52,
+          longitude: 13.41,
+          units: 'metric',
+          status: 'loading',
+        },
+      ]),
+    );
+    const fetchMock = mockNetwork(() => Promise.resolve(respond(BERLIN)));
+
+    render(<App />);
+
+    await waitFor(() => {
+      const forecastCalls = fetchMock.mock.calls.filter(([url]) =>
+        String(url).includes('forecast'),
+      );
+      expect(forecastCalls).toHaveLength(1);
+    });
+    expect(await screen.findByRole('button', { name: 'Refetch Berlin' })).toBeInTheDocument();
   });
 });

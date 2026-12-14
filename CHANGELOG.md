@@ -434,3 +434,11 @@
 - **Decision & justification:** Show the previous weather together with the error because it is convenient for the user.
 - **Concepts explained:** None.
 - **TODO:** Update `SavedLocationBody` to display both.
+
+## 2026-12-14 — Saved locations persistence
+
+- **Did:** Student added `useLocalStorage` and `useSavedLocations`.
+- **Options considered:** Persistence inline or in a reusable hook; restoring `loading` or resetting it.
+- **Decision & justification:** Separate storage, reducer integration, and rendering to divide responsibilities and follow the task. Persist `loading` so reload starts a new request and continues the previous operation.
+- **Concepts explained:** None.
+- **TODO:** Complete validation and error reporting; test restored loading and run checks.

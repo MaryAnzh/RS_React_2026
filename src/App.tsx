@@ -1,10 +1,8 @@
-import { useReducer } from 'react';
-
 import { Button, Icon } from '~components';
 import { APP_TITLE } from '~constants';
 import { SavedLocations, SearchBar, WeatherCard } from '~layout';
-import { buildSavedLocation, savedLocationsReducer } from '~state';
-import { useWeatherSearch } from '~hooks';
+import { buildSavedLocation } from '~state';
+import { useWeatherSearch, useSavedLocations } from '~hooks';
 
 import './styles/app.css';
 import * as S from './styled';
@@ -19,7 +17,7 @@ function AppHeading() {
 }
 
 export function App() {
-  const [locations, dispatch] = useReducer(savedLocationsReducer, []);
+  const [locations, dispatch] = useSavedLocations();
   const { search, handleSearch } = useWeatherSearch();
 
   const found =
