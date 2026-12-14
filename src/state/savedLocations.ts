@@ -20,6 +20,7 @@ export const buildSavedLocation = (
   units: UnitsType,
   weather: WeatherSnapshot,
 ): SavedLocation => ({
+  // Same coordinates mean the same place; units are not part of the id.
   id: `${place.latitude},${place.longitude}`,
   ...place,
   units,

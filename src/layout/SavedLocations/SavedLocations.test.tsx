@@ -16,11 +16,14 @@ const minsk: SavedLocation = {
   weather: { temp: 4.6, code: 3, fetchedAt: 1765620000000 },
 };
 
+vi.mock('~api', () => ({
+  fetchWeather: vi.fn(() => new Promise(() => {})),
+}));
+
 function renderList(locations: SavedLocation[] = [minsk]) {
-  const onRemove = vi.fn();
-  const onRefetch = vi.fn();
-  render(<SavedLocations locations={locations} onRemove={onRemove} onRefetch={onRefetch} />);
-  return { onRemove, onRefetch };
+  const dispatch = vi.fn();
+  render(<SavedLocations locations={locations} dispatch={dispatch} />);
+  return { dispatch };
 }
 
 describe('SavedLocations', () => {
@@ -45,17 +48,23 @@ describe('SavedLocations', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Minsk');
   });
 
-  it('calls onRefetch with the location id', async () => {
+  it('dispatches refetchStarted for the location', async () => {
     const user = userEvent.setup();
-    const { onRefetch } = renderList();
+    const { dispatch } = renderList();
     await user.click(screen.getByRole('button', { name: 'Refetch Minsk' }));
-    expect(onRefetch).toHaveBeenCalledWith('minsk-metric');
+    expect(dispatch).toHaveBeenCalledWith({
+      type: 'refetchStarted',
+      id: 'minsk-metric',
+    });
   });
 
-  it('calls onRemove with the location id', async () => {
+  it('dispatches removed for the location', async () => {
     const user = userEvent.setup();
-    const { onRemove } = renderList();
+    const { dispatch } = renderList();
     await user.click(screen.getByRole('button', { name: 'Remove Minsk' }));
-    expect(onRemove).toHaveBeenCalledWith('minsk-metric');
+    expect(dispatch).toHaveBeenCalledWith({
+      type: 'removed',
+      id: 'minsk-metric',
+    });
   });
 });

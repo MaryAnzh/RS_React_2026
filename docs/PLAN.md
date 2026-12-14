@@ -62,13 +62,13 @@ How to use this file:
 ### Feature 4 — Saved-locations list (15 pts)
 
 - [x] Decision logged: state tool for the saved-locations collection (`useReducer`)
-- [ ] Data shape matches `SavedLocation` from TASK.md
-- [ ] Each saved item stores the `units` chosen at search time
-- [ ] Add the current result to the saved list
-- [ ] Remove an item
-- [ ] Refetch each item individually
-- [ ] Saved locations shown as a list
-- [ ] Tests: update logic is pure and tested
+- [x] Data shape matches `SavedLocation` from TASK.md
+- [x] Each saved item stores the `units` chosen at search time
+- [x] Add the current result to the saved list
+- [x] Remove an item
+- [x] Refetch each item individually
+- [x] Saved locations shown as a list
+- [x] Tests: update logic is pure and tested
 
 ### Feature 5 — Persistence via `useLocalStorage` (10 pts)
 
@@ -98,10 +98,10 @@ How to use this file:
 ### Feature 8 — Unit tests (20 pts)
 
 - [x] Decision logged: how to mock the network (`vi.mock`)
-- [ ] Decision logged: test strategy
-- [ ] Vitest + RTL tests for components, the custom hook, and the reducer (if `useReducer` is chosen)
-- [ ] All external calls mocked; no real network
-- [ ] Coverage: statements ≥80%, branch/function/line ≥50% (`pnpm coverage`)
+- [x] Decision logged: test strategy
+- [x] Vitest + RTL tests for components, the custom hook, and the reducer (if `useReducer` is chosen)
+- [x] All external calls mocked; no real network
+- [x] Coverage: statements ≥80%, branch/function/line ≥50% (`pnpm coverage`)
 
 ## Phase 4 — Delivery
 
@@ -121,8 +121,9 @@ Tokens diary:
 10,12 - 235,8
 11,12 - 311
 12,12 - 344
+13,12 - 441
 
-Баллы за задание (5+10+20+15=50 / 100):
+Баллы за задание (5+10+20+15+15=65 / 100):
 
 [x] Feature 1, проект (5): Vite react-ts, Oxlint, Oxfmt, Husky с pre-commit (lint + format), TypeScript без any и ts-ignore.
 
@@ -130,7 +131,7 @@ Tokens diary:
 
 [x] Feature 3, fetch, loading, error (15): запрос погоды в выбранных units, индикатор загрузки, понятное сообщение об ошибке, чистая консоль.
 
-[+/-] Feature 4, список сохранённых (15): добавить, удалить, обновить каждый элемент отдельно; список по форме SavedLocation.
+[+] Feature 4, список сохранённых (15): добавить, удалить, обновить каждый элемент отдельно; список по форме SavedLocation.
 
 [ ] Feature 5, persistence (10): сохранение между перезагрузками через кастомный хук useLocalStorage.
 

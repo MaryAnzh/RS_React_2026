@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -128,5 +128,53 @@ describe('stale search', () => {
     expect(screen.queryByText('Berlin')).not.toBeInTheDocument();
     const forecastCalls = fetchMock.mock.calls.filter(([url]) => String(url).includes('forecast'));
     expect(forecastCalls).toHaveLength(1);
+  });
+});
+
+describe('saved locations', () => {
+  it('saves a found place and removes it from the list', async () => {
+    const user = userEvent.setup();
+    mockNetwork(() => Promise.resolve(respond(BERLIN)));
+    render(<App />);
+
+    await submitCity(user, 'Berlin');
+    await user.click(await screen.findByRole('button', { name: 'Save' }));
+    expect(screen.getByRole('button', { name: 'Remove Berlin' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Remove Berlin' }));
+    expect(screen.queryByRole('button', { name: 'Remove Berlin' })).not.toBeInTheDocument();
+    expect(screen.getByText('No saved locations yet.')).toBeInTheDocument();
+  });
+
+  it('keeps one entry when the same place is saved in other units', async () => {
+    const user = userEvent.setup();
+    mockNetwork(() => Promise.resolve(respond(BERLIN)));
+    render(<App />);
+
+    await submitCity(user, 'Berlin');
+    await user.click(await screen.findByRole('button', { name: 'Save' }));
+
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Units' }), 'imperial');
+    await submitCity(user, 'Berlin');
+
+    expect(await screen.findByRole('button', { name: 'Already saved' })).toBeDisabled();
+    expect(screen.getAllByRole('button', { name: 'Remove Berlin' })).toHaveLength(1);
+  });
+
+  it('refetches a saved location with a second forecast request', async () => {
+    const user = userEvent.setup();
+    const fetchMock = mockNetwork(() => Promise.resolve(respond(BERLIN)));
+    render(<App />);
+
+    await submitCity(user, 'Berlin');
+    await user.click(await screen.findByRole('button', { name: 'Save' }));
+    await user.click(screen.getByRole('button', { name: 'Refetch Berlin' }));
+
+    await waitFor(() => {
+      const forecastCalls = fetchMock.mock.calls.filter(([url]) =>
+        String(url).includes('forecast'),
+      );
+      expect(forecastCalls).toHaveLength(2);
+    });
   });
 });

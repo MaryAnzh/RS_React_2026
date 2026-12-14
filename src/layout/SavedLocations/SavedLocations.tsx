@@ -1,58 +1,47 @@
 import { Button } from '~components';
 import type { SavedLocation } from '~types';
-
-import { WeatherCard } from '../WeatherCard';
 import type { SavedLocationsProps } from './types';
+import { useLocationRefetch } from '~hooks';
+
+import { SavedLocationBody } from './components/SavedLocationBody';
+
 import * as S from './styled';
 
-function SavedLocationBody({ location }: { location: SavedLocation }) {
-  if (location.status === 'loading') {
-    return <S.Status as="output">{`Loading ${location.name}…`}</S.Status>;
-  }
-
-  if (location.status === 'error') {
-    return (
-      <S.Status role="alert">{`Could not load weather for ${location.name}: ${location.error ?? 'Could not load weather.'}.`}</S.Status>
-    );
-  }
-
-  if (!location.weather) {
-    return <S.Status>{`No data yet for ${location.name}.`}</S.Status>;
-  }
+function SavedLocationItem({
+  location,
+  dispatch,
+}: {
+  location: SavedLocation;
+  dispatch: SavedLocationsProps['dispatch'];
+}) {
+  useLocationRefetch(location, dispatch);
 
   return (
-    <WeatherCard
-      city={location.name}
-      temperature={location.weather.temp}
-      code={location.weather.code}
-      units={location.units}
-    />
+    <S.Item>
+      <SavedLocationBody location={location} />
+      <S.Actions>
+        <Button
+          text="Refetch"
+          aria-label={`Refetch ${location.name}`}
+          onClick={() => dispatch({ type: 'refetchStarted', id: location.id })}
+        />
+        <Button
+          text="Remove"
+          aria-label={`Remove ${location.name}`}
+          onClick={() => dispatch({ type: 'removed', id: location.id })}
+        />
+      </S.Actions>
+    </S.Item>
   );
 }
 
-export function SavedLocations({ locations, onRemove, onRefetch }: SavedLocationsProps) {
-  if (locations.length === 0) {
-    return <S.Status>No saved locations yet.</S.Status>;
-  }
+export function SavedLocations({ locations, dispatch }: SavedLocationsProps) {
+  if (locations.length === 0) return <S.Status>No saved locations yet.</S.Status>;
 
   return (
     <S.List>
       {locations.map((location) => (
-        <S.Item key={location.id}>
-          <SavedLocationBody location={location} />
-          <S.Actions>
-            <Button
-              text="Refetch"
-              aria-label={`Refetch ${location.name}`}
-              onClick={() => onRefetch(location.id)}
-            />
-            <Button
-              text="Remove"
-              aria-label={`Remove ${location.name}`}
-              onClick={() => onRemove(location.id)}
-            />
-          </S.Actions>
-        </S.Item>
+        <SavedLocationItem key={location.id} location={location} dispatch={dispatch} />
       ))}
     </S.List>
   );

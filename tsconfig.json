@@ -34,6 +34,7 @@
       "~styles": ["./src/styles"],
       "~components": ["./src/components"],
       "~state": ["./src/state"],
+      "~hooks/*": ["./src/hooks/*"],
       "~layout": ["./src/layout"],
       "~pages": ["./src/pages"]
     }

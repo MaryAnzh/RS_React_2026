@@ -6,7 +6,7 @@ export type SearchState =
   | { status: 'loading' }
   | {
       status: 'success';
-      city: string;
+      place: { name: string; latitude: number; longitude: number };
       units: UnitsType;
       weather: WeatherSnapshot;
     }
@@ -30,7 +30,7 @@ export const loadWeather = async (
   try {
     const place = await geocodeCity(city, signal);
     const weather = await fetchWeather({ ...place, units }, signal);
-    return { status: 'success', city: place.name, units, weather };
+    return { status: 'success', place, units, weather };
   } catch (error) {
     return { status: 'error', message: errorMessage(error) };
   }

@@ -409,3 +409,28 @@
 - **Decision & justification:** Use unknown and check the required fields: this is more accurate than simply asserting a type.
 - **Concepts explained:** Type assertions do not validate API data at runtime; type guards can check its shape.
 - **TODO:** None for response validation.
+
+## 2026-12-14 — Saved locations and testing strategy
+
+- **Did:** Student moved the refetch hook to `hooks`, added an alias, and updated the app and tests.
+- **Options considered:** Hook placement; refetch via status, click handler, or App; coordinate or generated ID; duplicate handling; keeping or clearing cached weather; reducer, hook, and UI testing. Reading: `docs/hooks.md`, `docs/README.md`, and `docs/TASK.md`.
+- **Decision & justification:** Hook in `hooks` for separation by layer; reducer status triggers refetch for request and abort control; coordinates identify a location and help with persistence. Disable Save and show “Already saved” because it is clearer and more convenient. Keep previous weather on error because seeing both is convenient.
+- **Decision & justification:** Test the pure reducer directly, the hook with `renderHook` and mocked API, and UI by role and text; mock the network.
+- **Concepts explained:** None.
+- **TODO:** Deferred by student: check repeated refetch during loading in Feature 6.
+
+## 2026-12-14 — App function length
+
+- **Did:** Student extracted search state and effect into `useWeatherSearch`, and the heading into `AppHeading`.
+- **Options considered:** Extract search logic into a hook. Criterion: the lint limit on App function length.
+- **Decision & justification:** Extract the logic into a separate hook to address the function length limit.
+- **Concepts explained:** None.
+- **TODO:** Verify lint and tests.
+
+## 2026-12-14 — Failed refetch display
+
+- **Did:** Reconfirmed the existing decision; no code changed.
+- **Options considered:** Show cached weather with the error or show only the error.
+- **Decision & justification:** Show the previous weather together with the error because it is convenient for the user.
+- **Concepts explained:** None.
+- **TODO:** Update `SavedLocationBody` to display both.
