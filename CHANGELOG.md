@@ -514,3 +514,11 @@
 - **Decision & justification:** Unresolved (not student's call) — student reports that coverage penalties were removed; the clarification has not been independently verified.
 - **Concepts explained:** Without `coverage.include`, the report does not necessarily cover all source files; configured exclusions also apply.
 - **TODO:** Reconcile the course clarification with `docs/TASK.md`, which still lists coverage penalties.
+
+## 2026-12-14 — RequestError class
+
+- **Did:** Checked `RequestError` against the task penalties.
+- **Options considered:** No design decision in this step.
+- **Decision & justification:** `RequestError` extends `Error`; it is not a React component, so the class-component penalty does not apply.
+- **Concepts explained:** The task penalizes class components other than Error Boundary, not ordinary classes.
+- **TODO:** None.
