@@ -1,6 +1,6 @@
-import { Button, Icon } from '~components';
+import { Button, Icon, Typography } from '~components';
 import { APP_TITLE } from '~constants';
-import { SavedLocations, SearchBar, WeatherCard, ErrorBoundary } from '~layout';
+import { SavedLocations, SearchBar, WeatherCard, ErrorBoundary, WeatherCardWrap } from '~layout';
 import { buildSavedLocation } from '~state';
 import { useWeatherSearch, useSavedLocations } from '~hooks';
 
@@ -40,9 +40,19 @@ export function App() {
   return (
     <S.AppWrap>
       <AppHeading />
-      <SearchBar onSearch={handleSearch} isLoading={search.status === 'loading'} />{' '}
-      {search.status === 'loading' && <output>Loading…</output>}
-      {search.status === 'error' && <p role="alert">{search.message}</p>}
+      <SearchBar onSearch={handleSearch} isLoading={search.status === 'loading'} />
+      {search.status === 'loading' && (
+        <WeatherCardWrap>
+          <Typography as="output">Loading…</Typography>
+        </WeatherCardWrap>
+      )}
+      {search.status === 'error' && (
+        <WeatherCardWrap>
+          <Typography as="p" role="alert">
+            {search.message}
+          </Typography>
+        </WeatherCardWrap>
+      )}
       {search.status === 'success' && (
         <ErrorBoundary title="Could not show the weather">
           <WeatherCard

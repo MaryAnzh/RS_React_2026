@@ -2,10 +2,12 @@ import styled from '@emotion/styled';
 
 export const List = styled.ul`
   display: grid;
+  grid-template-columns: repeat(auto-fit, 360px);
   gap: var(--s-2);
   margin: 0;
   padding: 0;
   list-style: none;
+  justify-content: space-around;
 `;
 
 export const Item = styled.li`

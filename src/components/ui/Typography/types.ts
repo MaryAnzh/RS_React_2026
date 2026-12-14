@@ -9,4 +9,5 @@ export type TypographyComponentProps = {
   children?: React.ReactNode;
   onClick?: () => void;
   as?: ElementType;
+  role?: string;
 };

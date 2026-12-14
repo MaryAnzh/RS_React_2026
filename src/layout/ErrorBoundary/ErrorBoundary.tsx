@@ -2,6 +2,8 @@ import { Component, type ErrorInfo, type ReactNode } from 'react';
 
 type ErrorBoundaryProps = { title: string; children: ReactNode };
 type ErrorBoundaryState = { hasError: boolean };
+import * as S from './styled';
+import { Button, Typography } from '~components';
 
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   state: ErrorBoundaryState = { hasError: false };
@@ -26,12 +28,15 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render(): ReactNode {
     if (this.state.hasError) {
       return (
-        <div role="alert">
-          <p>{this.props.title}</p>
-          <button type="button" onClick={this.handleReset}>
-            Try again
-          </button>
-        </div>
+        <S.ErrorBoundaryWrap role="alert">
+          <Typography as="h2" view="heading-md">
+            {this.props.title}
+          </Typography>
+          <Button onClick={this.handleReset} text="Try again" type="button" colorVariant="ACCENT" />
+          <Typography as="p" view="body-md">
+            An unexpected error occurred.
+          </Typography>
+        </S.ErrorBoundaryWrap>
       );
     }
     return this.props.children;

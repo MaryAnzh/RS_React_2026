@@ -9,6 +9,7 @@ export const AppWrap = styled.div`
   flex-direction: column;
   padding: var(--s-2);
   gap: var(--s-2);
+  color: var(--accent00);
 
   @media (min-width: ${MEDIA_BREAKPOINTS.TABLET}px) {
     padding: var(--s-3);
