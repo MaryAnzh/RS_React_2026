@@ -36,7 +36,6 @@ export function useLocalStorage<T>(
   }, []);
 
   useEffect(() => {
-    // Until the first update, the value came from storage or fallback; writing it back could overwrite broken data.
     if (!hasUpdates.current) return;
     try {
       window.localStorage.setItem(key, JSON.stringify(value));

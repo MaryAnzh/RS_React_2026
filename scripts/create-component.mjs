@@ -53,7 +53,7 @@ describe('${name}', () => {
 const indexExport = `export * from './${name}';`;
 
 try {
-  await mkdir(componentDir); // throws EEXIST if the folder already exists
+  await mkdir(componentDir);
 
   const createdFiles = [];
   for (const [file, content] of Object.entries(files)) {
