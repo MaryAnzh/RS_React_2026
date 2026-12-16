@@ -1,1 +1,121 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-15 — URL schema
+
+- **Did:** No code changed. Recorded the URL schema decision.
+- **Options considered:** Page and search as path segments (`/page/1`) or query parameters (`/?page=1`); catalog root path (`/` or `/catalog`). Criteria: URL values and Hooks reading in `router.md` (`useParams`, `useSearchParams`).
+- **Decision & justification:** Main route `/catalog`, detail route `/catalog/:id`. Page and search are query parameters: `/catalog?page=1`, `/catalog/57?page=1&search=value`. Justification: we are learning routing and route changes, so every screen changes through parameters; the page number and search are query parameters, so they are used as query.
+- **Concepts explained:** Path parameters (`useParams`) vs query parameters (`useSearchParams`); nested route `/catalog/:id` inside `/catalog` so its content renders through `Outlet`.
+- **TODO:** Decide what `/` does (redirect to `/catalog?page=1`, another page, or 404); decide what happens when `page` is missing from the URL; router library and data/declarative mode; API; testing strategy; E2E structure; deployment.
+
+## 2026-12-16 — Router choice
+
+- **Did:** No code changed. Recorded the router decision.
+- **Options considered:** React Router vs TanStack Router. Criteria: nested routes and `Outlet`, params and search params, data loading, learning cost, pairing with later libraries. Reading: `router.md` → Getting Started and API Reference; TanStack Router official docs.
+- **Decision & justification:** TanStack Router. Prior experience with it; built-in pending, success and error states; it also fits data fetching and makes working with requests easier.
+- **Concepts explained:** None this step.
+- **TODO:** Data vs declarative mode applies only to React Router, so it is not needed now.
+
+## 2026-12-16 — Deployment platform
+
+- **Did:** No code changed. Recorded the deployment decision.
+- **Options considered:** GitHub Pages vs Netlify. Criteria: account access, workarounds needed for direct links and reloads (e.g. hash routing on GitHub Pages), base path configuration. Reading: `TASK.md` → Technical Requirements (SPA fallback, deployment).
+- **Decision & justification:** Netlify. Existing account; no workarounds like hash routing (`#`) are needed.
+- **Concepts explained:** SPA fallback: unknown paths are served with `index.html`, so direct visits and reloads of nested URLs work.
+- **TODO:** Configure SPA fallback for Netlify; check a direct visit to `/catalog/57` on the deployed app; add the live link to the PR description.
+
+## 2026-12-16 — Root path redirect
+
+- **Did:** No code changed. Recorded the decision.
+- **Options considered:** Use `/` as the catalog; redirect `/` to `/catalog`; a separate home page; 404. Criteria: what the user sees at the root and whether a separate root page is needed in a small app. Reading: `TASK.md` → Feature 2 (Router & nested layout).
+- **Decision & justification:** Redirect `/` to `/catalog`. A separate root page is unnecessary in a small learning app and would be unclear to the user.
+- **Concepts explained:** Redirect: the router replaces the current URL with another one.
+- **TODO:** Decide whether this redirect is done in the router or in `_redirects`; check that `/` → `/catalog` → `/catalog?page=1` works as two redirects in a row.
+
+## 2026-12-16 — Missing page parameter
+
+- **Did:** No code changed. Recorded the decision.
+- **Options considered:** Redirect to `/catalog?page=1`; show page 1 without changing the URL; 404. Criteria: the task requires `page` in the URL, and the user should be able to see what the URL means. Reading: `TASK.md` → FAQ "Does the page param always need to be in the URL?"; `router.md` → Basic Routing (URL values).
+- **Decision & justification:** Redirect to `/catalog?page=1`. The user may not know that `page=1` is required, so the redirect gives them a correct URL.
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-16 — API
+
+- **Did:** No code changed. Recorded the decision.
+- **Options considered:** Rick & Morty API; other key-free paginated APIs. Criteria: no key needed, pagination, name search, detail endpoint, and how the API responds to empty results and out-of-range pages. Reading: `TASK.md` → What you'll build; Rick & Morty API documentation.
+- **Decision & justification:** Rick & Morty API. It is interesting to work with, and it needs no access key.
+- **Concepts explained:** None this step.
+- **TODO:** Check the API responses for an empty search and for a page number that is too large before building the list.
+
+## 2026-12-16 — SPA fallback on Netlify
+
+- **Did:** No code changed. Recorded the decision.
+- **Options considered:** A `_redirects` file in `public/`; redirect rules in `netlify.toml`. Criteria: where the rules live, how readable they are, and whether unknown paths and nested URLs are handled. Reading: `TASK.md` → Technical Requirements (SPA fallback); Netlify documentation on redirects and rewrites.
+- **Decision & justification:** `public/_redirects`. It avoids Netlify's own 404 page and sends nested URLs and unknown paths to the app.
+- **Concepts explained:** SPA fallback: a path with no file is answered with `index.html` and status 200, so the client router can render the page. A redirect (301/302) would change the URL instead.
+- **TODO:** One catch-all rule covers `/catalog/:id` as well, so a separate rule for it is not needed; verify on the deployed app.
+
+## 2026-12-16 — Unit test network mocking
+
+- **Did:** No code changed. Recorded the decision.
+- **Options considered:** `vi.mock` for the API module; stubbing global `fetch` (`vi.stubGlobal`); a request-interception library such as MSW. Criteria: closeness to real HTTP requests, setup cost, dependence on implementation details. Reading: `docs/README.md` → Vitest and RTL links.
+- **Decision & justification:** `vi.mock`. Prior experience with these mocks; the app is small, so another library is unnecessary.
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-16 — E2E network and real API
+
+- **Did:** No code changed. Recorded the decision.
+- **Options considered:** Real Rick & Morty API in Playwright; intercepting requests with `page.route`. Criteria: test stability when the API is slow or unavailable, and whether the test must check the real API integration. Reading: `docs/README.md` → Playwright link.
+- **Decision & justification:** `page.route`, so tests are stable when the API is slow or down. The course is about routing, not the API, so mocking the API is enough. The real API is not used in tests, and tests do not send requests to the live API when deployed or run locally.
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-16 — Test layer split
+
+- **Did:** No code changed. Recorded the student's answer.
+- **Options considered:** Which behavior is covered by unit tests and which by E2E. Criteria: whether a real browser and real URL navigation are needed. Reading: `docs/README.md` → Vitest, RTL and Playwright links.
+- **Decision & justification:** Student considers this not needed as a separate decision; the network-related answer is in the E2E network entry above. Justification still owed for the split itself.
+- **Concepts explained:** None this step.
+- **TODO:** Confirm the split when writing the tests.
+
+## 2026-12-16 — E2E structure
+
+- **Did:** No code changed.
+- **Options considered:** Page-object helpers; selectors inside each test. Criteria: repeated actions across specs, readability, role-based locators. Reading: `docs/README.md` → Playwright link.
+- **Decision & justification:** Deferred by student — they want to read and decide when writing the tests.
+- **Concepts explained:** None this step.
+- **TODO:** Revisit when the first E2E spec is written.
+
+## 2026-12-16 — Test timing and coverage
+
+- **Did:** No code changed. Recorded the decision.
+- **Options considered:** Write tests at the end of the project; write tests together with each phase and check coverage after each phase.
+- **Decision & justification:** Write tests with each phase and check coverage after each phase. This is more correct, and the testing item is done even if something else is not finished.
+- **Concepts explained:** None this step.
+- **TODO:** Check the coverage thresholds in the project config; the penalty thresholds in `TASK.md` apply to statements (80%, 70%, 50%).
+
+## 2026-12-16 — Root redirect mechanism
+
+- **Did:** No code changed. Decided where the `/` → `/catalog` redirect lives.
+- **Options considered:** Redirect in the router config (TanStack Router) vs a rule in `public/_redirects` (Netlify-specific).
+- **Decision & justification:** Router. It keeps the app independent of the deployment platform.
+- **Concepts explained:** Client-side redirect (the router changes the URL inside the app) vs server-side rule (the host returns a redirect response).
+- **TODO:** After the first Netlify deploy, check whether the `/*` rule in `_redirects` behaves as expected for `/catalog/:id` and unknown URLs. Adjust based on the result (student's call).
+
+## 2026-12-16 — Test layer split (reopened)
+
+- **Did:** No code changed. Clarified the question: which scenarios go to unit tests and which to E2E.
+- **Options considered:** Criteria from `docs/README.md` (Vitest/RTL, Playwright). Criterion: is a real browser and URL change during navigation needed, or is one component or hook with mocked data enough.
+- **Decision & justification:** Unresolved (student's call). Waiting for the student's scenario list. Both unit and E2E tests are required by the task.
+- **Concepts explained:** None this step.
+- **TODO:** Student lists scenarios per layer with a one-line justification each.
+
+## 2026-12-16 — Project setup order
+
+- **Did:** No code changed. Recorded the setup plan before the API check and the task.
+- **Options considered:** Start the task right away vs set up tooling, UI kit and folder structure first. Criteria: what must be stable before feature work starts, and what is reused from the previous project.
+- **Decision & justification:** Order: (1) check lint, format and pre-commit hooks; (2) copy the UI kit from the previous project (Typography, Button, Input, Icon, theme); (3) set up path aliases and the folder structure as in `functional-components-maryanzg`; (4) check the API; (5) start the task. Justification still owed by the student.
+- **Concepts explained:** None this step.
+- **TODO:** When copying the UI kit, check the guardrails: no `any`, no `ts-ignore`, plain React and CSS only, function components. Check that `functional-components-maryanzg` exists locally or on the remote (`git fetch`, `git branch -a`). Check the Rick & Morty API before building the list.
