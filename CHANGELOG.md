@@ -135,3 +135,35 @@
 - **Decision & justification:** Emotion styled components (CSS-in-JS). CSS-in-JS lets JavaScript be used inside styles and passes props and constants into style code, which simplifies writing code.
 - **Concepts explained:** CSS-in-JS: styles are written in JavaScript/TypeScript and turned into CSS at runtime.
 - **TODO:** Decide what happens to `src/styles/variable.css` (keep global CSS variables and use them with `var()` in Emotion styles, move them into a theme object, or both). Install Emotion with pnpm: `pnpm add @emotion/react @emotion/styled`.
+
+## 2026-12-16 — Folder structure and reused UI components
+
+- **Did:** No application code changed in this entry. Recorded the folder structure taken from the `functional-components-maryanzg` branch and the icons added for the layout.
+- **Options considered:** None presented by the coach before the choice; the student chose on her own initiative. Structure: `src/assets` (SVG, favicon), `src/constants` (shared constants), `src/components/ui` (UI components), `src/types` (shared types).
+- **Decision & justification:** Folder structure and UI components moved from the `functional-components-maryanzg` branch. The components were already built in the previous task, so reusing them simplifies and speeds up the layout.
+- **Concepts explained:** None this step.
+- **TODO:** Check the reused components against the guardrails (`Input` reviewed: OK; `styled` and `types` not yet reviewed).
+
+## 2026-12-16 — Using vite-plugin-svgr for SVG icons
+
+- **Did:** Installed `vite-plugin-svgr` (devDependencies, `^5.2.0`). The plugin is already configured in `vite.config.ts`. Added the `vite-plugin-svgr/client` type reference to `src/vite-env.d.ts`; the `iconPicker.ts` import error is resolved.
+- **Options considered:** None presented by the coach before the install; the student chose on her own initiative. Decision recorded after the fact.
+- **Decision & justification:** Use `vite-plugin-svgr` to work with SVG more conveniently. Icons use `stroke="currentColor"`, so their color can be changed in the current version when needed.
+- **Concepts explained:** None this step.
+- **TODO:** Check the icon color change with `currentColor` when the first icon is used in the UI.
+
+## 2026-12-16 — Icon style: uniform stroke-only icons
+
+- **Did:** No code changed. Recorded the icon style rule for the SVG test.
+- **Options considered:** Check `fill` as well as `stroke`, or only `stroke`; allow icons without a stroke, or reject them. Criteria: whether the icon set is uniform and whether the test should catch deviations in `fill`.
+- **Decision & justification:** Icons are intentionally uniform: `fill="none"`, and icons without a stroke are not allowed. Justification: the icon set is meant to look the same, so an icon without a stroke breaks that style.
+- **Concepts explained:** None this step.
+- **TODO:** Decide whether the test should also check that `fill` is `none` or `currentColor` in every icon.
+
+## 2026-12-16 — Checking SVG attributes with a parser
+
+- **Did:** No code changed. Recorded how the SVG test checks attributes.
+- **Options considered:** Substring search in the raw SVG text (`toContain`) vs parsing the SVG with `DOMParser` and querying elements. Criteria: whether the check is tied to the element and its attribute.
+- **Decision & justification:** `DOMParser`. The parser is needed to check the attributes themselves.
+- **Concepts explained:** `DOMParser` turns a string into a DOM document, so elements and their attributes can be queried.
+- **TODO:** None this step.
