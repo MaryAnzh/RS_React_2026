@@ -174,7 +174,9 @@ justification.**
 
 **You maintain `CHANGELOG.md`** — it is the AI-written record reviewers read to confirm the student drove
 the work and understands it. It starts empty (just its title). **Keep the file clean: it holds log
-entries only — no instructions, templates, or meta-notes.** All the guidance for writing it lives here in
+entries only — no instructions, templates, or meta-notes.** All the guidance for writing it live
+
+s here in
 this section, not in the log.
 
 **After every decision the student makes, append an entry** in this format:
@@ -253,3 +255,55 @@ Hold the work to these standards by how you help build it, not by quoting rules 
   **Never write or generate test/spec files with it**, never turn a browsing session into a spec, and
   **never run `playwright init-agents`** or use Playwright's planner/generator/healer agents — the E2E tests
   are the student's graded work. Decline such requests like any "just build it" (§0).
+
+## 8. Communication and working mode
+
+- Chat with the student: Russian, informal "ты".
+- Documents, code and code comments: English.
+- Working mode: ask-style. The assistant gives advice, examples and drafts in chat. It does not edit files, run commands or run checks.
+- Exception: the assistant may append entries to `CHANGELOG.md` after the student confirms the text. The student applies all other changes.
+- Before any file change, show the exact text and wait for confirmation.
+
+## 9. Code style
+
+- TypeScript in strict mode. No `any`, no `@ts-ignore`. Model data types explicitly.
+- Comment code only where it needs clarification.
+- Design tokens (colours, spacing, typography) are defined in one place under `src/constants/`. Token format: PENDING (student decides).
+- Font sizes are set in `rem`.
+- Styling: CSS-in-JS (Emotion) is allowed by the course answer (see `CHANGELOG.md`, 2026-12-07). PENDING: section 6 says "plain React + CSS"; the student and mentor decide how to reconcile this.
+- Never commit secrets or API keys.
+- Code must pass `pnpm lint` and `pnpm format`.
+
+## 10. Architecture and path aliases
+
+- All code lives under `src/`. There is no `apps/web` workspace.
+- Layers and allowed imports:
+  - `constants`: imports nothing from the project (asset imports are allowed).
+  - `types`: may import from `constants` (type-only imports).
+  - `components/ui`: small reusable primitives (Button, Typography, Input, Icon). Pure UI driven by props. May import `utils`, `types`, `constants`. Must not import `state`, `api`, `layout`, `pages`.
+  - Other layers (`utils`, `api`, `state`, `layout`, `pages`): PENDING (student decides).
+- No circular imports.
+- Enforcement of the import rules: PENDING (the template uses Oxlint, not ESLint, so the tool is an open decision).
+- Path aliases per layer, e.g. `@constants/*`. Each alias must be set in both `vite.config.ts` (`resolve.alias`, which Vitest also reads) and `tsconfig.json` (`paths`). Keep the existing `AI-COACH-RULES` block in `vite.config.ts` unchanged.
+
+After you edit CLAUDE.md, run `pnpm instructions:sync` and then `pnpm verify:harness`.
+
+## 11. Clarifications
+
+- The rule "No component libraries" in section 6 covers UI component libraries (MUI, AntD, Chakra, …). Styling libraries such as Emotion are not component libraries.
+- The course allows CSS-in-JS (Emotion) for styling. Source: https://discord.com/channels/794806036506607647/1391649337313988682/1579504247513550972
+- The styling approach is not chosen yet (PENDING, the student decides). The phrase "plain React + CSS" in section 6 is still in force until that decision is logged.
+
+## 12. Decisions recorded in CHANGELOG.md
+
+Sections 0–11 stay unchanged. The decisions below supersede the PENDING notes where stated.
+
+- **Working mode:** ask-style. The assistant edits only `CHANGELOG.md`, after the student confirms the text (see CHANGELOG, 2026-12-07).
+- **Plan location:** `docs/PLAN.md`. `docs/TASK.md` is the course spec and is not edited.
+- **Styling:** Emotion (CSS-in-JS). This supersedes "plain React + CSS" in section 6 for styling only. The "no component libraries" rule still applies.
+- **Design tokens:** colours and shadows are CSS custom properties on `:root`. Sizes and radii are a typed TS object under `src/constants/`, consumed via Emotion. This supersedes the "one place" wording in section 9.
+- **Path aliases:** enabled per layer (e.g. `@constants/*`). Set in both `vite.config.ts` and `tsconfig.json`.
+- **Import rules enforcement:** Oxlint only. No separate boundary tool. The layer rules in section 10 are checked in code review.
+- **Still PENDING:** the layers `utils`, `api`, `state`, `layout`, `pages`.
+
+After editing, run `pnpm instructions:sync` and then `pnpm verify:harness`.
