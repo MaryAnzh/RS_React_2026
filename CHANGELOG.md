@@ -119,3 +119,19 @@
 - **Decision & justification:** Order: (1) check lint, format and pre-commit hooks; (2) copy the UI kit from the previous project (Typography, Button, Input, Icon, theme); (3) set up path aliases and the folder structure as in `functional-components-maryanzg`; (4) check the API; (5) start the task. Justification still owed by the student.
 - **Concepts explained:** None this step.
 - **TODO:** When copying the UI kit, check the guardrails: no `any`, no `ts-ignore`, plain React and CSS only, function components. Check that `functional-components-maryanzg` exists locally or on the remote (`git fetch`, `git branch -a`). Check the Rick & Morty API before building the list.
+
+## 2026-12-16 — Styling responsibilities and button colors
+
+- **Did:** No code changed. Recorded the split of styling responsibilities and the button color mapping.
+- **Options considered:** The student's split: CSS variables for colors and constants; TypeScript and Emotion for media breakpoints, sizes and color selection.
+- **Decision & justification:** Colors and constants come from `variable.css` as CSS variables. TypeScript and Emotion handle media breakpoints, sizes and color selection. Button colors are fixed per variant in `BUTTON_COLOR` (`PRIMARY`, `SECONDARY`, `ACCENT`, `GHOST`) as `var(--…)` strings, so a theme change only requires changing the CSS variables. Justification: CSS variables make a theme change possible without touching TypeScript; props set a fixed color for each button; the split separates responsibilities.
+- **Concepts explained:** CSS custom properties cannot be used inside media query conditions, so breakpoints must come from TypeScript.
+- **TODO:** Decide how the theme switch redefines the variables (which selector or class carries the new values). Not decided yet.
+
+## 2026-12-16 — Styling approach
+
+- **Did:** No code changed. Recorded the styling decision.
+- **Options considered:** Not presented by the coach before the choice; the student chose on her own initiative. Reading for comparison: Emotion documentation (https://emotion.sh/docs/introduction).
+- **Decision & justification:** Emotion styled components (CSS-in-JS). CSS-in-JS lets JavaScript be used inside styles and passes props and constants into style code, which simplifies writing code.
+- **Concepts explained:** CSS-in-JS: styles are written in JavaScript/TypeScript and turned into CSS at runtime.
+- **TODO:** Decide what happens to `src/styles/variable.css` (keep global CSS variables and use them with `var()` in Emotion styles, move them into a theme object, or both). Install Emotion with pnpm: `pnpm add @emotion/react @emotion/styled`.
