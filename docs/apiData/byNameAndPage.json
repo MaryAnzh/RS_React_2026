@@ -1,0 +1,392 @@
+// https://rickandmortyapi.com/api/character/?page=2&name=rick
+{
+  "info": {
+    "count": 107,
+    "pages": 6,
+    "next": "https://rickandmortyapi.com/api/character/?page=3&name=rick",
+    "prev": "https://rickandmortyapi.com/api/character/?page=1&name=rick"
+  },
+  "results": [
+    {
+      "id": 218,
+      "name": "Mechanical Rick",
+      "status": "unknown",
+      "species": "Robot",
+      "type": "",
+      "gender": "Male",
+      "origin": {
+        "name": "Earth (Replacement Dimension)",
+        "url": "https://rickandmortyapi.com/api/location/20"
+      },
+      "location": {
+        "name": "Earth (Replacement Dimension)",
+        "url": "https://rickandmortyapi.com/api/location/20"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/218.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/23"],
+      "url": "https://rickandmortyapi.com/api/character/218",
+      "created": "2017-12-30T14:33:16.920Z"
+    },
+    {
+      "id": 220,
+      "name": "Mega Fruit Farmer Rick",
+      "status": "Alive",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": { "name": "unknown", "url": "" },
+      "location": {
+        "name": "Citadel of Ricks",
+        "url": "https://rickandmortyapi.com/api/location/3"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/220.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/28"],
+      "url": "https://rickandmortyapi.com/api/character/220",
+      "created": "2017-12-30T14:35:30.736Z"
+    },
+    {
+      "id": 231,
+      "name": "Morty Rick",
+      "status": "unknown",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": { "name": "unknown", "url": "" },
+      "location": {
+        "name": "Citadel of Ricks",
+        "url": "https://rickandmortyapi.com/api/location/3"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/231.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/22"],
+      "url": "https://rickandmortyapi.com/api/character/231",
+      "created": "2017-12-30T16:23:45.894Z"
+    },
+    {
+      "id": 265,
+      "name": "Pickle Rick",
+      "status": "Alive",
+      "species": "unknown",
+      "type": "Pickle",
+      "gender": "Male",
+      "origin": {
+        "name": "Earth (C-137)",
+        "url": "https://rickandmortyapi.com/api/location/1"
+      },
+      "location": {
+        "name": "Earth (Replacement Dimension)",
+        "url": "https://rickandmortyapi.com/api/location/20"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/265.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/24"],
+      "url": "https://rickandmortyapi.com/api/character/265",
+      "created": "2017-12-31T13:47:10.617Z"
+    },
+    {
+      "id": 267,
+      "name": "Plumber Rick",
+      "status": "Alive",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": { "name": "unknown", "url": "" },
+      "location": {
+        "name": "Citadel of Ricks",
+        "url": "https://rickandmortyapi.com/api/location/3"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/267.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/28"],
+      "url": "https://rickandmortyapi.com/api/character/267",
+      "created": "2017-12-31T13:50:57.337Z"
+    },
+    {
+      "id": 274,
+      "name": "Quantum Rick",
+      "status": "unknown",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": { "name": "unknown", "url": "" },
+      "location": {
+        "name": "Rick's Memories",
+        "url": "https://rickandmortyapi.com/api/location/126"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/274.jpeg",
+      "episode": [
+        "https://rickandmortyapi.com/api/episode/10",
+        "https://rickandmortyapi.com/api/episode/22",
+        "https://rickandmortyapi.com/api/episode/51"
+      ],
+      "url": "https://rickandmortyapi.com/api/character/274",
+      "created": "2017-12-31T14:15:28.051Z"
+    },
+    {
+      "id": 278,
+      "name": "Regional Manager Rick",
+      "status": "Dead",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": { "name": "unknown", "url": "" },
+      "location": {
+        "name": "Citadel of Ricks",
+        "url": "https://rickandmortyapi.com/api/location/3"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/278.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/28"],
+      "url": "https://rickandmortyapi.com/api/character/278",
+      "created": "2017-12-31T14:19:36.487Z"
+    },
+    {
+      "id": 281,
+      "name": "Reverse Rick Outrage",
+      "status": "Dead",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": { "name": "unknown", "url": "" },
+      "location": {
+        "name": "Citadel of Ricks",
+        "url": "https://rickandmortyapi.com/api/location/3"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/281.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/28"],
+      "url": "https://rickandmortyapi.com/api/character/281",
+      "created": "2017-12-31T14:23:53.056Z"
+    },
+    {
+      "id": 283,
+      "name": "Rick D. Sanchez III",
+      "status": "Dead",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": { "name": "unknown", "url": "" },
+      "location": {
+        "name": "Citadel of Ricks",
+        "url": "https://rickandmortyapi.com/api/location/3"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/283.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/28"],
+      "url": "https://rickandmortyapi.com/api/character/283",
+      "created": "2017-12-31T19:23:53.188Z"
+    },
+    {
+      "id": 284,
+      "name": "Rick Guilt Rick",
+      "status": "unknown",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": { "name": "unknown", "url": "" },
+      "location": {
+        "name": "Citadel of Ricks",
+        "url": "https://rickandmortyapi.com/api/location/3"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/284.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/28"],
+      "url": "https://rickandmortyapi.com/api/character/284",
+      "created": "2017-12-31T19:25:18.205Z"
+    },
+    {
+      "id": 285,
+      "name": "Rick Prime",
+      "status": "Dead",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": { "name": "unknown", "url": "" },
+      "location": {
+        "name": "Citadel of Ricks",
+        "url": "https://rickandmortyapi.com/api/location/3"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/285.jpeg",
+      "episode": [
+        "https://rickandmortyapi.com/api/episode/22",
+        "https://rickandmortyapi.com/api/episode/51"
+      ],
+      "url": "https://rickandmortyapi.com/api/character/285",
+      "created": "2017-12-31T19:45:46.470Z"
+    },
+    {
+      "id": 286,
+      "name": "Rick D-99",
+      "status": "Dead",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": {
+        "name": "Earth (D-99)",
+        "url": "https://rickandmortyapi.com/api/location/58"
+      },
+      "location": {
+        "name": "Citadel of Ricks",
+        "url": "https://rickandmortyapi.com/api/location/3"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/286.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/22"],
+      "url": "https://rickandmortyapi.com/api/character/286",
+      "created": "2017-12-31T19:49:55.181Z"
+    },
+    {
+      "id": 287,
+      "name": "Rick D716",
+      "status": "Dead",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": {
+        "name": "Earth (D716)",
+        "url": "https://rickandmortyapi.com/api/location/59"
+      },
+      "location": {
+        "name": "Citadel of Ricks",
+        "url": "https://rickandmortyapi.com/api/location/3"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/287.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/28"],
+      "url": "https://rickandmortyapi.com/api/character/287",
+      "created": "2017-12-31T19:51:33.244Z"
+    },
+    {
+      "id": 288,
+      "name": "Rick D716-B",
+      "status": "Alive",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": {
+        "name": "Earth (D716-B)",
+        "url": "https://rickandmortyapi.com/api/location/60"
+      },
+      "location": {
+        "name": "Citadel of Ricks",
+        "url": "https://rickandmortyapi.com/api/location/3"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/288.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/28"],
+      "url": "https://rickandmortyapi.com/api/character/288",
+      "created": "2017-12-31T19:55:25.101Z"
+    },
+    {
+      "id": 289,
+      "name": "Rick D716-C",
+      "status": "Alive",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": {
+        "name": "Earth (D716-C)",
+        "url": "https://rickandmortyapi.com/api/location/61"
+      },
+      "location": {
+        "name": "Citadel of Ricks",
+        "url": "https://rickandmortyapi.com/api/location/3"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/289.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/28"],
+      "url": "https://rickandmortyapi.com/api/character/289",
+      "created": "2017-12-31T19:57:36.546Z"
+    },
+    {
+      "id": 290,
+      "name": "Rick Sanchez",
+      "status": "Dead",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": {
+        "name": "Earth (Evil Rick's Target Dimension)",
+        "url": "https://rickandmortyapi.com/api/location/34"
+      },
+      "location": {
+        "name": "Earth (Evil Rick's Target Dimension)",
+        "url": "https://rickandmortyapi.com/api/location/34"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/290.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/10"],
+      "url": "https://rickandmortyapi.com/api/character/290",
+      "created": "2017-12-31T20:15:25.716Z"
+    },
+    {
+      "id": 291,
+      "name": "Rick J-22",
+      "status": "Alive",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": {
+        "name": "Earth (J-22)",
+        "url": "https://rickandmortyapi.com/api/location/62"
+      },
+      "location": {
+        "name": "Citadel of Ricks",
+        "url": "https://rickandmortyapi.com/api/location/3"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/291.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/28"],
+      "url": "https://rickandmortyapi.com/api/character/291",
+      "created": "2017-12-31T20:16:52.337Z"
+    },
+    {
+      "id": 292,
+      "name": "Rick K-22",
+      "status": "Alive",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": {
+        "name": "Earth (K-22)",
+        "url": "https://rickandmortyapi.com/api/location/52"
+      },
+      "location": {
+        "name": "Earth (Replacement Dimension)",
+        "url": "https://rickandmortyapi.com/api/location/20"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/292.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/28"],
+      "url": "https://rickandmortyapi.com/api/character/292",
+      "created": "2017-12-31T20:20:40.484Z"
+    },
+    {
+      "id": 293,
+      "name": "Rick Sanchez",
+      "status": "Dead",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": {
+        "name": "Earth (Replacement Dimension)",
+        "url": "https://rickandmortyapi.com/api/location/20"
+      },
+      "location": {
+        "name": "Earth (Replacement Dimension)",
+        "url": "https://rickandmortyapi.com/api/location/20"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/293.jpeg",
+      "episode": ["https://rickandmortyapi.com/api/episode/6"],
+      "url": "https://rickandmortyapi.com/api/character/293",
+      "created": "2017-12-31T20:22:29.032Z"
+    },
+    {
+      "id": 294,
+      "name": "Ricktiminus Sancheziminius",
+      "status": "Dead",
+      "species": "Human",
+      "type": "",
+      "gender": "Male",
+      "origin": { "name": "unknown", "url": "" },
+      "location": {
+        "name": "Rick's Memories",
+        "url": "https://rickandmortyapi.com/api/location/126"
+      },
+      "image": "https://rickandmortyapi.com/api/character/avatar/294.jpeg",
+      "episode": [
+        "https://rickandmortyapi.com/api/episode/10",
+        "https://rickandmortyapi.com/api/episode/22",
+        "https://rickandmortyapi.com/api/episode/51"
+      ],
+      "url": "https://rickandmortyapi.com/api/character/294",
+      "created": "2017-12-31T20:24:30.396Z"
+    }
+  ]
+}

@@ -8,21 +8,21 @@
 
 ## 2. Project setup (in this order)
 
-- [ ] Verify Vite, React and TypeScript setup.
-- [ ] Verify Oxlint, Oxfmt and Husky pre-commit hooks.
-- [ ] Verify Vitest, React Testing Library and Playwright are installed.
-- [ ] Check available `pnpm` scripts.
-- [ ] Copy the UI kit from the previous project: Typography, Button, Input, Icon, theme.
-      Check the guardrails: no `any`, no `ts-ignore`, plain React and CSS, function components.
-- [ ] Set up path aliases.
-- [ ] Set up the folder structure as in `functional-components-maryanzg`
+- [x] Verify Vite, React and TypeScript setup.
+- [x] Verify Oxlint, Oxfmt and Husky pre-commit hooks.
+- [x] Verify Vitest, React Testing Library and Playwright are installed.
+- [x] Check available `pnpm` scripts.
+- [x] Copy the UI kit from the previous project: Typography, Button, Input, Icon, theme.
+- [x] Check the guardrails: no `any`, no `ts-ignore`, plain React and CSS, function components.
+- [x] Set up path aliases.
+- [x] Set up the folder structure as in `functional-components-maryanzg`
       (check that the branch exists: `git fetch`, `git branch -a`).
 
 ## 3. API check
 
-- [ ] Check Rick & Morty API: list, pagination, name search, item details.
-- [ ] Check the response for an empty search.
-- [ ] Check the response for a page number that is too large.
+- [x] Check Rick & Morty API: list, pagination, name search, item details.
+- [x] Check the response for an empty search.
+- [x] Check the response for a page number that is too large.
 
 ## 4. Decisions
 

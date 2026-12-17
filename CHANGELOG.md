@@ -167,3 +167,11 @@
 - **Decision & justification:** `DOMParser`. The parser is needed to check the attributes themselves.
 - **Concepts explained:** `DOMParser` turns a string into a DOM document, so elements and their attributes can be queried.
 - **TODO:** None this step.
+
+## 2026-12-17 — API responses checked
+
+- **Did:** Checked Rick & Morty API responses: list, pagination, name search, empty search, wrong name, out-of-range page, details, wrong id. Saved samples in `docs/apiData/`. No code changed.
+- **Options considered:** None; this is a check, not a design choice.
+- **Decision & justification:** No decision in this step (check only).
+- **Concepts explained:** None this step.
+- **TODO:** Check HTTP status codes of error responses. Decide how the app shows API errors. Clarify the `?page=3&name=rick` result.
