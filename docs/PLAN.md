@@ -23,6 +23,7 @@
 - [x] Check Rick & Morty API: list, pagination, name search, item details.
 - [x] Check the response for an empty search.
 - [x] Check the response for a page number that is too large.
+- [x] Add types for API
 
 ## 4. Decisions
 
@@ -156,3 +157,4 @@ Check each item only after verifying all requirements for that feature.
 
 my zone:
 16/12 - 706,8
+17/12 - 731

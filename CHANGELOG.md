@@ -175,3 +175,11 @@
 - **Decision & justification:** No decision in this step (check only).
 - **Concepts explained:** None this step.
 - **TODO:** Check HTTP status codes of error responses. Decide how the app shows API errors. Clarify the `?page=3&name=rick` result.
+
+## 2026-12-17 — Import layers for shared folders
+
+- **Did:** No code changed. Recorded the import rules between shared folders and checked the current imports in `src/constants`, `src/types` and `src/assets`: they follow the rules.
+- **Options considered:** None presented by the coach; the student proposed the layers herself. Types are placed in `src/types` rather than next to the API module.
+- **Decision & justification:** Import direction per folder: `assets` imports nothing; `constants` imports `assets` and its own files; `types` imports only `constants`; `utils` (if created) imports `constants` and `types`; `components` imports the folders above. Justification: to avoid circular dependencies.
+- **Concepts explained:** None this step.
+- **TODO:** When `utils` is created, check its imports against this rule. Recheck PLAN item 6 (types for items and paginated responses) when reaching it.
