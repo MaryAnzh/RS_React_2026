@@ -30,7 +30,8 @@
       "~styles": ["./src/styles"],
       "~types": ["./src/types"],
       "~components": ["./src/components"],
-      "~layouts": ["./src/layouts"],
+      "~router": ["./src/router"],
+      "~layout": ["./src/layout"],
       "~pages": ["./src/pages"]
     }
   },

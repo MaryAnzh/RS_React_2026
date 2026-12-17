@@ -31,7 +31,7 @@ describe('Icon', () => {
 
   it('sets width and height from size', () => {
     const { container } = render(<Icon iconName="logo" size={24} />);
-    expect(container.querySelector('svg')).toHaveStyle({
+    expect(container.querySelector('span')).toHaveStyle({
       width: '24px',
       height: '24px',
     });
@@ -39,7 +39,7 @@ describe('Icon', () => {
 
   it('sets only width when width is passed together with size', () => {
     const { container } = render(<Icon iconName="logo" size={24} width={100} />);
-    const svg = container.querySelector('svg');
+    const svg = container.querySelector('span');
     expect(svg).toHaveStyle({ width: '100px' });
     expect(svg).not.toHaveStyle({ height: '24px' });
   });

@@ -9,8 +9,11 @@
 
 - outlet: catalog ->
   -- left: title, description, поле поиска, cards-wrap -> cards, pagination;
-  -- right: пусто ? No item selected : outlet: details (/?page=n/id), при поиске
-  /catalog/57?page=1
+  -- right: пусто ? No item selected :
+  outlet:
+  details (/catalog/id?page=n),
+  при поиске
+  /catalog/id?page=1
 
 /about
 

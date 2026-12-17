@@ -191,3 +191,67 @@
 - **Decision & justification:** Deferred by student — how nav items link to routes; revisit at the routing step. Component folder name: chose `Nav`; justification still owed (Declined — justification owed).
 - **Concepts explained:** None this step.
 - **TODO:** Fix the export name mismatch (`Nav` vs `Navigate`) in `ui/index.ts` and `Header.tsx`. Run `pnpm build` to confirm types pass (tests may not import Header). Re-check the earlier `styled` import error in `Header.tsx`.
+
+## 2026-12-17 — Routing style: code-based routes with TanStack Router
+
+- **Did:** No code changed. Recorded the routing setup decision for TanStack Router.
+- **Options considered:** Code-based routes (routes defined as TS objects in code) vs file-based routes (generated from files). Criteria: whether generation is needed, whether the config is in one place, whether the Vite config must change, and whether `main.tsx` must change. Reading: `docs/router.md` → _Getting Started_. Coach note: I did not verify that the file-based option was presented in this session.
+- **Decision & justification:** Code-based routes, with `RouterProvider` rendered inside `App`. Justification (student's words): routes are TS objects, nothing to generate, everything is visible in one place, no change to the Vite config, and `main.tsx` stays untouched because its rules are fixed; wrapping the router in `App` keeps that.
+- **Concepts explained:** None this step.
+- **TODO:** Smoke test in `e2e/example.spec.ts` expects the "Character catalog" heading at `/`. Once `/` redirects to `/catalog`, check that the heading is on the catalog page. Nav link mechanism is still open (see the page templates entry).
+
+## 2026-12-17 — Note: routing options compared by the student
+
+- **Did:** Student described the two routing options in her own words; no code changed.
+- **Options considered:** File-based routing vs code-based routing (see the entry above).
+- **Decision & justification:** No new decision. Student's comparison: file-based suits large apps but requires changing the Vite config; code-based suits a small app. This adds to the justification in the entry above.
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-17 — Footer in the base layout
+
+- **Did:** No code changed in this entry. Recorded the student's decision to have a footer. Router state reported by the student and checked in `src/router/routeTree.tsx` and `src/App.tsx`: `createRootRoute` with `component: Outlet` and `notFoundComponent: NotFoundPage`; `RouterProvider` rendered inside `App`. The layout with header and footer is planned for later.
+- **Options considered:** None presented by the coach; the student chose on her own initiative.
+- **Decision & justification:** The base layout includes a footer. Justification (student's words, translated): the footer is important for the app to have; this is the student's personal opinion.
+- **Concepts explained:** None this step.
+- **TODO:** Decide what the footer contains and where the layout component goes (replacing `component: Outlet` on the root route). The header's nav items render `<a>` without `href`, so the nav link mechanism (deferred in the page templates entry) is now due.
+
+## 2026-12-17 — Navigation links
+
+- **Did:** No code changed. Recorded the decision for navigation links.
+- **Options considered:** Plain `<a href>` vs the link component from TanStack Router. Criteria: full page reload vs in-app navigation, active-link state, typed params and search params, behavior on direct visits and reloads. Reading: `router.md` → Navigation and Outlet; TanStack Router documentation on links.
+- **Decision & justification:** TanStack Router link component. Since the project uses TanStack Router, it is worth trying it and learning it; it is more interesting.
+- **Concepts explained:** None this step.
+- **TODO:** Use the link component in `Nav`; check the active state of links and direct visits to nested URLs.
+
+## 2026-12-17 — Footer content
+
+- **Did:** No code changed. Recorded the footer content.
+- **Options considered:** None presented by the coach; the student chose on her own initiative.
+- **Decision & justification:** The footer shows the date, a link to the student's GitHub, and a link to RS School. Justification (student's words, translated): the footer is a classic element, and this is usually what gets added to it.
+- **Concepts explained:** None this step.
+- **TODO:** Decide where the footer is placed in the base layout, and whether the date is the current date or a fixed one.
+
+## 2026-12-17 — App router injection
+
+- **Did:** No application code changed in this entry. Recorded the change: `App` accepts an optional `router` prop (default: the app router); `createAppRouter(history?)` is the router factory; tests create a router with memory history and pass it to `App`.
+- **Options considered:** None presented by the coach; the student chose on her own initiative.
+- **Decision & justification:** Inject the router into `App` through a prop, and create routers with a factory. Justification (student's words, translated): `App` does not decide which router to use, this is dependency injection; without it the first test passed and the others failed.
+- **Concepts explained:** Dependency injection; memory history for tests.
+- **TODO:** None this step.
+
+## 2026-12-17 — Layout and root redirect
+
+- **Did:** No code changed in this entry. Recorded the state of the layout and the root redirect: `Layout` is the root route component with `Header`, `Outlet` and `Footer`; styles and CSS variables are connected; `/` redirects to `/catalog` in the router.
+- **Options considered:** None; the root redirect mechanism was decided earlier (see the "Root redirect mechanism" entry).
+- **Decision & justification:** No new decision in this step.
+- **Concepts explained:** None this step.
+- **TODO:** Footer content does not match the "Footer content" entry (links and date are missing). Missing `page` redirect to `/catalog?page=1` is not implemented yet.
+
+## 2026-12-17 — Using variable.css for colors and spacing
+
+- **Did:** No code changed in this entry. Recorded how `variable.css` is used. Test run reported by the student: `pnpm test` passed (31 tests).
+- **Options considered:** None presented by the coach in this step; the student chose on her own initiative. The question was open in the "Styling approach" entry (what happens to `variable.css`).
+- **Decision & justification:** Keep `variable.css` as the source of global CSS variables for colors and paddings, used with `var()` in Emotion styles. Media breakpoints stay in constants. Justification (student's words, translated): CSS variables are convenient, unified and lightweight because they are native CSS; breakpoints are in constants because variables cannot be used in media queries.
+- **Concepts explained:** None this step (CSS custom properties in media queries were explained in the "Styling responsibilities" entry).
+- **TODO:** Footer completion and the `/catalog?page=1` redirect for a missing `page` are postponed by the student (implementation work, not a decision); see the "Footer content" and "Layout and root redirect" entries.

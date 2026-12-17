@@ -1,3 +1,4 @@
+export * from './dictionary';
 export { ICONS_PICKER } from './iconPicker';
 export { MEDIA_BREAKPOINTS, MEDIA_MAX_WIDTH, MEDIA_MIN_WIDTH } from './media';
 export {

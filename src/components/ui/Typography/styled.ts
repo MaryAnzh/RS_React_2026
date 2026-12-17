@@ -15,6 +15,7 @@ export const TypographyWrap = styled.p<TypographyComponentProps>`
       font-size: ${size};
       line-height: ${lineHeight};
       font-weight: ${isRegular ? 300 : weight};
+      color: var(--base00);
 
       ${
         media &&

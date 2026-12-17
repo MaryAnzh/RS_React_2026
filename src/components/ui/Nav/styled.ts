@@ -3,6 +3,7 @@ import { Typography } from '../Typography';
 
 export const NavigationWrap = styled.nav`
   width: fit-content;
+  height: 100%;
   display: flex;
   align-items: center;
   gap: var(--s-1);
