@@ -13,3 +13,4 @@ export {
   GHOST,
 } from './common';
 export { TYPOGRAPHY_STYLES } from './typography';
+export { ROUTES, ROUTES_ARRAY, ROUTES_KEYS } from './router';

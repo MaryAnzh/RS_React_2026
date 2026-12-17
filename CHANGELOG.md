@@ -183,3 +183,11 @@
 - **Decision & justification:** Import direction per folder: `assets` imports nothing; `constants` imports `assets` and its own files; `types` imports only `constants`; `utils` (if created) imports `constants` and `types`; `components` imports the folders above. Justification: to avoid circular dependencies.
 - **Concepts explained:** None this step.
 - **TODO:** When `utils` is created, check its imports against this rule. Recheck PLAN item 6 (types for items and paginated responses) when reaching it.
+
+## 2026-12-17 — Page templates and navigation component
+
+- **Did:** Added templates for `layout/Header`, `pages/Catalog` (`CatalogPage`), `pages/About` (`AboutPage`) and `pages/NotFound` (`NotFoundPage`). Renamed the `pages/NotFount` folder to `NotFound`, and the navigation component folder from `Navigate` to `Nav`. Student reports that tests, lint and format pass. Coach found that `ui/Nav/index.ts` exports `Nav`, while `ui/index.ts` and `layout/Header/Header.tsx` still import `Navigate`. Not fixed by the coach.
+- **Options considered:** For nav items: a plain `<a href>` vs a link component from the router. Not chosen; routing is not built yet.
+- **Decision & justification:** Deferred by student — how nav items link to routes; revisit at the routing step. Component folder name: chose `Nav`; justification still owed (Declined — justification owed).
+- **Concepts explained:** None this step.
+- **TODO:** Fix the export name mismatch (`Nav` vs `Navigate`) in `ui/index.ts` and `Header.tsx`. Run `pnpm build` to confirm types pass (tests may not import Header). Re-check the earlier `styled` import error in `Header.tsx`.

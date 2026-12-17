@@ -50,6 +50,8 @@ export default defineConfig({
       '~styles': fileURLToPath(new URL('./src/styles', import.meta.url)),
       '~types': fileURLToPath(new URL('./src/types', import.meta.url)),
       '~components': fileURLToPath(new URL('./src/components', import.meta.url)),
+      '~layouts': fileURLToPath(new URL('./src/layouts', import.meta.url)),
+      '~pages': fileURLToPath(new URL('./src/pages', import.meta.url)),
     },
   },
 });

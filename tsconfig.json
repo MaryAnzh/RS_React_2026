@@ -29,7 +29,9 @@
       "~constants": ["./src/constants"],
       "~styles": ["./src/styles"],
       "~types": ["./src/types"],
-      "~components": ["./src/components"]
+      "~components": ["./src/components"],
+      "~layouts": ["./src/layouts"],
+      "~pages": ["./src/pages"]
     }
   },
   "include": ["src", "vitest.setup.ts", "vite.config.ts"]
