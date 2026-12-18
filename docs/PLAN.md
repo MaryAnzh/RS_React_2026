@@ -44,14 +44,15 @@ Record the choice and justification in `CHANGELOG.md`.
 
 ## 5. App structure and routing
 
-- [ ] Sketch the pages, shared layout and component responsibilities.
+- [x] Sketch the pages, shared layout and component responsibilities.
 - [ ] Decide where data loading and error handling belong.
-- [ ] Configure TanStack Router for an SPA.
-- [ ] Create a shared layout with navigation.
-- [ ] Render child routes through an `Outlet`.
-- [ ] Add routes for the catalog, details, About and unknown paths.
-- [ ] Add the `/` → `/catalog` redirect in the router.
-- [ ] Use router navigation for links and programmatic transitions.
+- [x] Configure TanStack Router for an SPA.
+- [x] Create a shared layout with navigation.
+- [x] Render child routes through an `Outlet`.
+- [x] Add routes for the catalog, details, About and unknown paths.
+- [x] Add the `/` → `/catalog` redirect in the router.
+- [] Reairect to perem ?page=1
+- [ ] Use router navigation for links and programmatic transitions. (Link element)
 
 ## 6. Data and catalog
 

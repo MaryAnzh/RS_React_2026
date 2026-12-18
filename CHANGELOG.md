@@ -271,3 +271,27 @@
 - **Decision & justification:** aria-label only. Justification (student's words, translated): for an icon, `aria-label` is enough, so I will remove `title`.
 - **Concepts explained:** `role="img"` needs its own accessible name. A `title` attribute on a wrapper does not name the child SVG. TypeScript checks `title` against the base type of a styled component and does not account for the component passed in `as`.
 - **TODO:** Decide what an icon exposes when no `ariaLabel` is passed (for example `aria-hidden="true"`). Decide how icons placed next to text are handled. Confirm that no `title` remains in `types.ts` and `Icon.tsx`.
+
+## 2026-12-18 — Moving aria-label from the SVG to the wrapper
+
+- **Did:** `role="img"` and `aria-label` moved from the SVG to the wrapper `S.Icon`. They are set only when `ariaLabel` is passed. The SVG gets `aria-hidden="true"` and `focusable="false"`. The `prefer-tag-over-role` lint error is gone.
+- **Options considered:** (1) replace `role` with a semantic tag; (2) remove `role` and keep `aria-label` on the SVG; (3) disable the rule for one line with `oxlint-disable-next-line`; (4) disable the rule in the config. Criteria: the accessible name in the accessibility tree (DevTools), compatibility with the svgr component, and whether the rule is part of the project policy. Reading: Oxlint docs for `jsx-a11y/prefer-tag-over-role` and disable comments; MDN on the `img` role; HTML-AAM on the `svg` element.
+- **Decision & justification:** Move `aria-label` to the wrapper. Justification (student's words, translated): the reason is the lint configuration.
+- **Concepts explained:** `aria-label` on an element without a role (a generic `span`) is not used as its accessible name. Giving the wrapper `role="img"` makes the label the name, and the child SVG is hidden from assistive technology.
+- **TODO:** Verify in DevTools that the wrapper has the name from `aria-label` and the SVG is hidden. Record the decision for the no-label case (no role, SVG `aria-hidden`) once the student confirms it and gives a reason. This supersedes part of the "Accessible name for Icon via aria-label" entry.
+
+## 2026-12-18 — Icons without an accessible name
+
+- **Did:** No `role` and no `aria-label` on icons placed inside a button or next to text. The SVG keeps `aria-hidden="true"` and `focusable="false"`. Confirmed in DevTools: the logo wrapper has `role="img"` and `aria-label="logo"`, and the SVG inside is hidden.
+- **Options considered:** Give the icon its own name always, or only when it stands alone. Criteria: whether the text next to the icon already names it, and whether the linter accepts the markup. Reading: MDN on accessible name computation.
+- **Decision & justification:** No `aria-label` and no role for icons inside a button or next to text. Justification (student's words, translated): the label is not needed next to text, and the linter config does not accept it otherwise, so it stays this way.
+- **Concepts explained:** None this step.
+- **TODO:** Decide what happens when an icon is the only content of a control (a button without text). It needs a name, so this case is still open.
+
+## 2026-12-18 — Active navigation link via TanStack Link
+
+- **Did:** Nav items use TanStack Router `Link`, styled with `styled(Link)` and `&.active`.
+- **Options considered:** Covered by the "Navigation links" entry (TanStack `Link` vs a plain anchor).
+- **Decision & justification:** Use the built-in `active` class of `Link` to style the current page, and navigate on click. Justification (student's words, translated): `Link` has a built-in `active` class, which allows styling the active link and navigating on click to the right page.
+- **Concepts explained:** `Link` adds the `active` class when its route matches the current URL.
+- **TODO:** Check in the browser that the class changes after navigation between `/catalog` and `/about`.

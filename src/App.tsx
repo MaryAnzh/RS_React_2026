@@ -1,6 +1,6 @@
 import { RouterProvider, createRouter, type RouterHistory } from '@tanstack/react-router';
-
 import { routeTree } from '~router';
+import './styles/app.css';
 
 export const createAppRouter = (history?: RouterHistory) => createRouter({ routeTree, history });
 
