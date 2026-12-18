@@ -45,19 +45,21 @@ Record the choice and justification in `CHANGELOG.md`.
 ## 5. App structure and routing
 
 - [x] Sketch the pages, shared layout and component responsibilities.
-- [ ] Decide where data loading and error handling belong.
 - [x] Configure TanStack Router for an SPA.
 - [x] Create a shared layout with navigation.
 - [x] Render child routes through an `Outlet`.
 - [x] Add routes for the catalog, details, About and unknown paths.
 - [x] Add the `/` → `/catalog` redirect in the router.
-- [] Reairect to perem ?page=1
-- [ ] Use router navigation for links and programmatic transitions. (Link element)
+- [x] Use router navigation for links and programmatic transitions. (Link element)
 
 ## 6. Data and catalog
 
 - [ ] Define TypeScript types for items and paginated API responses.
+- [ ] Add Api service
+- [ ] Decide where data loading and error handling belong.
+- [ ] Add layout for left side (data list, pagination)
 - [ ] Load and display the item list.
+- [ ] Redirect to perem ?page=1
 - [ ] Show loading and error states.
 - [ ] Handle an empty search result.
 - [ ] Provide pagination controls after the list loads.
