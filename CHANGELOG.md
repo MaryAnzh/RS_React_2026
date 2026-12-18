@@ -295,3 +295,11 @@
 - **Decision & justification:** Use the built-in `active` class of `Link` to style the current page, and navigate on click. Justification (student's words, translated): `Link` has a built-in `active` class, which allows styling the active link and navigating on click to the right page.
 - **Concepts explained:** `Link` adds the `active` class when its route matches the current URL.
 - **TODO:** Check in the browser that the class changes after navigation between `/catalog` and `/about`.
+
+## 2026-12-18 — Data loading and error handling placement
+
+- **Did:** No code changed. Recorded the open decision point from PLAN section 6.
+- **Options considered:** Load data in a route `loader` (TanStack Router data loading) or inside the component with hooks and state. Criteria: where loading and error states are shown, how URL params feed the request, how the network is mocked in unit tests (`vi.mock`) and E2E tests (`page.route`), and the fit for the app's size. Reading: `docs/router.md` → Getting Started and the data-router links; TanStack Router guide "Data Loading".
+- **Decision & justification:** Deferred by student — will decide when reaching section 6 (data loading code).
+- **Concepts explained:** None this step.
+- **TODO:** Revisit before writing code that loads items or shows loading and error states. Also reconcile the TODO in the "Router choice" entry, which says data vs declarative mode is not needed now.

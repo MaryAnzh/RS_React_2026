@@ -1,8 +1,9 @@
 import { ROUTES, ROUTES_ARRAY } from '~constants';
 
+import { Fragment } from 'react';
+
 import { Typography } from '../Typography';
 import * as Style from './styled';
-import { Fragment } from 'react/jsx-runtime';
 
 export function Nav() {
   return (
