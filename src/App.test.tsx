@@ -4,7 +4,7 @@ import { EMPTY_PAGE, NOT_FOUND, ROUTES } from '~constants';
 import { App, createAppRouter } from './App';
 
 vi.mock('~api', () => ({
-  getCharacters: async () => ({
+  getCharacters: () => ({
     status: 'success',
     data: EMPTY_PAGE,
   }),

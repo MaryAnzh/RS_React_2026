@@ -13,19 +13,22 @@ export const getData = async <T>(
     return { status: 'error', error: NETWORK_ERROR };
   }
 
-  if (!response.ok) {
-    return { status: 'error', error: `HTTP ${response.status}` };
-  }
-
   let data: unknown;
   try {
     data = await response.json();
   } catch {
+    if (!response.ok) {
+      return { status: 'error', error: `HTTP ${response.status}` };
+    }
     return { status: 'error', error: `${INVALID_JSON} ${url}` };
   }
 
   if (isApiError(data)) {
     return { status: 'error', error: data.error };
+  }
+
+  if (!response.ok) {
+    return { status: 'error', error: `HTTP ${response.status}` };
   }
 
   if (!isData(data)) {

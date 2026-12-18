@@ -2,7 +2,7 @@ import { createRootRoute, createRoute, redirect } from '@tanstack/react-router';
 
 import { getCharacters } from '~api';
 import { ROUTES } from '~constants';
-import { Layout } from '~layout';
+import { ComponentLoader, Layout } from '~layout';
 import { AboutPage, CatalogPage, NotFoundPage } from '~pages';
 import { validateCatalogSearch } from '~utils';
 
@@ -26,6 +26,9 @@ const catalogRoute = createRoute({
   loaderDeps: ({ search }) => search,
   loader: ({ deps }) => getCharacters(deps),
   component: CatalogPage,
+  pendingComponent: ComponentLoader,
+  pendingMs: 500,
+  pendingMinMs: 500,
 });
 
 const aboutRoute = createRoute({

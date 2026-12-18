@@ -375,3 +375,27 @@
 - **Decision & justification:** Deferred by student — revisit at the E2E stage.
 - **Concepts explained:** None this step.
 - **TODO:** Revisit when writing E2E specs.
+
+## 2026-12-18 — Loading state via pendingComponent
+
+- **Did:** No AI code changed. Student added a `Loader` component in [Loader.tsx](/d:/development/study/React_RS_2026/src/components/ui/Loader/Loader.tsx) and a `ComponentLoader` in the layout, renamed the layout wrapper to `ComponentLoaderWrap`, and set `pendingComponent: ComponentLoader` with `pendingMs: 500` on the catalog route in [routeTree.tsx](/d:/development/study/React_RS_2026/src/router/routeTree.tsx).
+- **Options considered:** `pendingComponent` on the route (the router shows it while the loader runs); a pending check inside a component with `useRouterState`. Criteria: where the loading UI lives, whether it covers page and search changes, the delay before it appears, and testability. Reading: `docs/router.md` → Getting Started; TanStack Router guide "Data Loading" (`pendingComponent`, `useRouterState`).
+- **Decision & justification:** `pendingComponent`. Justification (student's words, translated): less code, and the code is cleaner. The delay `pendingMs: 500` was chosen; justification still owed.
+- **Concepts explained:** The loader runs before the page renders, so the page component never sees the loading state; the router shows the pending component instead.
+- **TODO:** Ask the student why 500 ms (justification owed). Test the loading state.
+
+## 2026-12-18 — Delay before the pending component
+
+- **Did:** No AI code changed. Student set `pendingMs: 500` on the catalog route in [routeTree.tsx](/d:/development/study/React_RS_2026/src/router/routeTree.tsx).
+- **Options considered:** Not presented as separate options; the delay was part of the "Loading state via pendingComponent" decision.
+- **Decision & justification:** `pendingMs: 500`. Justification (student's words, translated): so the loader does not flicker.
+- **Concepts explained:** `pendingMs` sets how long the router waits before showing the pending component. `pendingMinMs` sets how long it stays visible once shown.
+- **TODO:** None.
+
+## 2026-12-18 — Minimum display time for the pending component
+
+- **Did:** No AI code changed. Student set `pendingMinMs: 500` on the catalog route in [routeTree.tsx](/d:/development/study/React_RS_2026/src/router/routeTree.tsx), next to `pendingMs: 500`.
+- **Options considered:** Not presented as separate options; `pendingMinMs` was raised as a follow-up to the delay decision.
+- **Decision & justification:** `pendingMinMs: 500`. Justification (student's words, translated): so the component does not flicker and annoy users.
+- **Concepts explained:** None this step.
+- **TODO:** None.

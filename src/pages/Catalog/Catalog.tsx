@@ -6,6 +6,7 @@ import { CATALOG, ROUTES } from '~constants';
 
 export function CatalogPage() {
   const result = useLoaderData({ from: ROUTES.CATALOG.path });
+
   return (
     <Style.CatalogWrap>
       <Typography as="h2" view="heading-md">
