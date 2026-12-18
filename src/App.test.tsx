@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import { createMemoryHistory } from '@tanstack/react-router';
-import { ABOUT, CATALOG, NOT_FOUND } from '~constants';
+import { NOT_FOUND, ROUTES } from '~constants';
 import { App, createAppRouter } from './App';
 
 const renderAt = (path: string) => {
@@ -10,9 +10,14 @@ const renderAt = (path: string) => {
 };
 
 describe('App routing', () => {
+  const {
+    CATALOG: { path: CATALOG_PATH, name: CATALOG_NAME },
+    ABOUT: { path: ABOUT_PATH, name: ABOUT_NAME },
+  } = ROUTES;
+
   it.each([
-    ['/catalog', CATALOG],
-    ['/about', ABOUT],
+    [CATALOG_PATH, CATALOG_NAME],
+    [ABOUT_PATH, ABOUT_NAME],
   ])('renders %s inside the layout', async (path, pageHeading) => {
     renderAt(path);
 
@@ -31,7 +36,7 @@ describe('App routing', () => {
     const testRouter = renderAt('/');
 
     const main = await screen.findByRole('main');
-    expect(await within(main).findByRole('heading', { name: CATALOG })).toBeInTheDocument();
-    expect(testRouter.state.location.pathname).toBe('/catalog');
+    expect(await within(main).findByRole('heading', { name: CATALOG_NAME })).toBeInTheDocument();
+    expect(testRouter.state.location.pathname).toBe(CATALOG_PATH);
   });
 });

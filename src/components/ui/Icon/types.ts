@@ -9,4 +9,5 @@ export type IconProps = {
   rotate?: number;
   size?: number;
   width?: number;
-} & HTMLAttributes<HTMLOrSVGElement>;
+  ariaLabel?: string;
+} & Omit<HTMLAttributes<HTMLOrSVGElement>, 'aria-label'>;

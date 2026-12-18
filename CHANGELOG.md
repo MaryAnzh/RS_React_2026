@@ -255,3 +255,19 @@
 - **Decision & justification:** Keep `variable.css` as the source of global CSS variables for colors and paddings, used with `var()` in Emotion styles. Media breakpoints stay in constants. Justification (student's words, translated): CSS variables are convenient, unified and lightweight because they are native CSS; breakpoints are in constants because variables cannot be used in media queries.
 - **Concepts explained:** None this step (CSS custom properties in media queries were explained in the "Styling responsibilities" entry).
 - **TODO:** Footer completion and the `/catalog?page=1` redirect for a missing `page` are postponed by the student (implementation work, not a decision); see the "Footer content" and "Layout and root redirect" entries.
+
+## 2026-12-18 — Optional title prop for Icon
+
+- **Did:** No code changed in this entry. Recorded the decision to add a `title` prop to `Icon` for accessibility.
+- **Options considered:** Pass a title only when the icon needs an accessible name; leave it out when the icon is decorative. Criteria: whether the icon stands alone (no text next to it) and whether it should be announced to assistive technology. Reading: Testing Library `ByTitle`; MDN on SVG accessibility (`role="img"`).
+- **Decision & justification:** Add an explicit `title` prop to `Icon`, and decide in the code whether to pass it. Title is needed for icons that stand alone; for icons next to text it is not required and can get in the way. Justification (student's words, translated): for accessibility, the `title` prop should be added explicitly, and whether it is needed is decided in the code for each icon.
+- **Concepts explained:** None this step.
+- **TODO:** Decide how the title is rendered (a `<title>` element inside the SVG, or `aria-label` on the wrapper) and what the icon exposes when no title is passed (for example `aria-hidden="true"`). Not decided yet.
+
+## 2026-12-18 — Accessible name for Icon via aria-label
+
+- **Did:** Icon exposes its name through `aria-label` on the SVG (`role="img"`). The `title` prop is removed. This supersedes the 2026-12-18 "Optional title prop for Icon" entry.
+- **Options considered:** (1) `title` on the wrapper `S.Icon`; (2) `title` on the SVG through the svgr component; (3) `aria-label` only on the SVG. Criteria: the name is visible in the accessibility tree (DevTools), the types pass without `any`, `@ts-ignore` or casts, and the API stays consistent. Reading: MDN on `role="img"` and accessible name computation; vite-plugin-svgr README (`title` prop); Emotion docs on the `as` prop; Testing Library `ByRole` and `ByTitle`.
+- **Decision & justification:** aria-label only. Justification (student's words, translated): for an icon, `aria-label` is enough, so I will remove `title`.
+- **Concepts explained:** `role="img"` needs its own accessible name. A `title` attribute on a wrapper does not name the child SVG. TypeScript checks `title` against the base type of a styled component and does not account for the component passed in `as`.
+- **TODO:** Decide what an icon exposes when no `ariaLabel` is passed (for example `aria-hidden="true"`). Decide how icons placed next to text are handled. Confirm that no `title` remains in `types.ts` and `Icon.tsx`.
