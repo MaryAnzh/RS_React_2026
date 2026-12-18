@@ -1,6 +1,6 @@
-import type { ApiResponseType } from '~types';
-import { isApiError } from './dto';
 import { INVALID_JSON, NETWORK_ERROR, UNEXPECTED_RESPONSE } from '~constants';
+import type { ApiResponseType } from '~types';
+import { isApiError } from '~utils';
 
 export const getData = async <T>(
   url: string,
@@ -13,6 +13,10 @@ export const getData = async <T>(
     return { status: 'error', error: NETWORK_ERROR };
   }
 
+  if (!response.ok) {
+    return { status: 'error', error: `HTTP ${response.status}` };
+  }
+
   let data: unknown;
   try {
     data = await response.json();
@@ -23,9 +27,7 @@ export const getData = async <T>(
   if (isApiError(data)) {
     return { status: 'error', error: data.error };
   }
-  if (!response.ok) {
-    return { status: 'error', error: `HTTP ${response.status}` };
-  }
+
   if (!isData(data)) {
     return { status: 'error', error: `${UNEXPECTED_RESPONSE} ${url}` };
   }

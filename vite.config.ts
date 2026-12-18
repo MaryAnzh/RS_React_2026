@@ -49,6 +49,7 @@ export default defineConfig({
       '~constants': fileURLToPath(new URL('./src/constants', import.meta.url)),
       '~styles': fileURLToPath(new URL('./src/styles', import.meta.url)),
       '~types': fileURLToPath(new URL('./src/types', import.meta.url)),
+      '~utils': fileURLToPath(new URL('./src/utils', import.meta.url)),
       '~components': fileURLToPath(new URL('./src/components', import.meta.url)),
       '~api': fileURLToPath(new URL('./src/api', import.meta.url)),
       '~router': fileURLToPath(new URL('./src/router', import.meta.url)),

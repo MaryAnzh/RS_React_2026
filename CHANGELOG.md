@@ -351,3 +351,27 @@
 - **Decision & justification:** Native `fetch`. Justification (student's words, translated): the app is small, the DTO is already written, and only testing is left.
 - **Concepts explained:** `fetch` is the browser's built-in HTTP API. The router does not send requests itself: the loader calls a function, and that function uses `fetch`.
 - **TODO:** Test `getData` and the DTO guards with `vi.mock` (PLAN section 6). Keep the `response.ok` check.
+
+## 2026-12-18 — Mocking the API module in App unit tests
+
+- **Did:** No app code changed by the AI. [App.test.tsx](/d:/development/study/React_RS_2026/src/App.test.tsx) mocks the `~api` module with `vi.mock`, so the router loader does not send a real request.
+- **Options considered:** Not presented before the choice; this is a gap on the AI side. The level of the earlier `vi.mock` decision ("Unit test network mocking") was not recorded. Options to compare: mock the `~api` module (`vi.mock`) or the global `fetch` (`vi.stubGlobal`). Criteria: whether the service code runs in the test, and how much of the stub is needed. Reading: `docs/README.md` → Vitest link.
+- **Decision & justification:** Mock the `~api` module. Justification (student's words, translated): without the mock a real request would go out, and we don't need that.
+- **Concepts explained:** `vi.mock` replaces a module for the whole test file; the mock is hoisted above the imports.
+- **TODO:** Decide what the App test should assert about `page` and `search` in the request. Remove or convert the temporary catalog check. Add other `~api` exports to the mock when a test needs them. Run `pnpm test` and `pnpm lint` to confirm the mock works (not yet run in this session).
+
+## 2026-12-18 — Scope of the App unit test
+
+- **Did:** No app code changed by the AI. Proposed scope for [App.test.tsx](/d:/development/study/React_RS_2026/src/App.test.tsx): routing and rendering only.
+- **Options considered:** Test only routing and rendering, with the service covered by separate tests; or also check how the service builds the request and parses the response inside the App test. Criteria: separation of responsibilities, what breaks when a test fails, and how much setup the test needs. Reading: `docs/README.md` → Vitest and RTL links.
+- **Decision & justification:** Routing and rendering only; the service has its own tests. Justification (student's words, translated): separation of responsibilities.
+- **Concepts explained:** None this step.
+- **TODO:** Write service unit tests for request building, response parsing, and the DTO guards.
+
+## 2026-12-18 — Fetch stub details for tests
+
+- **Did:** No code changed.
+- **Options considered:** Setup cost of the fetch stub, and whether the E2E layer (`page.route`) covers the same ground. Reading: `docs/README.md` → Vitest and Playwright links.
+- **Decision & justification:** Deferred by student — revisit at the E2E stage.
+- **Concepts explained:** None this step.
+- **TODO:** Revisit when writing E2E specs.

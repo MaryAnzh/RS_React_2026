@@ -1,7 +1,14 @@
 import { render, screen, within } from '@testing-library/react';
 import { createMemoryHistory } from '@tanstack/react-router';
-import { NOT_FOUND, ROUTES } from '~constants';
+import { EMPTY_PAGE, NOT_FOUND, ROUTES } from '~constants';
 import { App, createAppRouter } from './App';
+
+vi.mock('~api', () => ({
+  getCharacters: async () => ({
+    status: 'success',
+    data: EMPTY_PAGE,
+  }),
+}));
 
 const renderAt = (path: string) => {
   const testRouter = createAppRouter(createMemoryHistory({ initialEntries: [path] }));

@@ -7,6 +7,7 @@ export const {
   NETWORK_ERROR,
   INVALID_JSON,
   UNEXPECTED_RESPONSE,
+  NOTHING_HERE,
 } = {
   CATALOG: 'Catalog',
   ABOUT: 'About',
@@ -16,4 +17,5 @@ export const {
   NETWORK_ERROR: 'Network error',
   INVALID_JSON: 'Invalid JSON from',
   UNEXPECTED_RESPONSE: 'Unexpected response shape from',
+  NOTHING_HERE: 'There is nothing here',
 } as const;

@@ -1,8 +1,10 @@
 import { createRootRoute, createRoute, redirect } from '@tanstack/react-router';
 
+import { getCharacters } from '~api';
 import { ROUTES } from '~constants';
-import { AboutPage, CatalogPage, NotFoundPage } from '~pages';
 import { Layout } from '~layout';
+import { AboutPage, CatalogPage, NotFoundPage } from '~pages';
+import { validateCatalogSearch } from '~utils';
 
 const rootRoute = createRootRoute({
   component: Layout,
@@ -20,6 +22,9 @@ const indexRoute = createRoute({
 const catalogRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: ROUTES.CATALOG.path,
+  validateSearch: validateCatalogSearch,
+  loaderDeps: ({ search }) => search,
+  loader: ({ deps }) => getCharacters(deps),
   component: CatalogPage,
 });
 

@@ -1,0 +1,33 @@
+import { EMPTY_PAGE, NOTHING_HERE } from '~constants';
+import type {
+  ApiResponseType,
+  CharacterType,
+  CharactersPageType,
+  CharactersParamsPayload,
+} from '~types';
+import { isCharacter, isCharactersPage } from '~utils';
+
+import { getData } from './service';
+
+const BASE_URL = 'https://rickandmortyapi.com/api';
+
+export const getCharacters = async ({
+  name,
+  page,
+}: CharactersParamsPayload): Promise<ApiResponseType<CharactersPageType>> => {
+  const query = new URLSearchParams();
+  if (name) query.set('name', name);
+  if (page) query.set('page', String(page));
+
+  const result = await getData<CharactersPageType>(
+    `${BASE_URL}/character?${query}`,
+    isCharactersPage,
+  );
+  if (result.status === 'error' && result.error === NOTHING_HERE) {
+    return { status: 'success', data: EMPTY_PAGE };
+  }
+  return result;
+};
+
+export const getCharacter = (id: number): Promise<ApiResponseType<CharacterType>> =>
+  getData(`${BASE_URL}/character/${id}`, isCharacter);
