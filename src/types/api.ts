@@ -36,3 +36,7 @@ export type CharactersPageType = {
 export type ApiErrorType = {
   error: string;
 };
+
+export type ApiResponseType<T> =
+  | { status: 'success'; data: T }
+  | { status: 'error'; error: string };

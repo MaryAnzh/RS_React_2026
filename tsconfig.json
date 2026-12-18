@@ -30,6 +30,7 @@
       "~styles": ["./src/styles"],
       "~types": ["./src/types"],
       "~components": ["./src/components"],
+      "~api": ["./src/api"],
       "~router": ["./src/router"],
       "~layout": ["./src/layout"],
       "~pages": ["./src/pages"]

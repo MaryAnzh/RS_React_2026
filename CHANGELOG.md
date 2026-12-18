@@ -303,3 +303,43 @@
 - **Decision & justification:** Deferred by student — will decide when reaching section 6 (data loading code).
 - **Concepts explained:** None this step.
 - **TODO:** Revisit before writing code that loads items or shows loading and error states. Also reconcile the TODO in the "Router choice" entry, which says data vs declarative mode is not needed now.
+
+## 2026-12-18 — API service returns success or error
+
+- **Did:** Created the `api` folder with a request service (`src/api/index.ts`, empty so far). The service catches request errors and returns success or error.
+- **Options considered:** Throw errors and handle them in the caller, or return a success or error result. Criteria: showing the error to the user, narrowing types without `any`, and testing with `vi.mock`. Reading: MDN, "Checking that the fetch was successful"; TypeScript Handbook, "Discriminated unions".
+- **Decision & justification:** Return success or error from the service. Justification (student's words, translated): on error I can show a toast or message to the user, which is better than an error only in the console.
+- **Concepts explained:** None this step.
+- **TODO:** Where loading is called (route loader or component) stays Deferred by student, see "Data loading and error handling placement". The service must check `response.ok`, because `fetch` rejects only on network failure.
+
+## 2026-12-18 — API response type with status
+
+- **Did:** Added `ApiResponseType<T>` in `src/types/api.ts`: a union where `status: "success"` carries `data: T` and `status: "error"` carries `error: string`.
+- **Options considered:** Not presented by the coach at this step; the student chose the shape herself.
+- **Decision & justification:** A union on `status`. Justification (student's words, translated): this type is easy to check by its status.
+- **Concepts explained:** Discriminated union narrowing on `status` (TypeScript Handbook, "Discriminated unions").
+- **TODO:** The service must return this type on every path.
+
+## 2026-12-18 — Empty result is a success
+
+- **Did:** No code changed. Recorded how an empty list is treated.
+- **Options considered:** Not presented by the coach at this step; the student reasoned about it herself.
+- **Decision & justification:** An empty array is a success, and the component shows a dedicated message for an empty list. Justification (student's words, translated): an empty array is also a result, not an error.
+- **Concepts explained:** None this step.
+- **TODO:** The empty-list message and its wording are designed in the component.
+
+## 2026-12-18 — Runtime validation with type guards
+
+- **Did:** No code changed. Recorded how API responses are checked at runtime.
+- **Options considered:** Not presented by the coach at this step; the student chose the approach herself.
+- **Decision & justification:** Type guards that check every field of the response. Justification (student's words, translated): maximum protection against errors, and `any` is forbidden in the assignment.
+- **Concepts explained:** None this step.
+- **TODO:** Write the guards in `src/api/` and cover them with unit tests.
+
+## 2026-12-18 — Calling the service from the router loader
+
+- **Did:** No code changed. Recorded where the API call lives. This supersedes "Data loading and error handling placement" (Deferred by student).
+- **Options considered:** Route `loader` (TanStack Router data loading) or a call inside the component with hooks and state. Criteria: where loading and error states are shown, how URL params feed the request, how the network is mocked in unit tests (`vi.mock`) and E2E tests (`page.route`), and the fit for the app's size. Reading: `docs/router.md` → Getting Started and the data-router links; TanStack Router guide "Data Loading". Pros and cons the student named: loader — data is tied to the URL, and the router waits for it before rendering; cons — harder to see how errors are handled inside the page.
+- **Decision & justification:** Route `loader`. Justification (student's words, translated): the data is tied to the URL, and the router waits for it before rendering.
+- **Concepts explained:** None this step.
+- **TODO:** Decide how a loader error reaches the page (route error component or `status` in the component). Reconcile the TODO in "Router choice" about data vs declarative mode.

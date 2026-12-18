@@ -8,4 +8,5 @@ export type {
   PageInfoType,
   CharactersPageType,
   ApiErrorType,
+  ApiResponseType,
 } from './api';
