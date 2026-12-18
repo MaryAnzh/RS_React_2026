@@ -9,4 +9,5 @@ export type {
   CharactersPageType,
   ApiErrorType,
   ApiResponseType,
+  CharactersParamsPayload,
 } from './api';

@@ -54,12 +54,15 @@ Record the choice and justification in `CHANGELOG.md`.
 
 ## 6. Data and catalog
 
-- [ ] Define TypeScript types for items and paginated API responses.
-- [ ] Add Api service
+- [x] Define TypeScript types for items and paginated API responses.
+- [ ] Add Api service: catch errors, check response status, validate with type guards, return `ApiResponseType<T>`.
+- [ ] Add type guards for the list page, a character and the API error body (input typed as `unknown`, no `any`).
+- [ ] Add a request for a single character by id (used in section 9).
+- [ ] Cancel outdated requests with `AbortSignal` when the page or search changes.
+- [ ] Write unit tests for the service and guards with `vi.mock` in this phase.
 - [ ] Decide where data loading and error handling belong.
 - [ ] Add layout for left side (data list, pagination)
 - [ ] Load and display the item list.
-- [ ] Redirect to perem ?page=1
 - [ ] Show loading and error states.
 - [ ] Handle an empty search result.
 - [ ] Provide pagination controls after the list loads.

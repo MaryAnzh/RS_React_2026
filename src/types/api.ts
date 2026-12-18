@@ -1,5 +1,8 @@
-export type CharacterStatusType = 'Alive' | 'Dead' | 'unknown';
-export type CharacterGenderType = 'Female' | 'Male' | 'Genderless' | 'unknown';
+import type { GENDERS, STATUSES } from '~constants';
+import type { KeysTemplateType } from './common';
+
+export type CharacterStatusType = KeysTemplateType<typeof STATUSES>;
+export type CharacterGenderType = KeysTemplateType<typeof GENDERS>;
 
 export type NamedResourceType = {
   name: string;
@@ -40,3 +43,5 @@ export type ApiErrorType = {
 export type ApiResponseType<T> =
   | { status: 'success'; data: T }
   | { status: 'error'; error: string };
+
+export type CharactersParamsPayload = { name?: string; page?: number };

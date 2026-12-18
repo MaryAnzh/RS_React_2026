@@ -15,3 +15,4 @@ export {
 } from './common';
 export { TYPOGRAPHY_STYLES } from './typography';
 export { ROUTES, ROUTES_ARRAY, ROUTES_KEYS } from './router';
+export { STATUSES, GENDERS, EMPTY_PAGE } from './api';
