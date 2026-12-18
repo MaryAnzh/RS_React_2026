@@ -343,3 +343,11 @@
 - **Decision & justification:** Route `loader`. Justification (student's words, translated): the data is tied to the URL, and the router waits for it before rendering.
 - **Concepts explained:** None this step.
 - **TODO:** Decide how a loader error reaches the page (route error component or `status` in the component). Reconcile the TODO in "Router choice" about data vs declarative mode.
+
+## 2026-12-18 — HTTP requests with fetch
+
+- **Did:** No code changed. Kept `fetch` in `getData` ([service.ts](/d:/development/study/React_RS_2026/src/api/service.ts)).
+- **Options considered:** Native `fetch`; a `fetch` wrapper (ofetch, ky); an HTTP client library (axios); TanStack Query. Criteria: what the request layer must do (only send a URL and parse the response, or also cache, retry, and track loading), whether extra dependencies are allowed by `docs/TASK.md`, and how requests are mocked in tests. Reading: MDN, "Using the Fetch API"; TanStack Router guide, "Data Loading".
+- **Decision & justification:** Native `fetch`. Justification (student's words, translated): the app is small, the DTO is already written, and only testing is left.
+- **Concepts explained:** `fetch` is the browser's built-in HTTP API. The router does not send requests itself: the loader calls a function, and that function uses `fetch`.
+- **TODO:** Test `getData` and the DTO guards with `vi.mock` (PLAN section 6). Keep the `response.ok` check.
