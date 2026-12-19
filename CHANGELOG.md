@@ -1,1 +1,409 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-15 — URL schema
+
+- **Did:** No code changed. Recorded the URL schema decision.
+- **Options considered:** Page and search as path segments (`/page/1`) or query parameters (`/?page=1`); catalog root path (`/` or `/catalog`). Criteria: URL values and Hooks reading in `router.md` (`useParams`, `useSearchParams`).
+- **Decision & justification:** Main route `/catalog`, detail route `/catalog/:id`. Page and search are query parameters: `/catalog?page=1`, `/catalog/57?page=1&search=value`. Justification: we are learning routing and route changes, so every screen changes through parameters; the page number and search are query parameters, so they are used as query.
+- **Concepts explained:** Path parameters (`useParams`) vs query parameters (`useSearchParams`); nested route `/catalog/:id` inside `/catalog` so its content renders through `Outlet`.
+- **TODO:** Decide what `/` does (redirect to `/catalog?page=1`, another page, or 404); decide what happens when `page` is missing from the URL; router library and data/declarative mode; API; testing strategy; E2E structure; deployment.
+
+## 2026-12-16 — Router choice
+
+- **Did:** No code changed. Recorded the router decision.
+- **Options considered:** React Router vs TanStack Router. Criteria: nested routes and `Outlet`, params and search params, data loading, learning cost, pairing with later libraries. Reading: `router.md` → Getting Started and API Reference; TanStack Router official docs.
+- **Decision & justification:** TanStack Router. Prior experience with it; built-in pending, success and error states; it also fits data fetching and makes working with requests easier.
+- **Concepts explained:** None this step.
+- **TODO:** Data vs declarative mode applies only to React Router, so it is not needed now.
+
+## 2026-12-16 — Deployment platform
+
+- **Did:** No code changed. Recorded the deployment decision.
+- **Options considered:** GitHub Pages vs Netlify. Criteria: account access, workarounds needed for direct links and reloads (e.g. hash routing on GitHub Pages), base path configuration. Reading: `TASK.md` → Technical Requirements (SPA fallback, deployment).
+- **Decision & justification:** Netlify. Existing account; no workarounds like hash routing (`#`) are needed.
+- **Concepts explained:** SPA fallback: unknown paths are served with `index.html`, so direct visits and reloads of nested URLs work.
+- **TODO:** Configure SPA fallback for Netlify; check a direct visit to `/catalog/57` on the deployed app; add the live link to the PR description.
+
+## 2026-12-16 — Root path redirect
+
+- **Did:** No code changed. Recorded the decision.
+- **Options considered:** Use `/` as the catalog; redirect `/` to `/catalog`; a separate home page; 404. Criteria: what the user sees at the root and whether a separate root page is needed in a small app. Reading: `TASK.md` → Feature 2 (Router & nested layout).
+- **Decision & justification:** Redirect `/` to `/catalog`. A separate root page is unnecessary in a small learning app and would be unclear to the user.
+- **Concepts explained:** Redirect: the router replaces the current URL with another one.
+- **TODO:** Decide whether this redirect is done in the router or in `_redirects`; check that `/` → `/catalog` → `/catalog?page=1` works as two redirects in a row.
+
+## 2026-12-16 — Missing page parameter
+
+- **Did:** No code changed. Recorded the decision.
+- **Options considered:** Redirect to `/catalog?page=1`; show page 1 without changing the URL; 404. Criteria: the task requires `page` in the URL, and the user should be able to see what the URL means. Reading: `TASK.md` → FAQ "Does the page param always need to be in the URL?"; `router.md` → Basic Routing (URL values).
+- **Decision & justification:** Redirect to `/catalog?page=1`. The user may not know that `page=1` is required, so the redirect gives them a correct URL.
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-16 — API
+
+- **Did:** No code changed. Recorded the decision.
+- **Options considered:** Rick & Morty API; other key-free paginated APIs. Criteria: no key needed, pagination, name search, detail endpoint, and how the API responds to empty results and out-of-range pages. Reading: `TASK.md` → What you'll build; Rick & Morty API documentation.
+- **Decision & justification:** Rick & Morty API. It is interesting to work with, and it needs no access key.
+- **Concepts explained:** None this step.
+- **TODO:** Check the API responses for an empty search and for a page number that is too large before building the list.
+
+## 2026-12-16 — SPA fallback on Netlify
+
+- **Did:** No code changed. Recorded the decision.
+- **Options considered:** A `_redirects` file in `public/`; redirect rules in `netlify.toml`. Criteria: where the rules live, how readable they are, and whether unknown paths and nested URLs are handled. Reading: `TASK.md` → Technical Requirements (SPA fallback); Netlify documentation on redirects and rewrites.
+- **Decision & justification:** `public/_redirects`. It avoids Netlify's own 404 page and sends nested URLs and unknown paths to the app.
+- **Concepts explained:** SPA fallback: a path with no file is answered with `index.html` and status 200, so the client router can render the page. A redirect (301/302) would change the URL instead.
+- **TODO:** One catch-all rule covers `/catalog/:id` as well, so a separate rule for it is not needed; verify on the deployed app.
+
+## 2026-12-16 — Unit test network mocking
+
+- **Did:** No code changed. Recorded the decision.
+- **Options considered:** `vi.mock` for the API module; stubbing global `fetch` (`vi.stubGlobal`); a request-interception library such as MSW. Criteria: closeness to real HTTP requests, setup cost, dependence on implementation details. Reading: `docs/README.md` → Vitest and RTL links.
+- **Decision & justification:** `vi.mock`. Prior experience with these mocks; the app is small, so another library is unnecessary.
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-16 — E2E network and real API
+
+- **Did:** No code changed. Recorded the decision.
+- **Options considered:** Real Rick & Morty API in Playwright; intercepting requests with `page.route`. Criteria: test stability when the API is slow or unavailable, and whether the test must check the real API integration. Reading: `docs/README.md` → Playwright link.
+- **Decision & justification:** `page.route`, so tests are stable when the API is slow or down. The course is about routing, not the API, so mocking the API is enough. The real API is not used in tests, and tests do not send requests to the live API when deployed or run locally.
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-16 — Test layer split
+
+- **Did:** No code changed. Recorded the student's answer.
+- **Options considered:** Which behavior is covered by unit tests and which by E2E. Criteria: whether a real browser and real URL navigation are needed. Reading: `docs/README.md` → Vitest, RTL and Playwright links.
+- **Decision & justification:** Student considers this not needed as a separate decision; the network-related answer is in the E2E network entry above. Justification still owed for the split itself.
+- **Concepts explained:** None this step.
+- **TODO:** Confirm the split when writing the tests.
+
+## 2026-12-16 — E2E structure
+
+- **Did:** No code changed.
+- **Options considered:** Page-object helpers; selectors inside each test. Criteria: repeated actions across specs, readability, role-based locators. Reading: `docs/README.md` → Playwright link.
+- **Decision & justification:** Deferred by student — they want to read and decide when writing the tests.
+- **Concepts explained:** None this step.
+- **TODO:** Revisit when the first E2E spec is written.
+
+## 2026-12-16 — Test timing and coverage
+
+- **Did:** No code changed. Recorded the decision.
+- **Options considered:** Write tests at the end of the project; write tests together with each phase and check coverage after each phase.
+- **Decision & justification:** Write tests with each phase and check coverage after each phase. This is more correct, and the testing item is done even if something else is not finished.
+- **Concepts explained:** None this step.
+- **TODO:** Check the coverage thresholds in the project config; the penalty thresholds in `TASK.md` apply to statements (80%, 70%, 50%).
+
+## 2026-12-16 — Root redirect mechanism
+
+- **Did:** No code changed. Decided where the `/` → `/catalog` redirect lives.
+- **Options considered:** Redirect in the router config (TanStack Router) vs a rule in `public/_redirects` (Netlify-specific).
+- **Decision & justification:** Router. It keeps the app independent of the deployment platform.
+- **Concepts explained:** Client-side redirect (the router changes the URL inside the app) vs server-side rule (the host returns a redirect response).
+- **TODO:** After the first Netlify deploy, check whether the `/*` rule in `_redirects` behaves as expected for `/catalog/:id` and unknown URLs. Adjust based on the result (student's call).
+
+## 2026-12-16 — Test layer split (reopened)
+
+- **Did:** No code changed. Clarified the question: which scenarios go to unit tests and which to E2E.
+- **Options considered:** Criteria from `docs/README.md` (Vitest/RTL, Playwright). Criterion: is a real browser and URL change during navigation needed, or is one component or hook with mocked data enough.
+- **Decision & justification:** Unresolved (student's call). Waiting for the student's scenario list. Both unit and E2E tests are required by the task.
+- **Concepts explained:** None this step.
+- **TODO:** Student lists scenarios per layer with a one-line justification each.
+
+## 2026-12-16 — Project setup order
+
+- **Did:** No code changed. Recorded the setup plan before the API check and the task.
+- **Options considered:** Start the task right away vs set up tooling, UI kit and folder structure first. Criteria: what must be stable before feature work starts, and what is reused from the previous project.
+- **Decision & justification:** Order: (1) check lint, format and pre-commit hooks; (2) copy the UI kit from the previous project (Typography, Button, Input, Icon, theme); (3) set up path aliases and the folder structure as in `functional-components-maryanzg`; (4) check the API; (5) start the task. Justification still owed by the student.
+- **Concepts explained:** None this step.
+- **TODO:** When copying the UI kit, check the guardrails: no `any`, no `ts-ignore`, plain React and CSS only, function components. Check that `functional-components-maryanzg` exists locally or on the remote (`git fetch`, `git branch -a`). Check the Rick & Morty API before building the list.
+
+## 2026-12-16 — Styling responsibilities and button colors
+
+- **Did:** No code changed. Recorded the split of styling responsibilities and the button color mapping.
+- **Options considered:** The student's split: CSS variables for colors and constants; TypeScript and Emotion for media breakpoints, sizes and color selection.
+- **Decision & justification:** Colors and constants come from `variable.css` as CSS variables. TypeScript and Emotion handle media breakpoints, sizes and color selection. Button colors are fixed per variant in `BUTTON_COLOR` (`PRIMARY`, `SECONDARY`, `ACCENT`, `GHOST`) as `var(--…)` strings, so a theme change only requires changing the CSS variables. Justification: CSS variables make a theme change possible without touching TypeScript; props set a fixed color for each button; the split separates responsibilities.
+- **Concepts explained:** CSS custom properties cannot be used inside media query conditions, so breakpoints must come from TypeScript.
+- **TODO:** Decide how the theme switch redefines the variables (which selector or class carries the new values). Not decided yet.
+
+## 2026-12-16 — Styling approach
+
+- **Did:** No code changed. Recorded the styling decision.
+- **Options considered:** Not presented by the coach before the choice; the student chose on her own initiative. Reading for comparison: Emotion documentation (https://emotion.sh/docs/introduction).
+- **Decision & justification:** Emotion styled components (CSS-in-JS). CSS-in-JS lets JavaScript be used inside styles and passes props and constants into style code, which simplifies writing code.
+- **Concepts explained:** CSS-in-JS: styles are written in JavaScript/TypeScript and turned into CSS at runtime.
+- **TODO:** Decide what happens to `src/styles/variable.css` (keep global CSS variables and use them with `var()` in Emotion styles, move them into a theme object, or both). Install Emotion with pnpm: `pnpm add @emotion/react @emotion/styled`.
+
+## 2026-12-16 — Folder structure and reused UI components
+
+- **Did:** No application code changed in this entry. Recorded the folder structure taken from the `functional-components-maryanzg` branch and the icons added for the layout.
+- **Options considered:** None presented by the coach before the choice; the student chose on her own initiative. Structure: `src/assets` (SVG, favicon), `src/constants` (shared constants), `src/components/ui` (UI components), `src/types` (shared types).
+- **Decision & justification:** Folder structure and UI components moved from the `functional-components-maryanzg` branch. The components were already built in the previous task, so reusing them simplifies and speeds up the layout.
+- **Concepts explained:** None this step.
+- **TODO:** Check the reused components against the guardrails (`Input` reviewed: OK; `styled` and `types` not yet reviewed).
+
+## 2026-12-16 — Using vite-plugin-svgr for SVG icons
+
+- **Did:** Installed `vite-plugin-svgr` (devDependencies, `^5.2.0`). The plugin is already configured in `vite.config.ts`. Added the `vite-plugin-svgr/client` type reference to `src/vite-env.d.ts`; the `iconPicker.ts` import error is resolved.
+- **Options considered:** None presented by the coach before the install; the student chose on her own initiative. Decision recorded after the fact.
+- **Decision & justification:** Use `vite-plugin-svgr` to work with SVG more conveniently. Icons use `stroke="currentColor"`, so their color can be changed in the current version when needed.
+- **Concepts explained:** None this step.
+- **TODO:** Check the icon color change with `currentColor` when the first icon is used in the UI.
+
+## 2026-12-16 — Icon style: uniform stroke-only icons
+
+- **Did:** No code changed. Recorded the icon style rule for the SVG test.
+- **Options considered:** Check `fill` as well as `stroke`, or only `stroke`; allow icons without a stroke, or reject them. Criteria: whether the icon set is uniform and whether the test should catch deviations in `fill`.
+- **Decision & justification:** Icons are intentionally uniform: `fill="none"`, and icons without a stroke are not allowed. Justification: the icon set is meant to look the same, so an icon without a stroke breaks that style.
+- **Concepts explained:** None this step.
+- **TODO:** Decide whether the test should also check that `fill` is `none` or `currentColor` in every icon.
+
+## 2026-12-16 — Checking SVG attributes with a parser
+
+- **Did:** No code changed. Recorded how the SVG test checks attributes.
+- **Options considered:** Substring search in the raw SVG text (`toContain`) vs parsing the SVG with `DOMParser` and querying elements. Criteria: whether the check is tied to the element and its attribute.
+- **Decision & justification:** `DOMParser`. The parser is needed to check the attributes themselves.
+- **Concepts explained:** `DOMParser` turns a string into a DOM document, so elements and their attributes can be queried.
+- **TODO:** None this step.
+
+## 2026-12-17 — API responses checked
+
+- **Did:** Checked Rick & Morty API responses: list, pagination, name search, empty search, wrong name, out-of-range page, details, wrong id. Saved samples in `docs/apiData/`. No code changed.
+- **Options considered:** None; this is a check, not a design choice.
+- **Decision & justification:** No decision in this step (check only).
+- **Concepts explained:** None this step.
+- **TODO:** Check HTTP status codes of error responses. Decide how the app shows API errors. Clarify the `?page=3&name=rick` result.
+
+## 2026-12-17 — Import layers for shared folders
+
+- **Did:** No code changed. Recorded the import rules between shared folders and checked the current imports in `src/constants`, `src/types` and `src/assets`: they follow the rules.
+- **Options considered:** None presented by the coach; the student proposed the layers herself. Types are placed in `src/types` rather than next to the API module.
+- **Decision & justification:** Import direction per folder: `assets` imports nothing; `constants` imports `assets` and its own files; `types` imports only `constants`; `utils` (if created) imports `constants` and `types`; `components` imports the folders above. Justification: to avoid circular dependencies.
+- **Concepts explained:** None this step.
+- **TODO:** When `utils` is created, check its imports against this rule. Recheck PLAN item 6 (types for items and paginated responses) when reaching it.
+
+## 2026-12-17 — Page templates and navigation component
+
+- **Did:** Added templates for `layout/Header`, `pages/Catalog` (`CatalogPage`), `pages/About` (`AboutPage`) and `pages/NotFound` (`NotFoundPage`). Renamed the `pages/NotFount` folder to `NotFound`, and the navigation component folder from `Navigate` to `Nav`. Student reports that tests, lint and format pass. Coach found that `ui/Nav/index.ts` exports `Nav`, while `ui/index.ts` and `layout/Header/Header.tsx` still import `Navigate`. Not fixed by the coach.
+- **Options considered:** For nav items: a plain `<a href>` vs a link component from the router. Not chosen; routing is not built yet.
+- **Decision & justification:** Deferred by student — how nav items link to routes; revisit at the routing step. Component folder name: chose `Nav`; justification still owed (Declined — justification owed).
+- **Concepts explained:** None this step.
+- **TODO:** Fix the export name mismatch (`Nav` vs `Navigate`) in `ui/index.ts` and `Header.tsx`. Run `pnpm build` to confirm types pass (tests may not import Header). Re-check the earlier `styled` import error in `Header.tsx`.
+
+## 2026-12-17 — Routing style: code-based routes with TanStack Router
+
+- **Did:** No code changed. Recorded the routing setup decision for TanStack Router.
+- **Options considered:** Code-based routes (routes defined as TS objects in code) vs file-based routes (generated from files). Criteria: whether generation is needed, whether the config is in one place, whether the Vite config must change, and whether `main.tsx` must change. Reading: `docs/router.md` → _Getting Started_. Coach note: I did not verify that the file-based option was presented in this session.
+- **Decision & justification:** Code-based routes, with `RouterProvider` rendered inside `App`. Justification (student's words): routes are TS objects, nothing to generate, everything is visible in one place, no change to the Vite config, and `main.tsx` stays untouched because its rules are fixed; wrapping the router in `App` keeps that.
+- **Concepts explained:** None this step.
+- **TODO:** Smoke test in `e2e/example.spec.ts` expects the "Character catalog" heading at `/`. Once `/` redirects to `/catalog`, check that the heading is on the catalog page. Nav link mechanism is still open (see the page templates entry).
+
+## 2026-12-17 — Note: routing options compared by the student
+
+- **Did:** Student described the two routing options in her own words; no code changed.
+- **Options considered:** File-based routing vs code-based routing (see the entry above).
+- **Decision & justification:** No new decision. Student's comparison: file-based suits large apps but requires changing the Vite config; code-based suits a small app. This adds to the justification in the entry above.
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-17 — Footer in the base layout
+
+- **Did:** No code changed in this entry. Recorded the student's decision to have a footer. Router state reported by the student and checked in `src/router/routeTree.tsx` and `src/App.tsx`: `createRootRoute` with `component: Outlet` and `notFoundComponent: NotFoundPage`; `RouterProvider` rendered inside `App`. The layout with header and footer is planned for later.
+- **Options considered:** None presented by the coach; the student chose on her own initiative.
+- **Decision & justification:** The base layout includes a footer. Justification (student's words, translated): the footer is important for the app to have; this is the student's personal opinion.
+- **Concepts explained:** None this step.
+- **TODO:** Decide what the footer contains and where the layout component goes (replacing `component: Outlet` on the root route). The header's nav items render `<a>` without `href`, so the nav link mechanism (deferred in the page templates entry) is now due.
+
+## 2026-12-17 — Navigation links
+
+- **Did:** No code changed. Recorded the decision for navigation links.
+- **Options considered:** Plain `<a href>` vs the link component from TanStack Router. Criteria: full page reload vs in-app navigation, active-link state, typed params and search params, behavior on direct visits and reloads. Reading: `router.md` → Navigation and Outlet; TanStack Router documentation on links.
+- **Decision & justification:** TanStack Router link component. Since the project uses TanStack Router, it is worth trying it and learning it; it is more interesting.
+- **Concepts explained:** None this step.
+- **TODO:** Use the link component in `Nav`; check the active state of links and direct visits to nested URLs.
+
+## 2026-12-17 — Footer content
+
+- **Did:** No code changed. Recorded the footer content.
+- **Options considered:** None presented by the coach; the student chose on her own initiative.
+- **Decision & justification:** The footer shows the date, a link to the student's GitHub, and a link to RS School. Justification (student's words, translated): the footer is a classic element, and this is usually what gets added to it.
+- **Concepts explained:** None this step.
+- **TODO:** Decide where the footer is placed in the base layout, and whether the date is the current date or a fixed one.
+
+## 2026-12-17 — App router injection
+
+- **Did:** No application code changed in this entry. Recorded the change: `App` accepts an optional `router` prop (default: the app router); `createAppRouter(history?)` is the router factory; tests create a router with memory history and pass it to `App`.
+- **Options considered:** None presented by the coach; the student chose on her own initiative.
+- **Decision & justification:** Inject the router into `App` through a prop, and create routers with a factory. Justification (student's words, translated): `App` does not decide which router to use, this is dependency injection; without it the first test passed and the others failed.
+- **Concepts explained:** Dependency injection; memory history for tests.
+- **TODO:** None this step.
+
+## 2026-12-17 — Layout and root redirect
+
+- **Did:** No code changed in this entry. Recorded the state of the layout and the root redirect: `Layout` is the root route component with `Header`, `Outlet` and `Footer`; styles and CSS variables are connected; `/` redirects to `/catalog` in the router.
+- **Options considered:** None; the root redirect mechanism was decided earlier (see the "Root redirect mechanism" entry).
+- **Decision & justification:** No new decision in this step.
+- **Concepts explained:** None this step.
+- **TODO:** Footer content does not match the "Footer content" entry (links and date are missing). Missing `page` redirect to `/catalog?page=1` is not implemented yet.
+
+## 2026-12-17 — Using variable.css for colors and spacing
+
+- **Did:** No code changed in this entry. Recorded how `variable.css` is used. Test run reported by the student: `pnpm test` passed (31 tests).
+- **Options considered:** None presented by the coach in this step; the student chose on her own initiative. The question was open in the "Styling approach" entry (what happens to `variable.css`).
+- **Decision & justification:** Keep `variable.css` as the source of global CSS variables for colors and paddings, used with `var()` in Emotion styles. Media breakpoints stay in constants. Justification (student's words, translated): CSS variables are convenient, unified and lightweight because they are native CSS; breakpoints are in constants because variables cannot be used in media queries.
+- **Concepts explained:** None this step (CSS custom properties in media queries were explained in the "Styling responsibilities" entry).
+- **TODO:** Footer completion and the `/catalog?page=1` redirect for a missing `page` are postponed by the student (implementation work, not a decision); see the "Footer content" and "Layout and root redirect" entries.
+
+## 2026-12-18 — Optional title prop for Icon
+
+- **Did:** No code changed in this entry. Recorded the decision to add a `title` prop to `Icon` for accessibility.
+- **Options considered:** Pass a title only when the icon needs an accessible name; leave it out when the icon is decorative. Criteria: whether the icon stands alone (no text next to it) and whether it should be announced to assistive technology. Reading: Testing Library `ByTitle`; MDN on SVG accessibility (`role="img"`).
+- **Decision & justification:** Add an explicit `title` prop to `Icon`, and decide in the code whether to pass it. Title is needed for icons that stand alone; for icons next to text it is not required and can get in the way. Justification (student's words, translated): for accessibility, the `title` prop should be added explicitly, and whether it is needed is decided in the code for each icon.
+- **Concepts explained:** None this step.
+- **TODO:** Decide how the title is rendered (a `<title>` element inside the SVG, or `aria-label` on the wrapper) and what the icon exposes when no title is passed (for example `aria-hidden="true"`). Not decided yet.
+
+## 2026-12-18 — Accessible name for Icon via aria-label
+
+- **Did:** Icon exposes its name through `aria-label` on the SVG (`role="img"`). The `title` prop is removed. This supersedes the 2026-12-18 "Optional title prop for Icon" entry.
+- **Options considered:** (1) `title` on the wrapper `S.Icon`; (2) `title` on the SVG through the svgr component; (3) `aria-label` only on the SVG. Criteria: the name is visible in the accessibility tree (DevTools), the types pass without `any`, `@ts-ignore` or casts, and the API stays consistent. Reading: MDN on `role="img"` and accessible name computation; vite-plugin-svgr README (`title` prop); Emotion docs on the `as` prop; Testing Library `ByRole` and `ByTitle`.
+- **Decision & justification:** aria-label only. Justification (student's words, translated): for an icon, `aria-label` is enough, so I will remove `title`.
+- **Concepts explained:** `role="img"` needs its own accessible name. A `title` attribute on a wrapper does not name the child SVG. TypeScript checks `title` against the base type of a styled component and does not account for the component passed in `as`.
+- **TODO:** Decide what an icon exposes when no `ariaLabel` is passed (for example `aria-hidden="true"`). Decide how icons placed next to text are handled. Confirm that no `title` remains in `types.ts` and `Icon.tsx`.
+
+## 2026-12-18 — Moving aria-label from the SVG to the wrapper
+
+- **Did:** `role="img"` and `aria-label` moved from the SVG to the wrapper `S.Icon`. They are set only when `ariaLabel` is passed. The SVG gets `aria-hidden="true"` and `focusable="false"`. The `prefer-tag-over-role` lint error is gone.
+- **Options considered:** (1) replace `role` with a semantic tag; (2) remove `role` and keep `aria-label` on the SVG; (3) disable the rule for one line with `oxlint-disable-next-line`; (4) disable the rule in the config. Criteria: the accessible name in the accessibility tree (DevTools), compatibility with the svgr component, and whether the rule is part of the project policy. Reading: Oxlint docs for `jsx-a11y/prefer-tag-over-role` and disable comments; MDN on the `img` role; HTML-AAM on the `svg` element.
+- **Decision & justification:** Move `aria-label` to the wrapper. Justification (student's words, translated): the reason is the lint configuration.
+- **Concepts explained:** `aria-label` on an element without a role (a generic `span`) is not used as its accessible name. Giving the wrapper `role="img"` makes the label the name, and the child SVG is hidden from assistive technology.
+- **TODO:** Verify in DevTools that the wrapper has the name from `aria-label` and the SVG is hidden. Record the decision for the no-label case (no role, SVG `aria-hidden`) once the student confirms it and gives a reason. This supersedes part of the "Accessible name for Icon via aria-label" entry.
+
+## 2026-12-18 — Icons without an accessible name
+
+- **Did:** No `role` and no `aria-label` on icons placed inside a button or next to text. The SVG keeps `aria-hidden="true"` and `focusable="false"`. Confirmed in DevTools: the logo wrapper has `role="img"` and `aria-label="logo"`, and the SVG inside is hidden.
+- **Options considered:** Give the icon its own name always, or only when it stands alone. Criteria: whether the text next to the icon already names it, and whether the linter accepts the markup. Reading: MDN on accessible name computation.
+- **Decision & justification:** No `aria-label` and no role for icons inside a button or next to text. Justification (student's words, translated): the label is not needed next to text, and the linter config does not accept it otherwise, so it stays this way.
+- **Concepts explained:** None this step.
+- **TODO:** Decide what happens when an icon is the only content of a control (a button without text). It needs a name, so this case is still open.
+
+## 2026-12-18 — Active navigation link via TanStack Link
+
+- **Did:** Nav items use TanStack Router `Link`, styled with `styled(Link)` and `&.active`.
+- **Options considered:** Covered by the "Navigation links" entry (TanStack `Link` vs a plain anchor).
+- **Decision & justification:** Use the built-in `active` class of `Link` to style the current page, and navigate on click. Justification (student's words, translated): `Link` has a built-in `active` class, which allows styling the active link and navigating on click to the right page.
+- **Concepts explained:** `Link` adds the `active` class when its route matches the current URL.
+- **TODO:** Check in the browser that the class changes after navigation between `/catalog` and `/about`.
+
+## 2026-12-18 — Data loading and error handling placement
+
+- **Did:** No code changed. Recorded the open decision point from PLAN section 6.
+- **Options considered:** Load data in a route `loader` (TanStack Router data loading) or inside the component with hooks and state. Criteria: where loading and error states are shown, how URL params feed the request, how the network is mocked in unit tests (`vi.mock`) and E2E tests (`page.route`), and the fit for the app's size. Reading: `docs/router.md` → Getting Started and the data-router links; TanStack Router guide "Data Loading".
+- **Decision & justification:** Deferred by student — will decide when reaching section 6 (data loading code).
+- **Concepts explained:** None this step.
+- **TODO:** Revisit before writing code that loads items or shows loading and error states. Also reconcile the TODO in the "Router choice" entry, which says data vs declarative mode is not needed now.
+
+## 2026-12-18 — API service returns success or error
+
+- **Did:** Created the `api` folder with a request service (`src/api/index.ts`, empty so far). The service catches request errors and returns success or error.
+- **Options considered:** Throw errors and handle them in the caller, or return a success or error result. Criteria: showing the error to the user, narrowing types without `any`, and testing with `vi.mock`. Reading: MDN, "Checking that the fetch was successful"; TypeScript Handbook, "Discriminated unions".
+- **Decision & justification:** Return success or error from the service. Justification (student's words, translated): on error I can show a toast or message to the user, which is better than an error only in the console.
+- **Concepts explained:** None this step.
+- **TODO:** Where loading is called (route loader or component) stays Deferred by student, see "Data loading and error handling placement". The service must check `response.ok`, because `fetch` rejects only on network failure.
+
+## 2026-12-18 — API response type with status
+
+- **Did:** Added `ApiResponseType<T>` in `src/types/api.ts`: a union where `status: "success"` carries `data: T` and `status: "error"` carries `error: string`.
+- **Options considered:** Not presented by the coach at this step; the student chose the shape herself.
+- **Decision & justification:** A union on `status`. Justification (student's words, translated): this type is easy to check by its status.
+- **Concepts explained:** Discriminated union narrowing on `status` (TypeScript Handbook, "Discriminated unions").
+- **TODO:** The service must return this type on every path.
+
+## 2026-12-18 — Empty result is a success
+
+- **Did:** No code changed. Recorded how an empty list is treated.
+- **Options considered:** Not presented by the coach at this step; the student reasoned about it herself.
+- **Decision & justification:** An empty array is a success, and the component shows a dedicated message for an empty list. Justification (student's words, translated): an empty array is also a result, not an error.
+- **Concepts explained:** None this step.
+- **TODO:** The empty-list message and its wording are designed in the component.
+
+## 2026-12-18 — Runtime validation with type guards
+
+- **Did:** No code changed. Recorded how API responses are checked at runtime.
+- **Options considered:** Not presented by the coach at this step; the student chose the approach herself.
+- **Decision & justification:** Type guards that check every field of the response. Justification (student's words, translated): maximum protection against errors, and `any` is forbidden in the assignment.
+- **Concepts explained:** None this step.
+- **TODO:** Write the guards in `src/api/` and cover them with unit tests.
+
+## 2026-12-18 — Calling the service from the router loader
+
+- **Did:** No code changed. Recorded where the API call lives. This supersedes "Data loading and error handling placement" (Deferred by student).
+- **Options considered:** Route `loader` (TanStack Router data loading) or a call inside the component with hooks and state. Criteria: where loading and error states are shown, how URL params feed the request, how the network is mocked in unit tests (`vi.mock`) and E2E tests (`page.route`), and the fit for the app's size. Reading: `docs/router.md` → Getting Started and the data-router links; TanStack Router guide "Data Loading". Pros and cons the student named: loader — data is tied to the URL, and the router waits for it before rendering; cons — harder to see how errors are handled inside the page.
+- **Decision & justification:** Route `loader`. Justification (student's words, translated): the data is tied to the URL, and the router waits for it before rendering.
+- **Concepts explained:** None this step.
+- **TODO:** Decide how a loader error reaches the page (route error component or `status` in the component). Reconcile the TODO in "Router choice" about data vs declarative mode.
+
+## 2026-12-18 — HTTP requests with fetch
+
+- **Did:** No code changed. Kept `fetch` in `getData` ([service.ts](/d:/development/study/React_RS_2026/src/api/service.ts)).
+- **Options considered:** Native `fetch`; a `fetch` wrapper (ofetch, ky); an HTTP client library (axios); TanStack Query. Criteria: what the request layer must do (only send a URL and parse the response, or also cache, retry, and track loading), whether extra dependencies are allowed by `docs/TASK.md`, and how requests are mocked in tests. Reading: MDN, "Using the Fetch API"; TanStack Router guide, "Data Loading".
+- **Decision & justification:** Native `fetch`. Justification (student's words, translated): the app is small, the DTO is already written, and only testing is left.
+- **Concepts explained:** `fetch` is the browser's built-in HTTP API. The router does not send requests itself: the loader calls a function, and that function uses `fetch`.
+- **TODO:** Test `getData` and the DTO guards with `vi.mock` (PLAN section 6). Keep the `response.ok` check.
+
+## 2026-12-18 — Mocking the API module in App unit tests
+
+- **Did:** No app code changed by the AI. [App.test.tsx](/d:/development/study/React_RS_2026/src/App.test.tsx) mocks the `~api` module with `vi.mock`, so the router loader does not send a real request.
+- **Options considered:** Not presented before the choice; this is a gap on the AI side. The level of the earlier `vi.mock` decision ("Unit test network mocking") was not recorded. Options to compare: mock the `~api` module (`vi.mock`) or the global `fetch` (`vi.stubGlobal`). Criteria: whether the service code runs in the test, and how much of the stub is needed. Reading: `docs/README.md` → Vitest link.
+- **Decision & justification:** Mock the `~api` module. Justification (student's words, translated): without the mock a real request would go out, and we don't need that.
+- **Concepts explained:** `vi.mock` replaces a module for the whole test file; the mock is hoisted above the imports.
+- **TODO:** Decide what the App test should assert about `page` and `search` in the request. Remove or convert the temporary catalog check. Add other `~api` exports to the mock when a test needs them. Run `pnpm test` and `pnpm lint` to confirm the mock works (not yet run in this session).
+
+## 2026-12-18 — Scope of the App unit test
+
+- **Did:** No app code changed by the AI. Proposed scope for [App.test.tsx](/d:/development/study/React_RS_2026/src/App.test.tsx): routing and rendering only.
+- **Options considered:** Test only routing and rendering, with the service covered by separate tests; or also check how the service builds the request and parses the response inside the App test. Criteria: separation of responsibilities, what breaks when a test fails, and how much setup the test needs. Reading: `docs/README.md` → Vitest and RTL links.
+- **Decision & justification:** Routing and rendering only; the service has its own tests. Justification (student's words, translated): separation of responsibilities.
+- **Concepts explained:** None this step.
+- **TODO:** Write service unit tests for request building, response parsing, and the DTO guards.
+
+## 2026-12-18 — Fetch stub details for tests
+
+- **Did:** No code changed.
+- **Options considered:** Setup cost of the fetch stub, and whether the E2E layer (`page.route`) covers the same ground. Reading: `docs/README.md` → Vitest and Playwright links.
+- **Decision & justification:** Deferred by student — revisit at the E2E stage.
+- **Concepts explained:** None this step.
+- **TODO:** Revisit when writing E2E specs.
+
+## 2026-12-18 — Loading state via pendingComponent
+
+- **Did:** No AI code changed. Student added a `Loader` component in [Loader.tsx](/d:/development/study/React_RS_2026/src/components/ui/Loader/Loader.tsx) and a `ComponentLoader` in the layout, renamed the layout wrapper to `ComponentLoaderWrap`, and set `pendingComponent: ComponentLoader` with `pendingMs: 500` on the catalog route in [routeTree.tsx](/d:/development/study/React_RS_2026/src/router/routeTree.tsx).
+- **Options considered:** `pendingComponent` on the route (the router shows it while the loader runs); a pending check inside a component with `useRouterState`. Criteria: where the loading UI lives, whether it covers page and search changes, the delay before it appears, and testability. Reading: `docs/router.md` → Getting Started; TanStack Router guide "Data Loading" (`pendingComponent`, `useRouterState`).
+- **Decision & justification:** `pendingComponent`. Justification (student's words, translated): less code, and the code is cleaner. The delay `pendingMs: 500` was chosen; justification still owed.
+- **Concepts explained:** The loader runs before the page renders, so the page component never sees the loading state; the router shows the pending component instead.
+- **TODO:** Ask the student why 500 ms (justification owed). Test the loading state.
+
+## 2026-12-18 — Delay before the pending component
+
+- **Did:** No AI code changed. Student set `pendingMs: 500` on the catalog route in [routeTree.tsx](/d:/development/study/React_RS_2026/src/router/routeTree.tsx).
+- **Options considered:** Not presented as separate options; the delay was part of the "Loading state via pendingComponent" decision.
+- **Decision & justification:** `pendingMs: 500`. Justification (student's words, translated): so the loader does not flicker.
+- **Concepts explained:** `pendingMs` sets how long the router waits before showing the pending component. `pendingMinMs` sets how long it stays visible once shown.
+- **TODO:** None.
+
+## 2026-12-18 — Minimum display time for the pending component
+
+- **Did:** No AI code changed. Student set `pendingMinMs: 500` on the catalog route in [routeTree.tsx](/d:/development/study/React_RS_2026/src/router/routeTree.tsx), next to `pendingMs: 500`.
+- **Options considered:** Not presented as separate options; `pendingMinMs` was raised as a follow-up to the delay decision.
+- **Decision & justification:** `pendingMinMs: 500`. Justification (student's words, translated): so the component does not flicker and annoy users.
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-19 — Deploying to Netlify with the global CLI
+
+- **Did:** No AI code changed. Student added `public/_redirects` (`/* /index.html 200`) for the SPA fallback. `.netlify` is ignored in `.gitignore`. Deploy commands: `pnpm build`, then `netlify deploy --dir=dist` (draft preview), then `netlify deploy --prod` (production). Live site: https://maryanzy-rs-react-t-2.netlify.app
+- **Options considered:** Not presented as separate options before the choice; this is a gap on the AI side. Options to compare: Netlify CLI as a project dev dependency or installed globally; manual CLI deploy or Git-based deploy on push. Criteria: project size and dependencies, and how many projects are deployed. Reading: Netlify docs on CLI deploys and SPA redirects.
+- **Decision & justification:** Netlify CLI installed globally, deploy manually with `netlify deploy`. Justification (student's words, translated): do not overload the project, and several projects are deployed, so global commands are convenient.
+- **Concepts explained:** `netlify deploy` without `--prod` creates a draft URL; `--prod` publishes to the main URL. `_redirects` makes nested URLs and reloads work.
+- **TODO:** Add the live link to the PR description (TASK requirement). Check on the live site: reload `/catalog`, open `/about`, and an unknown URL shows the 404 page.

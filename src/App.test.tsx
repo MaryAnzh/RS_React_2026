@@ -1,11 +1,49 @@
-import { render, screen } from '@testing-library/react';
-import { App } from './App';
+import { render, screen, within } from '@testing-library/react';
+import { createMemoryHistory } from '@tanstack/react-router';
+import { EMPTY_PAGE, NOT_FOUND, ROUTES } from '~constants';
+import { App, createAppRouter } from './App';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see TASK.md, Feature 8).
-describe('App', () => {
-  it('renders the starting heading', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { name: /character catalog/iu })).toBeInTheDocument();
+vi.mock('~api', () => ({
+  getCharacters: () => ({
+    status: 'success',
+    data: EMPTY_PAGE,
+  }),
+}));
+
+const renderAt = (path: string) => {
+  const testRouter = createAppRouter(createMemoryHistory({ initialEntries: [path] }));
+  render(<App router={testRouter} />);
+  return testRouter;
+};
+
+describe('App routing', () => {
+  const {
+    CATALOG: { path: CATALOG_PATH, name: CATALOG_NAME },
+    ABOUT: { path: ABOUT_PATH, name: ABOUT_NAME },
+  } = ROUTES;
+
+  it.each([
+    [CATALOG_PATH, CATALOG_NAME],
+    [ABOUT_PATH, ABOUT_NAME],
+  ])('renders %s inside the layout', async (path, pageHeading) => {
+    renderAt(path);
+
+    const main = await screen.findByRole('main');
+    expect(await within(main).findByRole('heading', { name: pageHeading })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+  });
+
+  it('renders the not-found page for an unknown URL', async () => {
+    renderAt('/unknown');
+
+    expect(await screen.findByRole('heading', { name: NOT_FOUND })).toBeInTheDocument();
+  });
+
+  it('redirects the root path to the catalog', async () => {
+    const testRouter = renderAt('/');
+
+    const main = await screen.findByRole('main');
+    expect(await within(main).findByRole('heading', { name: CATALOG_NAME })).toBeInTheDocument();
+    expect(testRouter.state.location.pathname).toBe(CATALOG_PATH);
   });
 });

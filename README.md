@@ -154,3 +154,9 @@ headless, and configured with `--codegen none`.
 > It will **not write your E2E tests** — those are graded work. Playwright's test agents
 > (`npx playwright init-agents`: planner / generator / healer) are not allowed here, and the harness check
 > fails if their files appear.
+
+## Deploy (Netlify)
+
+pnpm build
+netlify deploy --dir=dist # draft preview
+netlify deploy --prod
