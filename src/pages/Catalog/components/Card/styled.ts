@@ -10,6 +10,7 @@ export const CardWrap = styled.article`
 
 export const CardImage = styled.img`
   width: 100%;
+  aspect-ratio: 1 / 1;
   height: auto;
   border-radius: var(--s-1);
   object-fit: cover;
