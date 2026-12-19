@@ -399,3 +399,11 @@
 - **Decision & justification:** `pendingMinMs: 500`. Justification (student's words, translated): so the component does not flicker and annoy users.
 - **Concepts explained:** None this step.
 - **TODO:** None.
+
+## 2026-12-19 — Deploying to Netlify with the global CLI
+
+- **Did:** No AI code changed. Student added `public/_redirects` (`/* /index.html 200`) for the SPA fallback. `.netlify` is ignored in `.gitignore`. Deploy commands: `pnpm build`, then `netlify deploy --dir=dist` (draft preview), then `netlify deploy --prod` (production). Live site: https://maryanzy-rs-react-t-2.netlify.app
+- **Options considered:** Not presented as separate options before the choice; this is a gap on the AI side. Options to compare: Netlify CLI as a project dev dependency or installed globally; manual CLI deploy or Git-based deploy on push. Criteria: project size and dependencies, and how many projects are deployed. Reading: Netlify docs on CLI deploys and SPA redirects.
+- **Decision & justification:** Netlify CLI installed globally, deploy manually with `netlify deploy`. Justification (student's words, translated): do not overload the project, and several projects are deployed, so global commands are convenient.
+- **Concepts explained:** `netlify deploy` without `--prod` creates a draft URL; `--prod` publishes to the main URL. `_redirects` makes nested URLs and reloads work.
+- **TODO:** Add the live link to the PR description (TASK requirement). Check on the live site: reload `/catalog`, open `/about`, and an unknown URL shows the 404 page.

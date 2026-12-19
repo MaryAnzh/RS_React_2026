@@ -139,9 +139,9 @@ Record the choice and justification in `CHANGELOG.md`.
 - [ ] Verify that there is no `any` or `ts-ignore`.
 - [ ] Verify function components only and no component libraries.
 - [ ] Verify there is no direct DOM manipulation or router-bypassing navigation.
-- [ ] Deploy the app to Netlify.
-- [ ] Check that `public/_redirects` works: nested URLs such as `/catalog/57` and unknown paths.
-- [ ] Check direct visits and reloads on nested deployed URLs.
+- [x] Deploy the app to Netlify.
+- [x] Check that `public/_redirects` works: nested URLs such as `/catalog/57` and unknown paths.
+- [x] Check direct visits and reloads on nested deployed URLs.
 - [ ] Add the live link to the PR description.
 - [ ] Open the PR into `routing`.
 
@@ -168,3 +168,4 @@ my zone:
 16/12 - 706,8
 17/12 - 731
 18/12 -764
+19.20 - 820
