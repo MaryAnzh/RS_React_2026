@@ -27,8 +27,7 @@ const catalogRoute = createRoute({
   loader: ({ deps }) => getCharacters(deps),
   component: CatalogPage,
   pendingComponent: ComponentLoader,
-  pendingMs: 500,
-  pendingMinMs: 500,
+  pendingMs: 300,
 });
 
 const aboutRoute = createRoute({

@@ -1,10 +1,10 @@
 import styled from '@emotion/styled';
 
-export const CatalogWrap = styled.header`
+export const CatalogWrap = styled.section`
   width: 100%;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: var(--s-2);
 `;
 
 export const CardsWrap = styled.div`

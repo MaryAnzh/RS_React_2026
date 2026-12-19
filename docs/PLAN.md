@@ -59,6 +59,7 @@ Record the choice and justification in `CHANGELOG.md`.
 - [x] Add type guards for the list page, a character and the API error body (input typed as `unknown`, no `any`).
 - [x] Add a request for a single character by id (used in section 9).
 - [x] Decide where data loading and error handling belong.
+- [x] Add loader component
 - [ ] Add layout for left side (data list, pagination)
 - [ ] Load and display the item list.
 
