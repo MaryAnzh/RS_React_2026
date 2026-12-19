@@ -423,3 +423,11 @@
 - **Decision & justification:** Deferred by student — revisit if an `Image` instance gets a new `src`, for example when it is reused for another character.
 - **Concepts explained:** A `key` on a child element resets only that element and its children; state in the parent component is kept.
 - **TODO:** Remove or keep `key={src}` on `ImageWrap`; it does not reset `Image` state, so it has no effect on the state issue.
+
+## 2026-12-19 — Pagination implementation order
+
+- **Did:** No code changed. Recorded the order of the pagination work.
+- **Options considered:** Write markup first, then data requests, then URL sync; or write URL sync and requests first, then markup. Criteria: how early errors become visible at each step. Reading: TASK.md → Feature 3 (pagination).
+- **Decision & justification:** Markup first, then requests, then URL sync. Justification (student's words, translated): errors show up right away at each step.
+- **Concepts explained:** None this step.
+- **TODO:** Check the pagination markup in the browser before adding requests; then add requests; then sync the page with the URL.
