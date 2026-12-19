@@ -7,7 +7,7 @@ import type {
 } from '~types';
 import { isCharacter, isCharactersPage } from '~utils';
 
-import { getData } from './service';
+import { getData } from './service/service';
 
 const BASE_URL = 'https://rickandmortyapi.com/api';
 

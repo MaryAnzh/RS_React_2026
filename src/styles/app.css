@@ -5,6 +5,7 @@
 body {
   width: 100%;
   height: 100vh;
+  overflow: hidden;
   font-family: var(--main-font);
   font-weight: 400;
   font-size: var(--s-2);
@@ -18,4 +19,5 @@ body {
 #root {
   width: 100%;
   height: 100%;
+  overflow: hidden;
 }

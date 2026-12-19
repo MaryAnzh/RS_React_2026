@@ -10,10 +10,10 @@ export function Card({ id, image, name, gender, location }: CardProps) {
       <Typography as="h3" view="body-lg">
         {name}
       </Typography>
-      <Typography view="body-md" isRegular>
+      <Typography view="body-sm" isRegular>
         Gender: {gender}
       </Typography>
-      <Typography view="body-md" isRegular>
+      <Typography view="body-sm" isRegular>
         Location: {location.name}
       </Typography>
     </Style.CardWrap>

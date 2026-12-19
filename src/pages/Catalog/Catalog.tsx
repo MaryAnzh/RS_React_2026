@@ -10,13 +10,19 @@ export function CatalogPage() {
 
   return (
     <Style.CatalogWrap>
-      <Typography as="h2" view="heading-md">
+      <Style.PageTitle as="h2" view="heading-md">
         {CATALOG}
-      </Typography>
+      </Style.PageTitle>
+      <Style.Pagination>Pagination</Style.Pagination>
       <Style.CardsWrap>
         {result.status === 'success' &&
           result.data.results.map((item) => <Card key={item.id} {...item} />)}
       </Style.CardsWrap>
+      <Style.CharacterDetails>
+        <Typography as="p" view="body-md">
+          No Character Details
+        </Typography>
+      </Style.CharacterDetails>
     </Style.CatalogWrap>
   );
 }

@@ -4,7 +4,7 @@ import { Loader } from '../Loader';
 import { useState } from 'react';
 import { Icon } from '../Icon';
 
-export function Image({ src, alt }: ImageProps) {
+export function Image({ src, alt, ...rest }: ImageProps) {
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
 
@@ -17,7 +17,7 @@ export function Image({ src, alt }: ImageProps) {
   };
 
   return (
-    <Style.ImageWrap key={src}>
+    <Style.ImageWrap key={src} {...rest}>
       {hasError ? (
         <Icon iconName="logo" iconSize="LG" />
       ) : (

@@ -21,6 +21,10 @@ export const ImageLoader = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
+
+  & > div {
+    transform: scale(0.5);
+  }
 `;
 
 export const ImageTag = styled.img`

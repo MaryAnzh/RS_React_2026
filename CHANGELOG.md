@@ -407,3 +407,19 @@
 - **Decision & justification:** Netlify CLI installed globally, deploy manually with `netlify deploy`. Justification (student's words, translated): do not overload the project, and several projects are deployed, so global commands are convenient.
 - **Concepts explained:** `netlify deploy` without `--prod` creates a draft URL; `--prod` publishes to the main URL. `_redirects` makes nested URLs and reloads work.
 - **TODO:** Add the live link to the PR description (TASK requirement). Check on the live site: reload `/catalog`, open `/about`, and an unknown URL shows the 404 page.
+
+## 2026-12-19 — Key for character cards
+
+- **Did:** No code changed yet. Recorded the key decision for the card list.
+- **Options considered:** Array index vs character `id` as the `key` of list items. Criteria: whether React keeps the right element when the list changes (pagination, search); whether the key is stable. Reading: react.dev → Rendering Lists → Keeping list items in order with key.
+- **Decision & justification:** `id` of the character as the key. Justification (student's words, translated): the `id` already exists in the data.
+- **Concepts explained:** A key must be stable and unique among siblings; an index changes meaning when the list changes.
+- **TODO:** Use `key={id}` when the card list is written in the pagination step.
+
+## 2026-12-19 — Image state when src changes
+
+- **Did:** No code changed. Recorded the decision to leave `Image` as it is for now.
+- **Options considered:** Reset state inside `Image` when `src` changes; key at the call site; leave as is. Criteria: whether a single `Image` instance ever gets a new `src`. Reading: react.dev → Preserving and Resetting State.
+- **Decision & justification:** Deferred by student — revisit if an `Image` instance gets a new `src`, for example when it is reused for another character.
+- **Concepts explained:** A `key` on a child element resets only that element and its children; state in the parent component is kept.
+- **TODO:** Remove or keep `key={src}` on `ImageWrap`; it does not reset `Image` state, so it has no effect on the state issue.

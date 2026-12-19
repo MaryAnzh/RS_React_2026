@@ -1,2 +1,2 @@
-export { validateCatalogSearch } from './validateSearch';
-export { isCharacter, isCharactersPage, isApiError } from './dto';
+export { validateCatalogSearch } from './validateSearch/validateSearch';
+export { isCharacter, isCharactersPage, isApiError } from './guards/guards';
