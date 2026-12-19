@@ -5,6 +5,9 @@ export type ButtonStyleProps = {
   colorVariant?: ButtonColorVariantType;
   size?: ElementSizeType;
   buttonWidth?: 'auto' | 'fit-content' | `${number}px`;
+  rotate?: number;
+  IconButton?: boolean;
+  blocked?: boolean;
 };
 
 export type ButtonProps = ButtonStyleProps & {

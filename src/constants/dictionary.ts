@@ -8,6 +8,8 @@ export const {
   INVALID_JSON,
   UNEXPECTED_RESPONSE,
   NOTHING_HERE,
+  SUCCESS,
+  ERROR,
 } = {
   CATALOG: 'Catalog',
   ABOUT: 'About',
@@ -18,4 +20,6 @@ export const {
   INVALID_JSON: 'Invalid JSON from',
   UNEXPECTED_RESPONSE: 'Unexpected response shape from',
   NOTHING_HERE: 'There is nothing here',
+  SUCCESS: 'success',
+  ERROR: 'error',
 } as const;

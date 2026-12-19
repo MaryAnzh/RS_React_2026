@@ -430,4 +430,12 @@
 - **Options considered:** Write markup first, then data requests, then URL sync; or write URL sync and requests first, then markup. Criteria: how early errors become visible at each step. Reading: TASK.md → Feature 3 (pagination).
 - **Decision & justification:** Markup first, then requests, then URL sync. Justification (student's words, translated): errors show up right away at each step.
 - **Concepts explained:** None this step.
+
+## 2026-12-20 — Pagination window of 7 slots
+
+- **Did:** No code changed. Recorded the pagination display rule.
+- **Options considered:** Not presented before the choice; this is a gap on the AI side. Criteria to compare: number of visible slots and how the current page is shown. Reading: TASK.md → Feature 3 (pagination).
+- **Decision & justification:** Always 7 slots, ellipses included: `1 2 3 4 5 … last` for the first pages, `1 … p-1 p p+1 … last` in the middle, `1 … last-4 … last` near the end. Previous and next arrows are disabled on the first and last page. Justification (student's words, translated): as planned, 7 slots.
+- **Concepts explained:** None this step.
+- **TODO:** Pages fewer than 7 are not decided yet. The logic works for many pages and is still being refined.
 - **TODO:** Check the pagination markup in the browser before adding requests; then add requests; then sync the page with the URL.

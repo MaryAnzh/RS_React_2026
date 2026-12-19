@@ -6,7 +6,7 @@ import { BUTTON_COLOR, BUTTON_SIZES } from './constants';
 import { ButtonDefault } from './styled-base';
 import { buttonActions } from './styled-actions';
 export const ButtonWrap = styled(ButtonDefault)<ButtonStyleProps>`
-  ${({ colorVariant = 'PRIMARY', buttonWidth = 'fit-content', size = 'MD' }) => {
+  ${({ colorVariant = 'PRIMARY', buttonWidth = 'fit-content', size = 'MD', rotate = 0 }) => {
     const { height, borderRadius, paddingHorizontal, paddingVertical, gap } = BUTTON_SIZES[size];
     const {
       bg,
@@ -33,6 +33,40 @@ export const ButtonWrap = styled(ButtonDefault)<ButtonStyleProps>`
       color: ${color};
       white-space: nowrap;
       ${buttonActions(bgHover, colorHover, bgFocus, colorFocus, borderFocus, bgActive, colorActive)}
+      transform-origin: center;
+      transform: rotate(${rotate}deg);
     `;
   }}
+  ${({ IconButton = false }) =>
+    IconButton &&
+    css`
+      width: var(--s-4);
+      height: var(--s-4);
+      border-radius: 50%;
+      padding: 0;
+      margin: 0;
+      border: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1rem;
+      outline: 1px solid var(--base01);
+      overflow: hidden;
+
+      svg {
+        height: 12px;
+        width: auto;
+      }
+
+      &:hover {
+        outline-color: var(--base00);
+      }
+    `}
+  ${({ blocked = false }) =>
+    blocked &&
+    css`
+      cursor: not-allowed;
+      pointer-events: none;
+    `}
+  transition: 0.3s ease;
 `;
