@@ -1,7 +1,10 @@
 import { render, screen, within } from '@testing-library/react';
 import { createMemoryHistory } from '@tanstack/react-router';
+
+import { createAppRouter } from '~router';
 import { EMPTY_PAGE, NOT_FOUND, ROUTES } from '~constants';
-import { App, createAppRouter } from './App';
+
+import { App } from './App';
 
 vi.mock('~api', () => ({
   getCharacters: () => ({

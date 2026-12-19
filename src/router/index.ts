@@ -1,1 +1,1 @@
-export { routeTree } from './routeTree';
+export { routeTree, createAppRouter } from './routeTree';

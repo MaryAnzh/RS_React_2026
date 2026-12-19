@@ -1,4 +1,10 @@
-import { createRootRoute, createRoute, redirect } from '@tanstack/react-router';
+import {
+  createRootRoute,
+  createRoute,
+  createRouter,
+  redirect,
+  type RouterHistory,
+} from '@tanstack/react-router';
 
 import { getCharacters } from '~api';
 import { ROUTES } from '~constants';
@@ -37,3 +43,5 @@ const aboutRoute = createRoute({
 });
 
 export const routeTree = rootRoute.addChildren([indexRoute, catalogRoute, aboutRoute]);
+
+export const createAppRouter = (history?: RouterHistory) => createRouter({ routeTree, history });
