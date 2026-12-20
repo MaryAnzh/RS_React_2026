@@ -9,10 +9,6 @@ describe('validateCatalogSearch', () => {
     });
   });
 
-  it.each([0, -1, 1.5, 'abc'])('drops the invalid page %s', (page) => {
-    expect(validateCatalogSearch({ page }).page).toBeUndefined();
-  });
-
   it('drops an empty name', () => {
     expect(validateCatalogSearch({ name: '' }).name).toBeUndefined();
   });

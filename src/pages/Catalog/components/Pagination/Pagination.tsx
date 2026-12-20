@@ -4,11 +4,10 @@ import type { PaginationProps } from './types';
 import { getPaginationItems } from './utils';
 import * as Style from './styled';
 
-export function Pagination({ page, onPageChange, totalPages, ...rest }: PaginationProps) {
-  if (totalPages < 1) return null;
+export function Pagination({ page, onPageChange, totalPages, disabled, ...rest }: PaginationProps) {
+  const isEmpty = totalPages < 1;
 
   const items = getPaginationItems(page, totalPages);
-
   return (
     <Style.PaginationWrap {...rest}>
       <Button
@@ -16,7 +15,7 @@ export function Pagination({ page, onPageChange, totalPages, ...rest }: Paginati
         IconButton
         colorVariant="SECONDARY"
         aria-label="Предыдущая страница"
-        disabled={page === 1}
+        disabled={page === 1 || disabled || isEmpty}
         onClick={() => onPageChange(page - 1)}
       />
       {items.map((item, index) =>
@@ -31,6 +30,7 @@ export function Pagination({ page, onPageChange, totalPages, ...rest }: Paginati
             aria-current={item === page ? 'page' : undefined}
             onClick={() => onPageChange(item)}
             blocked={item === page}
+            disabled={disabled || isEmpty}
           />
         ),
       )}
@@ -40,7 +40,7 @@ export function Pagination({ page, onPageChange, totalPages, ...rest }: Paginati
         IconButton
         colorVariant="SECONDARY"
         aria-label="Следующая страница"
-        disabled={page === totalPages}
+        disabled={page === totalPages || disabled || isEmpty}
         onClick={() => onPageChange(page + 1)}
       />
     </Style.PaginationWrap>

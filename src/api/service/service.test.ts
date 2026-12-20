@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { INVALID_JSON, NETWORK_ERROR, UNEXPECTED_RESPONSE } from '~constants';
+import { INVALID_JSON, NETWORK_ERROR, TO_MANY_REQUESTS, UNEXPECTED_RESPONSE } from '~constants';
 import { getData } from './service';
 
 const TEST_URL = 'https://example.com/item';
@@ -26,7 +26,7 @@ describe('getData', () => {
 
     expect(await getData(TEST_URL, isItem)).toEqual({
       status: 'error',
-      error: NETWORK_ERROR,
+      error: `${NETWORK_ERROR} or ${TO_MANY_REQUESTS}`,
     });
   });
 

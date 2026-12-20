@@ -435,7 +435,33 @@
 
 - **Did:** No code changed. Recorded the pagination display rule.
 - **Options considered:** Not presented before the choice; this is a gap on the AI side. Criteria to compare: number of visible slots and how the current page is shown. Reading: TASK.md → Feature 3 (pagination).
-- **Decision & justification:** Always 7 slots, ellipses included: `1 2 3 4 5 … last` for the first pages, `1 … p-1 p p+1 … last` in the middle, `1 … last-4 … last` near the end. Previous and next arrows are disabled on the first and last page. Justification (student's words, translated): as planned, 7 slots.
+- **Decision & justification:** Always 7 slots, ellipses included: `1 2 3 4 5 … last` for the first pages, `1 … p-1 p p+1 … last` in the middle, `1 … last-4 - last` near the end. Previous and next arrows are disabled on the first and last page. Justification (student's words, translated): as planned, 7 slots.
 - **Concepts explained:** None this step.
 - **TODO:** Pages fewer than 7 are not decided yet. The logic works for many pages and is still being refined.
 - **TODO:** Check the pagination markup in the browser before adding requests; then add requests; then sync the page with the URL.
+
+## 2026-12-20 — Handling 429 from the API
+
+- **Did:** No code change. `getData` in service.ts keeps its current flow; a 429 response is shown as "Network error".
+- **Options considered:** Keep as is; proxy (Netlify `_redirects` plus `server.proxy` in Vite); reduce requests (delay, cache). Criteria: time left, what the user sees on a 429, changes to config. Reading: Netlify redirects and proxy, Vite `server.proxy`, MDN CORS.
+- **Decision & justification:** Keep as is. Justification (student's words, translated): not enough time.
+- **Concepts explained:** Without a CORS header, the browser hides a 429 from JavaScript, so `fetch` rejects and the `catch` returns "Network error".
+- **TODO:** A 429 shows "Network error" instead of a rate-limit message. The HTML body of a 429 also skips the 429 branch. Revisit if a proxy is chosen later.
+- **TODO:** Delay strategy is still open (student's decision): restore `pendingComponent` with `pendingMs`, or a timer inside `CatalogPage`.
+
+## 2026-12-20 — Console test of the API rate limit
+
+- **Did:** No code change. Ran 25 sequential `fetch` calls to the character endpoint from the browser console. Requests 1–24 returned 200 at about 60 ms intervals; request 25 was blocked (`fetch` rejected).
+- **Options considered:** None; observation only.
+- **Decision & justification:** None made. The result is recorded as input for the 429 decision.
+- **Concepts explained:** A blocked response without a CORS header is hidden from JavaScript, so `fetch` rejects and the code reports a network error.
+- **TODO:** Find the limit window: wait, then retry one request; check `Retry-After` on the blocked response in the Network tab.
+
+## 2026-12-20 — Cancelling previous requests
+
+- **Did:** `getData` accepts an optional `AbortSignal` and passes it to `fetch`. An aborted request returns `ABORT_ERROR`, separate from `NETWORK_ERROR`. Quick page changes no longer leave earlier requests running, and the 429 problem disappeared in browser tests.
+- **Options considered:** Not presented before the choice; this is a gap on the AI side. Criteria to compare: what happens to earlier requests on a fast page change, and how many requests reach the API. Reading: MDN AbortController and `fetch` signal.
+- **Decision & justification:** Cancel the previous request. Justification (student's words, translated): I thought the task required it, so I added it; it turned out to be very useful.
+- **Concepts explained:** `AbortController` cancels an in-flight `fetch`; the cancelled request rejects with an `AbortError`, which is not a network failure.
+- **TODO:** Check that the UI does not show `ABORT_ERROR` as an error when a request is cancelled.
+- **TODO:** Task check: TASK.md does not mention abort or cancellation, so this is not a requirement. Keep it as a decision and note it in the PR.

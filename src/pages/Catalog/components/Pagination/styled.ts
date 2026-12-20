@@ -21,6 +21,7 @@ export const PaginationItem = styled.button`
   outline: 1px solid var(--base01);
   offset: -1px;
   display: flex;
+  padding: 2px;
   align-items: center;
   justify-content: center;
   font-size: 1rem;

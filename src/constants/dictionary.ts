@@ -10,6 +10,8 @@ export const {
   NOTHING_HERE,
   SUCCESS,
   ERROR,
+  TO_MANY_REQUESTS,
+  ABORT_ERROR,
 } = {
   CATALOG: 'Catalog',
   ABOUT: 'About',
@@ -22,4 +24,6 @@ export const {
   NOTHING_HERE: 'There is nothing here',
   SUCCESS: 'success',
   ERROR: 'error',
+  TO_MANY_REQUESTS: '429 Api, Too many requests',
+  ABORT_ERROR: 'Request was aborted',
 } as const;

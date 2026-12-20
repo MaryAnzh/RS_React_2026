@@ -9,6 +9,7 @@ export const CatalogWrap = styled.section`
   height: 100%;
   display: grid;
   grid-template-columns: min-content auto 360px;
+  grid-template-rows: 36px auto;
   gap: var(--s-2);
   overflow: hidden;
 

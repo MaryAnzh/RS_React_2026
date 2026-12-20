@@ -8,7 +8,7 @@ import {
 
 import { getCharacters } from '~api';
 import { ROUTES } from '~constants';
-import { ComponentLoader, Layout } from '~layout';
+import { Layout } from '~layout';
 import { AboutPage, CatalogPage, NotFoundPage } from '~pages';
 import { validateCatalogSearch } from '~utils';
 
@@ -29,10 +29,8 @@ const catalogRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: ROUTES.CATALOG.path,
   validateSearch: validateCatalogSearch,
-  loaderDeps: ({ search }) => search,
-  loader: ({ deps }) => getCharacters(deps),
+  loader: ({ deps, abortController }) => getCharacters(deps, abortController.signal),
   component: CatalogPage,
-  pendingComponent: ComponentLoader,
   pendingMs: 300,
 });
 

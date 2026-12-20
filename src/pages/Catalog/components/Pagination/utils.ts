@@ -6,11 +6,12 @@ const range = (from: number, to: number) =>
 const getWindow = (page: number, totalPages: number): number[] => {
   if (page <= 5) return range(1, Math.min(5, totalPages));
   if (page >= totalPages - 4) return range(Math.max(1, totalPages - 4), totalPages);
+
   return [page - 1, page, page + 1];
 };
 
 export const getPaginationItems = (page: number, totalPages: number): PaginationItem[] => {
-  if (totalPages < 1) return [];
+  if (totalPages < 1) return ['ellipsis'];
 
   const pages = [...new Set([1, totalPages, ...getWindow(page, totalPages)])].toSorted(
     (a, b) => a - b,

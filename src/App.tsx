@@ -1,7 +1,7 @@
 import { RouterProvider } from '@tanstack/react-router';
+import { createAppRouter } from '~router';
 
 import './styles/app.css';
-import { createAppRouter } from '~router';
 
 export const router = createAppRouter();
 

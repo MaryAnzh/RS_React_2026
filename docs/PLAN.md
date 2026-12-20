@@ -60,15 +60,15 @@ Record the choice and justification in `CHANGELOG.md`.
 - [x] Add a request for a single character by id (used in section 9).
 - [x] Decide where data loading and error handling belong.
 - [x] Add loader component
-- [ ] Add layout for left side (data list, pagination)
-- [ ] Load and display the item list.
+- [x] Add layout for left side (data list, pagination)
+- [x] Load and display the item list.
 
 - [ ] Cancel outdated requests with `AbortSignal` when the page or search changes.
-- [ ] Write unit tests for the service and guards with `vi.mock` in this phase.
+- [x] Write unit tests for the service and guards with `vi.mock` in this phase.
 
 - [ ] Show loading and error states.
 - [ ] Handle an empty search result.
-- [ ] Provide pagination controls after the list loads.
+- [x] Provide pagination controls after the list loads.
 
 ## 7. URL-synced pagination
 
@@ -109,7 +109,7 @@ Record the choice and justification in `CHANGELOG.md`.
 
 ## 11. Unit tests (Vitest and RTL)
 
-- [ ] Configure Vitest and React Testing Library.
+- [x] Configure Vitest and React Testing Library.
 - [ ] Mock network requests with `vi.mock`.
 - [ ] Decide which scenarios are unit tests (see section 4).
 - [ ] Test routing, pagination and the detail view.
@@ -123,11 +123,13 @@ Record the choice and justification in `CHANGELOG.md`.
 - [ ] Place Playwright specs in `e2e/`.
 - [ ] Mock the Rick & Morty API with `page.route`.
 - [ ] Decide the E2E structure (page objects or inline selectors) when writing the first spec.
-- [ ] Test pagination.
-- [ ] Test opening and closing a detail view.
-- [ ] Test search.
-- [ ] Test an unknown route and the 404 page.
+
 - [ ] Test the `/` → `/catalog` and missing-`page` redirects.
+- [ ] Test pagination.
+- [ ] Test search.
+- [ ] Test opening and closing a detail view.
+- [ ] Test an unknown route and the 404 page.
+
 - [ ] Check user-visible behavior and relevant URL changes.
 - [ ] Run tests headlessly against the built app:
       `pnpm build` followed by `pnpm preview`.
@@ -169,3 +171,4 @@ my zone:
 17/12 - 731
 18/12 -764
 19.20 - 820
+20.20 - 854

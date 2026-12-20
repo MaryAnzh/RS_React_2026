@@ -11,10 +11,10 @@ import { getData } from './service/service';
 
 const BASE_URL = 'https://rickandmortyapi.com/api';
 
-export const getCharacters = async ({
-  name,
-  page,
-}: CharactersParamsPayload): Promise<ApiResponseType<CharactersPageType>> => {
+export const getCharacters = async (
+  { name, page }: CharactersParamsPayload,
+  signal?: AbortSignal,
+): Promise<ApiResponseType<CharactersPageType>> => {
   const query = new URLSearchParams();
   if (name) query.set('name', name);
   if (page) query.set('page', String(page));
@@ -22,6 +22,7 @@ export const getCharacters = async ({
   const result = await getData<CharactersPageType>(
     `${BASE_URL}/character?${query}`,
     isCharactersPage,
+    signal,
   );
   if (result.status === 'error' && result.error === NOTHING_HERE) {
     return { status: 'success', data: EMPTY_PAGE };
