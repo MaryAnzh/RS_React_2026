@@ -4,6 +4,8 @@ import { MEDIA_MAX_WIDTH } from '~constants';
 import { Pagination } from './components';
 
 export const CatalogWrap = styled.section`
+  color: inherit;
+  text-decoration: none;
   width: 100%;
   width: 100%;
   height: 100%;

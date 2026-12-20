@@ -6,10 +6,16 @@ import {
   type RouterHistory,
 } from '@tanstack/react-router';
 
-import { getCharacters } from '~api';
+import { getCharacter, getCharacters } from '~api';
 import { ROUTES } from '~constants';
 import { Layout } from '~layout';
-import { AboutPage, CatalogPage, NotFoundPage } from '~pages';
+import {
+  AboutPage,
+  CatalogPage,
+  NotFoundPage,
+  CharacterDetailPanel,
+  CharacterPlaceholder,
+} from '~pages';
 import { validateCatalogSearch } from '~utils';
 
 const rootRoute = createRootRoute({
@@ -34,12 +40,30 @@ const catalogRoute = createRoute({
   pendingMs: 300,
 });
 
+const catalogIndexRoute = createRoute({
+  getParentRoute: () => catalogRoute,
+  path: '/',
+  component: CharacterPlaceholder,
+});
+
+const characterRoute = createRoute({
+  getParentRoute: () => catalogRoute,
+  path: '$characterId',
+  loader: ({ params, abortController }) =>
+    getCharacter(+params.characterId, abortController.signal),
+  component: CharacterDetailPanel,
+});
+
 const aboutRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: ROUTES.ABOUT.path,
   component: AboutPage,
 });
 
-export const routeTree = rootRoute.addChildren([indexRoute, catalogRoute, aboutRoute]);
+export const routeTree = rootRoute.addChildren([
+  indexRoute,
+  catalogRoute.addChildren([catalogIndexRoute, characterRoute]),
+  aboutRoute,
+]);
 
 export const createAppRouter = (history?: RouterHistory) => createRouter({ routeTree, history });

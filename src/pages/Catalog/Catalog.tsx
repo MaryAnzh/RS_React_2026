@@ -1,11 +1,11 @@
-import { useLoaderData, useNavigate, useSearch, useRouterState } from '@tanstack/react-router';
+import { Outlet, useLoaderData, useMatch, useNavigate, useSearch } from '@tanstack/react-router';
 
 import { Loader, Typography } from '~components';
 import { CATALOG, ERROR, ROUTES, SUCCESS } from '~constants';
+import type { ApiErrorType, CharactersPageType } from '~types';
 
 import { Card } from './components';
 import * as Style from './styled';
-import type { ApiErrorType, CharactersPageType } from '~types';
 
 export function CatalogHeading() {
   return (
@@ -32,7 +32,10 @@ const switcher = {
 export function CatalogPage() {
   const { page = 1 } = useSearch({ from: ROUTES.CATALOG.path });
   const navigate = useNavigate({ from: ROUTES.CATALOG.path });
-  const isLoading = useRouterState({ select: (state) => state.isLoading });
+  const isLoading = useMatch({
+    from: ROUTES.CATALOG.path,
+    select: (match) => Boolean(match.isFetching),
+  });
 
   const handlePageChange = (p: number) => {
     navigate({ search: (prev) => ({ ...prev, page: p }) });
@@ -57,9 +60,7 @@ export function CatalogPage() {
         {!isLoading && error && switcher.error(result)}
       </Style.CardsWrap>
       <Style.CharacterDetails>
-        <Typography as="p" view="body-md">
-          No Character Details
-        </Typography>
+        <Outlet />
       </Style.CharacterDetails>
     </Style.CatalogWrap>
   );

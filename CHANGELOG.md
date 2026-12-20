@@ -465,3 +465,62 @@
 - **Concepts explained:** `AbortController` cancels an in-flight `fetch`; the cancelled request rejects with an `AbortError`, which is not a network failure.
 - **TODO:** Check that the UI does not show `ABORT_ERROR` as an error when a request is cancelled.
 - **TODO:** Task check: TASK.md does not mention abort or cancellation, so this is not a requirement. Keep it as a decision and note it in the PR.
+
+## 2026-12-20 — Delay before loader
+
+- **Did:** No code change. The delay is not added now because the abort works without it.
+- **Options considered:** Restore `pendingComponent` with `pendingMs`, so the router owns the timing; or a timer inside `CatalogPage`. Criteria: where the timing logic lives and how easy it is to test. Reading: TanStack Router docs on `pendingComponent` and `pendingMs`.
+- **Decision & justification:** Deferred by student. Revisit if 429 errors appear again.
+- **Concepts explained:** None this step.
+- **TODO:** The earlier entry "Delay before the pending component" refers to a `pendingComponent` that was removed; it is outdated until this is decided.
+
+## 2026-12-20 — Showing errors in the interface
+
+- **Did:** No code change in this step. Errors are now shown in the interface, not in the console.
+- **Options considered:** Not presented before the choice; this is a gap on the AI side. Criteria to compare: what the user sees and what reviewers check. Reading: TASK.md, the penalties section.
+- **Decision & justification:** Show errors in the interface, not in the console. Justification (student's words, translated): one point was deducted for console output with the reason "the console contains an error record"; she did not want to dispute it. She knows this may not be the right approach, but it is her decision.
+- **Concepts explained:** None this step.
+- **TODO:** Decide whether an aborted request (`ABORT_ERROR`) is shown in the interface or ignored.
+
+## 2026-12-20 — Removing pendingComponent
+
+- **Did:** Removed `pendingComponent` from the Catalog route. The loader state is read with `useRouterState` (`isLoading`) inside the component, and the loader is shown only in the image section.
+- **Options considered:** Restore `pendingComponent`, so the router shows one loader for the whole route; or keep `isLoading` in the component, so the loader appears only in the section with images. Criteria: which part of the page the loader covers, and whether the pagination stays usable during loading. Reading: TanStack Router docs on `pendingComponent` and `useRouterState`.
+- **Decision & justification:** Keep `isLoading` in the component and remove `pendingComponent`. Justification (student's words, translated): the loader should spin only over the images section.
+- **Concepts explained:** None this step.
+- **TODO:** This supersedes the entries "Loading state via pendingComponent", "Delay before the pending component" and "Minimum display time for the pending component", which describe the removed option. Those entries stay as history.
+- **TODO:** Delay decision is deferred (see "Delay before loader").
+
+## 2026-12-20 — Showing aborted requests in the interface
+
+- **Did:** No code change. The decision on `ABORT_ERROR` is postponed.
+- **Options considered:** Show `ABORT_ERROR` to the user; or ignore it, so the interface does not treat a cancelled request as an error. Criteria: whether the user sees a cancelled request as a failure when they changed the page themselves. Reading: MDN, `AbortError` with `fetch` and `signal`.
+- **Decision & justification:** Deferred by student. Revisit before the PR.
+- **Concepts explained:** None this step.
+- **TODO:** Revisit before the PR.
+
+## 2026-12-20 — Pagination and loading fixes
+
+- **Did:** Removed `pendingComponent` from the Catalog route (see "Removing pendingComponent"). Removed the early `return null` in Pagination when there are no pages, so the arrows stay visible. Moved `disabled` from the wrapper to each pagination button, so the buttons block clicks during loading. Added the loader's `abortController` signal to the Catalog loader, so quick page changes cancel the previous request.
+- **Options considered:** None new; this step implements the decisions in "Removing pendingComponent" and "Cancelling previous requests".
+- **Decision & justification:** None new in this step.
+- **Concepts explained:** `disabled` on a `div` does nothing; it must be set on the button element.
+- **TODO:** During loading, `totalPages` is 0, so the page numbers are replaced by a single "…". Decide what to show during loading.
+- **TODO:** `pendingMs: 300` is still set on the Catalog route in `routeTree.tsx`. Without `pendingComponent` it has no effect. Remove it or keep it, depending on the delay decision (Deferred).
+- **TODO:** `utils.ts` does not follow the 7-slot rule yet, and the case with fewer than 7 pages is not decided.
+
+## 2026-12-20 — Keeping the page in the detail URL
+
+- **Did:** No code change in this step. The detail URL keeps the list page as a query parameter: `/catalog/:id?page=n`.
+- **Options considered:** Keep `page` in the detail URL, so the list position survives opening and closing a character; or drop it, so the URL has only the character id. Criteria: TASK.md Feature 4 ("The URL reflects page + selected item") and the FAQ ("Does the page param always need to be in the URL?"). Reading: TASK.md, Feature 4 and FAQ.
+- **Decision & justification:** Keep `page` in the detail URL: `/catalog/8?page=n`, with the id in the path and the page as a parameter. Justification (student's words, translated): the task requires it, the variant is correct, and there is one day left before the deadline.
+- **Concepts explained:** None this step.
+- **TODO:** Implement the `Link` in `Card.tsx` so that it keeps `page` from the current URL. The type error in `search` is still open (see "URL schema" for the rest of the schema).
+
+## 2026-12-20 — Search param name
+
+- **Did:** Chose `search` as the query param name for the search. The code currently uses `name` in `validateCatalogSearch`, so the rename happens with the search Input step. This entry supersedes the `search` naming in the 2026-12-15 URL schema, which stays as it is.
+- **Options considered:** `search` (matches the example in TASK.md Feature 5 and the earlier schema) vs `name` (matches the filtered field, clearer in code). Criteria: wording of the task spec, consistency between code and log.
+- **Decision & justification:** `search`. Because the task has this example.
+- **Concepts explained:** Query param names are part of the URL contract, separate from the internal field name.
+- **TODO:** Rename `name` to `search` in `validateCatalogSearch` and in the search Input when adding it (Feature 5).

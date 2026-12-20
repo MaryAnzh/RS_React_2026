@@ -30,5 +30,11 @@ export const getCharacters = async (
   return result;
 };
 
-export const getCharacter = (id: number): Promise<ApiResponseType<CharacterType>> =>
-  getData(`${BASE_URL}/character/${id}`, isCharacter);
+export const getCharacter = async (
+  id: number,
+  signal?: AbortSignal,
+): Promise<ApiResponseType<CharacterType>> => {
+  const result = await getData<CharacterType>(`${BASE_URL}/character/${id}`, isCharacter, signal);
+  console.log(result);
+  return result;
+};
