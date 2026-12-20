@@ -1,6 +1,6 @@
 import { useLoaderData, useMatch, useNavigate } from '@tanstack/react-router';
 
-import { Button, Typography } from '~components';
+import { Button, Loader, Typography } from '~components';
 import { ERROR, ROUTES, SUCCESS } from '~constants';
 
 import { Detail } from '../Detail';
@@ -17,7 +17,8 @@ export function CharacterDetailPanel() {
 
   return (
     <>
-      <Button text="Close" onClick={handleClose} colorVariant="PRIMARY" />
+      {!isLoading && <Button text="Close" onClick={handleClose} colorVariant="ACCENT" />}
+      {isLoading && <Loader />}
       {!isLoading && result.status === SUCCESS && <Detail {...result.data} />}
       {!isLoading && result.status === ERROR && (
         <Typography as="p" view="body-md">

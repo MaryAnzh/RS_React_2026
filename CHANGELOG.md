@@ -524,3 +524,11 @@
 - **Decision & justification:** `search`. Because the task has this example.
 - **Concepts explained:** Query param names are part of the URL contract, separate from the internal field name.
 - **TODO:** Rename `name` to `search` in `validateCatalogSearch` and in the search Input when adding it (Feature 5).
+
+## 2026-12-20 — Styling the loader in the detail panel
+
+- **Did:** No code change yet. The loader in the detail panel gets a styled wrapper; `Loader` itself stays unchanged.
+- **Options considered:** A styled wrapper around `Loader` (no change to the shared component) vs a `className` prop on `Loader` with `styled(Loader)`. Criteria: whether anything else needs to pass styles into `Loader`, and the risk of changing a shared component. Reading: Emotion docs on `styled` composition.
+- **Decision & justification:** Wrapper now; add a `className` prop only if needed. Nothing passes props into `Loader` yet, so `styled(Loader)` is not needed now.
+- **Concepts explained:** `styled(Component)` passes `className` to the component, and the component must apply it to its root element.
+- **TODO:** Style the wrapper in `DetailPanel` (see the todo "Styling the loader wrapper in the detail panel").

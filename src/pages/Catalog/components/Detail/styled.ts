@@ -6,7 +6,6 @@ export const DetailWrap = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  background: var(--base02);
   gap: var(--s-1);
   padding: var(--s-2);
   text-align: left;
