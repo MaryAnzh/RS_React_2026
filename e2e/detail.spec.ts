@@ -1,9 +1,27 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { mockApi } from './api.mock';
 
-// Smoke test — proves the Playwright setup works end-to-end against the built app.
-// Replace / expand with real user-journey specs as you build the app (see TASK.md, Feature 9):
-// paginate the list, open and close a detail view, search, and hit a 404.
-test('app loads and shows the starting heading', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: /character catalog/iu })).toBeVisible();
+const testPath = `/catalog/21?page=2`;
+const testPath2 = `/catalog?page=2`;
+
+test.beforeEach(async ({ page }) => {
+  await mockApi(page);
+});
+
+test('opens a detail beside the list and closes it', async ({ page }) => {
+  await page.goto(testPath2);
+  await expect(page.locator('[id^="detail-"]')).toHaveCount(0);
+
+  await page.locator('#card-21').click();
+  await expect(page).toHaveURL(testPath);
+  await expect(page.locator('#detail-21')).toBeVisible();
+
+  await page.getByRole('button', { name: 'close' }).click();
+  await expect(page).toHaveURL(testPath2);
+  await expect(page.locator('[id^="detail-"]')).toHaveCount(0);
+});
+
+test('opens a detail from a direct link', async ({ page }) => {
+  await page.goto(testPath);
+  await expect(page.locator('#detail-21')).toBeVisible();
 });

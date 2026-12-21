@@ -1,6 +1,6 @@
 import type { Page, Route } from '@playwright/test';
 
-const API = /rickandmortyapi\.com\/api\/character/;
+const API = /rickandmortyapi\.com\/api\/character/u;
 const CORS = { 'access-control-allow-origin': '*' };
 const PAGE_SIZE = 20;
 const PAGES = 42;
@@ -32,7 +32,7 @@ export const mockApi = async (page: Page) => {
   await page.route(API, (route) => {
     const url = new URL(route.request().url());
 
-    const detail = url.pathname.match(/\/character\/(\d+)$/);
+    const detail = url.pathname.match(/\/character\/(\d+)$/u);
     if (detail) return fulfill(route, 200, character(Number(detail[1])));
 
     const name = url.searchParams.get('name');
