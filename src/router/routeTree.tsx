@@ -35,7 +35,7 @@ const catalogRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: ROUTES.CATALOG.path,
   validateSearch: validateCatalogSearch,
-  loaderDeps: ({ search }) => ({ page: search.page, name: search.name }),
+  loaderDeps: ({ search }) => ({ page: search.page, search: search.search }),
   loader: ({ deps, abortController }) => getCharacters(deps, abortController.signal),
   component: CatalogPage,
 });

@@ -3,7 +3,7 @@ import type {
   ApiResponseType,
   CharacterType,
   CharactersPageType,
-  CharactersParamsPayload,
+  CharactersParamsPayloadType,
 } from '~types';
 import { isCharacter, isCharactersPage } from '~utils';
 
@@ -12,11 +12,11 @@ import { getData } from './service/service';
 const BASE_URL = 'https://rickandmortyapi.com/api';
 
 export const getCharacters = async (
-  { name, page }: CharactersParamsPayload,
+  { search, page }: CharactersParamsPayloadType,
   signal?: AbortSignal,
 ): Promise<ApiResponseType<CharactersPageType>> => {
   const query = new URLSearchParams();
-  if (name) query.set('name', name);
+  if (search) query.set('name', search);
   if (page) query.set('page', String(page));
 
   const result = await getData<CharactersPageType>(
@@ -35,6 +35,5 @@ export const getCharacter = async (
   signal?: AbortSignal,
 ): Promise<ApiResponseType<CharacterType>> => {
   const result = await getData<CharacterType>(`${BASE_URL}/character/${id}`, isCharacter, signal);
-  console.log(result);
   return result;
 };

@@ -44,4 +44,4 @@ export type ApiResponseType<T> =
   | { status: 'success'; data: T }
   | { status: 'error'; error: string };
 
-export type CharactersParamsPayload = { name?: string; page?: number };
+export type CharactersParamsPayloadType = { search?: string; page?: number };

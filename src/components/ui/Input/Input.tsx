@@ -15,6 +15,7 @@ export function Input({ value, onChange, label, error, id, ...rest }: InputProps
           id={id}
           value={value}
           aria-invalid={Boolean(error)}
+          autoComplete="off"
           aria-describedby={error ? errorId : undefined}
           onChange={(event: ChangeEvent<HTMLInputElement>) => onChange(event.target.value)}
         />

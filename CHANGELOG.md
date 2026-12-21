@@ -532,3 +532,28 @@
 - **Decision & justification:** Wrapper now; add a `className` prop only if needed. Nothing passes props into `Loader` yet, so `styled(Loader)` is not needed now.
 - **Concepts explained:** `styled(Component)` passes `className` to the component, and the component must apply it to its root element.
 - **TODO:** Style the wrapper in `DetailPanel` (see the todo "Styling the loader wrapper in the detail panel").
+
+## 2026-12-21 — Restoring loaderDeps on the catalog route
+
+- **Did:** Restored the `loaderDeps` line on the catalog route, deleted by accident. Without it the loader did not rerun for a new page, so the cards and images stayed from the first page.
+- **Options considered:** None; this is a fix for an accidental deletion.
+- **Decision & justification:** None new in this step.
+- **Concepts explained:** `loaderDeps` lists the search values the loader depends on; a change in them reruns the loader.
+- **TODO:** When renaming `name` to `search`, update `loaderDeps` too (it is `name: search.name` now).
+- **TODO:** "Image state when src changes" stays Deferred; this bug was not caused by it.
+
+## 2026-12-21 — Resetting the search draft when the URL changes
+
+- **Did:** Moved the search draft state into `SearchBar` (`useState(initialValue)`). The component is remounted via `key={search}` when the `search` URL parameter changes, so the input shows the value from the address bar after back and forward.
+- **Options considered:** Reset via `key`; sync with `useEffect`; adjust state during render; no draft (input always shows the URL value); update the URL on every keystroke; leave as is and record the limitation. Criteria: source of truth (URL vs component), number of requests and history entries, testability, readability of the code. Reading: `docs/router.md` (Hooks); React docs on resetting state with a key.
+- **Decision & justification:** Reset via `key` — it is faster and more convenient. The state moved into `SearchBar` because `Catalog` is already close to 50 lines and the linter complains about it.
+- **Concepts explained:** Changing a component's `key` makes React recreate it, so its initial state is taken again from props.
+- **TODO:** Check in the browser: type "rick", submit, type "morty" without submitting, press back. The input should show the value from the previous URL.
+
+## 2026-12-21 — Note: search draft checked in the browser
+
+- **Did:** No code change. The student checked the search draft reset (back and forward) in the browser; it works.
+- **Options considered:** None.
+- **Decision & justification:** None new in this step.
+- **Concepts explained:** None.
+- **TODO:** Add unit tests for search, and cover it in E2E (see "Testing strategy", still open).
