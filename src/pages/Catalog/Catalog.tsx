@@ -47,6 +47,12 @@ export function CatalogPage() {
   return (
     <Style.CatalogWrap>
       <CatalogHeading />
+      <Style.SearchBar
+        placeholder="Search characters..."
+        id="searchBar"
+        onChange={() => {}}
+        value={''}
+      />
       <Style.PaginationComponent
         page={page}
         totalPages={success ? result.data.info.pages : 0}

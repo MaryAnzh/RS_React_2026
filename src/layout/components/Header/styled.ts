@@ -1,5 +1,6 @@
 import styled from '@emotion/styled';
 import { Icon } from '~components';
+import { MEDIA_MAX_WIDTH } from '../../../constants/media';
 
 export const HeaderWrap = styled.header`
   width: 100%;
@@ -14,6 +15,14 @@ export const HeaderWrap = styled.header`
 
   nav {
     justify-self: end;
+  }
+
+  @media ${MEDIA_MAX_WIDTH.MOBILE} {
+    gap: var(--s-2);
+
+    h1 {
+      font-size: 18px;
+    }
   }
 `;
 

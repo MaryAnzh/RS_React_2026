@@ -1,5 +1,3 @@
-import { Button } from '~components';
-
 import type { PaginationProps } from './types';
 import { getPaginationItems } from './utils';
 import * as Style from './styled';
@@ -10,7 +8,7 @@ export function Pagination({ page, onPageChange, totalPages, disabled, ...rest }
   const items = getPaginationItems(page, totalPages);
   return (
     <Style.PaginationWrap {...rest}>
-      <Button
+      <Style.PaginationItem
         iconName="arrow"
         IconButton
         colorVariant="SECONDARY"
@@ -22,7 +20,7 @@ export function Pagination({ page, onPageChange, totalPages, disabled, ...rest }
         item === 'ellipsis' ? (
           <Style.Ellipsis key={`ellipsis-${index}`}>…</Style.Ellipsis>
         ) : (
-          <Button
+          <Style.PaginationItem
             key={item}
             text={String(item)}
             IconButton
@@ -34,7 +32,7 @@ export function Pagination({ page, onPageChange, totalPages, disabled, ...rest }
           />
         ),
       )}
-      <Button
+      <Style.PaginationItem
         iconName="arrow"
         rotate={180}
         IconButton

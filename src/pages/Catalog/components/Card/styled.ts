@@ -30,6 +30,7 @@ export const CardWrap = styled.article`
     transition:
       outline 0.3s ease-in-out,
       transform 0.3s ease-in-out;
+    overflow: hidden;
 
     h3 {
       height: 52px;
@@ -61,5 +62,5 @@ export const CardImage = styled(Image)`
   width: 100%;
   aspect-ratio: 1 / 1;
   border-radius: var(--s-1);
-  object-fit: cover;
+  overflow: hidden;
 `;

@@ -58,8 +58,10 @@ export const ButtonWrap = styled(ButtonDefault)<ButtonStyleProps>`
         width: auto;
       }
 
-      &:hover {
-        outline-color: var(--base00);
+      &:hover,
+      &:focus {
+        border: none;
+        outline: 1px solid var(--base00);
       }
     `}
   ${({ blocked = false }) =>

@@ -4,6 +4,7 @@ import { Button, Loader, Typography } from '~components';
 import { ERROR, ROUTES, SUCCESS } from '~constants';
 
 import { Detail } from '../Detail';
+import { DetailPanelContent, DetailPanelWrap } from './styled';
 
 export function CharacterDetailPanel() {
   const navigate = useNavigate();
@@ -16,15 +17,20 @@ export function CharacterDetailPanel() {
   const handleClose = () => navigate({ to: ROUTES.CATALOG.path, search: (prev) => prev });
 
   return (
-    <>
-      {!isLoading && <Button text="Close" onClick={handleClose} colorVariant="ACCENT" />}
+    <DetailPanelWrap>
       {isLoading && <Loader />}
-      {!isLoading && result.status === SUCCESS && <Detail {...result.data} />}
+      {!isLoading && result.status === SUCCESS && (
+        <DetailPanelContent>
+          <Button iconName="close" onClick={handleClose} colorVariant="SECONDARY" IconButton />
+          <Detail {...result.data} />
+          <Button text="close" buttonWidth="auto" onClick={handleClose} colorVariant="ACCENT" />
+        </DetailPanelContent>
+      )}
       {!isLoading && result.status === ERROR && (
         <Typography as="p" view="body-md">
           {result.error}
         </Typography>
       )}
-    </>
+    </DetailPanelWrap>
   );
 }

@@ -10,10 +10,10 @@ export function Detail({ id, name, image, gender, location }: DetailProps) {
       <Typography as="h3" view="body-lg">
         {name}
       </Typography>
-      <Typography view="body-sm" isRegular>
+      <Typography as="span" view="body-sm" isRegular>
         Gender: {gender}
       </Typography>
-      <Typography view="body-sm" isRegular>
+      <Typography as="span" view="body-sm" isRegular>
         Location: {location.name}
       </Typography>
     </Style.DetailWrap>

@@ -1,4 +1,6 @@
 import styled from '@emotion/styled';
+import { Button } from '~components';
+import { MEDIA_MAX_WIDTH } from '~constants';
 
 export const PaginationWrap = styled.div`
   width: 100%;
@@ -9,32 +11,12 @@ export const PaginationWrap = styled.div`
   gap: var(--s-1);
 `;
 
-export const PaginationItem = styled.button`
-  height: var(--s-4);
-  width: var(--s-4);
-  border: none;
-  background: var(--base02);
-  padding: var(--s-1) var(--s-2);
-  border-radius: 50%;
-  cursor: pointer;
-  transition: 0.3s ease-in-out;
-  outline: 1px solid var(--base01);
-  offset: -1px;
-  display: flex;
-  padding: 2px;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  color: var(--base01);
-
-  &:hover {
-    background: var(--base03);
-    outline-color: var(--base00);
-    color: var(--base00);
-  }
-
-  &:active {
-    transform: scale(0.95);
+export const PaginationItem = styled(Button)`
+  @media ${MEDIA_MAX_WIDTH.MOBILE} {
+    width: var(--s-3);
+    height: var(--s-3);
+    padding: 0;
+    font-size: 12px;
   }
 `;
 
