@@ -11,10 +11,10 @@ export const SearchBarWrap = styled.form`
     height: var(--s-5);
     width: var(--s-5);
     color: var(--base00);
-    padding: 2px;
+    padding: 0;
 
     svg {
-      width: 65%;
+      width: var(--s-5);
     }
   }
 `;

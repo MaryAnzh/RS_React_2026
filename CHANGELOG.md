@@ -733,3 +733,19 @@
 - **Decision & justification:** Declined by student — the student left the `rel` question without an answer and named the coach's suggestion as the reason. Justification still owed.
 - **Concepts explained:** None this step.
 - **TODO:** The student decides the `rel` value and gives her own reason when she has time.
+
+## 2026-12-22 — Note: justification for inline E2E selectors
+
+- **Did:** No code change in this note. Closes the Declined status of "E2E structure changed to inline selectors".
+- **Options considered:** Page-object helper vs inline selectors in each spec. Criteria: repeated actions across specs, readability, role-based locators. Reading: `docs/README.md` (Playwright section).
+- **Decision & justification:** Inline selectors. Student's words: "меньше кода" (less code).
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-22 — Note: icon close button left without a label
+
+- **Did:** No code change. The icon-only close button in DetailPanel has no accessible name. The E2E test finds the text close button instead.
+- **Options considered:** Give the icon button an accessible name, or leave it. Criteria: screen readers and role-based locators vs the scope of this task. Reading: `docs/README.md` (Playwright section, role-based locators).
+- **Decision & justification:** Left as is. Student's words: "тесты проходят и ок" (tests pass, it's fine).
+- **Concepts explained:** An icon-only button needs an accessible name so screen readers can announce it and role-based locators can find it.
+- **TODO:** Revisit if time allows.

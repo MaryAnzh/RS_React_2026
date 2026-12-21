@@ -1,6 +1,6 @@
 import type { Page, Route } from '@playwright/test';
 
-const API = /rickandmortyapi\.com\/api\/character/u;
+const API = /^https:\/\/rickandmortyapi\.com\/api\/character(\/\d+)?\/?(\?.*)?$/u;
 const CORS = { 'access-control-allow-origin': '*' };
 const PAGE_SIZE = 20;
 const PAGES = 42;
