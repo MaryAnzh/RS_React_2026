@@ -749,3 +749,19 @@
 - **Decision & justification:** Left as is. Student's words: "тесты проходят и ок" (tests pass, it's fine).
 - **Concepts explained:** An icon-only button needs an accessible name so screen readers can announce it and role-based locators can find it.
 - **TODO:** Revisit if time allows.
+
+## 2026-12-22 — Note: submission and self-assessment
+
+- **Did:** No code change. Recorded the submission status: PR #2 from `routing_maryanhz` into `routing` is open, the CI `check` and `e2e` jobs passed on push, and the Netlify live link works (checked by the student).
+- **Options considered:** None.
+- **Decision & justification:** None — status record. Student's self-assessment: 100 of 100 points against the TASK criteria (Features 1–9).
+- **Concepts explained:** None this step.
+- **TODO:** The `rel` value on the RS School link is still Declined — justification owed. The PR is not merged yet.
+
+## 2026-12-22 — Note: justification for `rel` on the RS School link
+
+- **Did:** No code change in this note. Closes the open justification of "`rel` on the About link left unanswered". The RS School link in `About.tsx` has `rel="noopener noreferrer"`.
+- **Options considered:** Presented earlier: what the browser does with `target="_blank"` without `rel`, and what `noopener` and `noreferrer` change. Reading: MDN pages for `rel="noopener"` and `rel="noreferrer"`.
+- **Decision & justification:** `rel="noopener noreferrer"`. Student's words: "для безопасности" (for security). The student also noticed that navigating to RS School sends no reference to her site.
+- **Concepts explained:** None this step.
+- **TODO:** None.
