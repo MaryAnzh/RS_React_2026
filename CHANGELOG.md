@@ -573,3 +573,75 @@
 - **Decision & justification:** Header and footer are needed; it is convenient for the user.
 - **Concepts explained:** None.
 - **TODO:** Choose how to attach `Layout` to the 404 page, then check in the browser that the header and footer are visible.
+
+## 2026-12-21 — About page
+
+- **Did:** Added the About page with the author's name, location, contacts (email, Discord, GitHub), a link to the RS School React course (opens in a new tab, with `rel` added), the author's photo, and two text blocks. The image `alt` now uses the author's name.
+- **Options considered:** None presented in this step. Criteria for the link: what the browser does with `target="_blank"` without `rel`. Reading: the MDN page on `rel="noopener"`.
+- **Decision & justification:** Declined by student — chose to add `rel` and set the author's name as `alt`; justification still owed.
+- **Concepts explained:** None.
+- **TODO:** Check that About is reachable from the navigation and that the link opens the course page.
+
+## 2026-12-21 — Testing strategy
+
+- **Did:** No code change. Writing the tests is not started.
+- **Options considered:** Unit/RTL tests (route rendering, pagination logic, search validation, detail view with a mocked network) vs E2E tests (paginate, open and close a detail, search, 404). Criteria: what is easier to check without a browser, what depends on real routing and URL, and the time left. Reading: `docs/README.md` (Vitest/RTL and Playwright sections).
+- **Decision & justification:** Deferred by student — will decide while writing the tests.
+- **Concepts explained:** None.
+- **TODO:** Revisit before writing the first test; record the chosen split and a one-line justification.
+
+## 2026-12-21 — Note: Layout on the 404 page and loader in the detail panel
+
+- **Did:** No code change. The student moved `Layout` into the root route as its `component`, so the header and footer show on the 404 page too. This closes the TODO from "Header and footer on the 404 page". The loader in `CharacterDetailPanel` (`{isLoading && <Loader />}`) is already in place, so the loader requirement of Feature 4 is met.
+- **Options considered:** None; the approach was chosen in the code.
+- **Decision & justification:** None new in this step.
+- **Concepts explained:** The root route's `component` renders around every child route, including the 404 page.
+- **TODO:** Check the footer on the 404 page in the browser. Style the loader wrapper in `DetailPanel` (todo `detail-loader-wrapper-style`). Fix the 404 test in `App.test.tsx`, which still expects "Not Found" instead of "Page not found".
+
+## 2026-12-21 — Image state when src changes
+
+- **Did:** No code change recorded here. The student reports that the issue is resolved; the fix was made in an earlier step.
+- **Options considered:** None in this step.
+- **Decision & justification:** Resolved — the student reports it works after the earlier fix.
+- **Concepts explained:** None.
+- **TODO:** Add a short note with the concrete fix if it is not in the earlier entries.
+
+## 2026-12-21 — Delay before loader
+
+- **Did:** The student reports a 300 ms delay was added in the router. At the time of writing, no `pendingMs` or delay was found in `src/router/routeTree.tsx` or elsewhere in `src`.
+- **Options considered:** Delay before the loader (Deferred earlier) vs no delay. Criteria: how the user sees the loading state and the risk of extra requests. Reading: the TanStack Router docs on loaders.
+- **Decision & justification:** 300 ms, in the student's words: "добавлена 300 в роутере" (justification not given). Justification still owed.
+- **Concepts explained:** None.
+- **TODO:** Confirm where the 300 ms delay is in the code, and add a one-line justification.
+
+## 2026-12-21 — Showing aborted requests in the interface
+
+- **Did:** Aborted requests are shown in the interface, not in the console.
+- **Options considered:** Show `ABORT_ERROR` in the UI vs keep it in the console (Deferred earlier). Criteria: keeping the console clean and what the user sees.
+- **Decision & justification:** Show in the interface, so the console is not cluttered.
+- **Concepts explained:** None.
+- **TODO:** None.
+
+## 2026-12-21 — Fetch stub details
+
+- **Did:** Changed the message text in the code.
+- **Options considered:** Fetch stub details (Deferred earlier).
+- **Decision & justification:** Simpler to keep the code that way.
+- **Concepts explained:** None.
+- **TODO:** None.
+
+## 2026-12-21 — E2E scope and structure
+
+- **Did:** No code change yet. The student is writing the E2E specs.
+- **Options considered:** Which user journeys to cover (paginate, open and close a detail, search, 404) and how to organize specs (page-object helper vs inline selectors). Criteria: user-visible behavior and maintainability. Reading: `docs/README.md` (Playwright section).
+- **Decision & justification:** Deferred by student — the decision is made while writing the E2E specs; it will be recorded then.
+- **Concepts explained:** None.
+- **TODO:** Record the chosen scope and structure when the first spec is written.
+
+## 2026-12-21 — Note: delay before loader on two routes
+
+- **Did:** `pendingMs: 300` is set on `catalogRoute` and `characterRoute` in `src/router/routeTree.tsx`. The entry "Delay before loader" said the value was not found in `src`; that was a search miss, not a missing change.
+- **Options considered:** None in this note.
+- **Decision & justification:** 300 ms — so the loader does not annoy the user ("Для того что бы лоадер не раздражал").
+- **Concepts explained:** `pendingMs` delays the pending state, so loads that finish quickly show no loader.
+- **TODO:** Confirm whether `pendingMs` on `catalogRoute` is intended, and why. Not yet answered by the student.

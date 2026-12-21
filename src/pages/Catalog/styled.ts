@@ -88,3 +88,11 @@ export const CharacterDetails = styled.div`
     outline: none;
   }
 `;
+
+export const LoaderWrap = styled.div`
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;

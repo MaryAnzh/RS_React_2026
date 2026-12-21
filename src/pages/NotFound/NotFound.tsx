@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 
 import { Icon, Typography } from '~components';
-import { PAGE_NOT_FOUND } from '~constants';
+import { GO_TO_CATALOG, PAGE_NOT_FOUND } from '~constants';
 
 import * as Style from './styled';
 
@@ -19,7 +19,7 @@ export function NotFoundPage() {
         <Link to="/">
           <Icon iconName="arrow" />
           <Typography as="span" view="body-md">
-            Go to Catalog
+            {GO_TO_CATALOG}
           </Typography>
         </Link>
       </Style.LinkToCatalog>

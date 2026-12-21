@@ -23,6 +23,14 @@ function OutletWrap() {
   );
 }
 
+function LoaderWrap() {
+  return (
+    <Style.LoaderWrap>
+      <Loader />
+    </Style.LoaderWrap>
+  );
+}
+
 const switcher = {
   success: (res: CharactersPageType) => res.results.map((item) => <Card key={item.id} {...item} />),
   emptyResult: () => (
@@ -69,7 +77,7 @@ export function CatalogPage() {
         disabled={isLoading}
       />
       <Style.CardsWrap>
-        {isLoading && <Loader />}
+        {isLoading && <LoaderWrap />}
         {success && result.data.results.length > 0 && switcher.success(result.data)}
         {success && result.data.results.length === 0 && switcher.emptyResult()}
         {!isLoading && result.status === ERROR && switcher.error(result)}

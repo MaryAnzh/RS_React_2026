@@ -38,6 +38,7 @@ const catalogRoute = createRoute({
   loaderDeps: ({ search }) => ({ page: search.page, search: search.search }),
   loader: ({ deps, abortController }) => getCharacters(deps, abortController.signal),
   component: CatalogPage,
+  pendingMs: 300,
 });
 
 const catalogIndexRoute = createRoute({
@@ -52,6 +53,7 @@ const characterRoute = createRoute({
   loader: ({ params, abortController }) =>
     getCharacter(+params.characterId, abortController.signal),
   component: CharacterDetailPanel,
+  pendingMs: 300,
 });
 
 const aboutRoute = createRoute({
