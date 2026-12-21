@@ -540,10 +540,10 @@ Error generating stack: `+e.message+`
     height: var(--s-5);
     width: var(--s-5);
     color: var(--base00);
-    padding: 2px;
+    padding: 0;
 
     svg {
-      width: 65%;
+      width: var(--s-5);
     }
   }
 `;function cc({initialValue:e,onSubmit:t}){let[n,r]=(0,_.useState)(e);return(0,M.jsxs)(sc,{onSubmit:e=>{e.preventDefault(),t(n)},children:[(0,M.jsx)(Ss,{id:`search`,"aria-label":`Search by name`,placeholder:`Search characters...`,value:n,onChange:r}),(0,M.jsx)(gs,{iconName:`search`,colorVariant:`ACCENT`,type:`submit`,"aria-label":`Search`})]})}var lc=V.section`
