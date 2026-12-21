@@ -35,9 +35,9 @@ const catalogRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: ROUTES.CATALOG.path,
   validateSearch: validateCatalogSearch,
+  loaderDeps: ({ search }) => ({ page: search.page, name: search.name }),
   loader: ({ deps, abortController }) => getCharacters(deps, abortController.signal),
   component: CatalogPage,
-  pendingMs: 300,
 });
 
 const catalogIndexRoute = createRoute({

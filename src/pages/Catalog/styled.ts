@@ -35,6 +35,7 @@ export const CardsWrap = styled.div`
   display: grid;
   gap: var(--s-2);
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-auto-rows: max-content;
   justify-items: start;
   overflow-x: hidden;
   overflow-y: auto;

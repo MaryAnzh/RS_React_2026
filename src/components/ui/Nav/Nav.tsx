@@ -8,7 +8,7 @@ import * as Style from './styled';
 export function Nav() {
   return (
     <Style.NavigationWrap>
-      {ROUTES_ARRAY.map((key, index, arr) => (
+      {[ROUTES_ARRAY[0], ROUTES_ARRAY[1]].map((key, index, arr) => (
         <Fragment key={key}>
           <Style.NavigationLink to={ROUTES[key].path}>
             <Typography as="span" view="body-md">

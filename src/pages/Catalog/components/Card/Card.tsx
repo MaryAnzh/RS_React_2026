@@ -7,7 +7,7 @@ import { Link } from '@tanstack/react-router';
 
 export function Card({ id, image, name, gender, location }: CardProps) {
   return (
-    <Style.CardWrap key={`card-wrap-${id}`}>
+    <Style.CardWrap>
       <Link
         id={`card-${id}`}
         to={ROUTES.CHARACTER.path}
@@ -18,10 +18,10 @@ export function Card({ id, image, name, gender, location }: CardProps) {
         <Typography as="h3" view="body-lg">
           {name}
         </Typography>
-        <Typography view="body-sm" isRegular>
+        <Typography as="span" view="body-sm" isRegular>
           Gender: {gender}
         </Typography>
-        <Typography view="body-sm" isRegular>
+        <Typography as="span" view="body-sm" isRegular>
           Location: {location.name}
         </Typography>
       </Link>
