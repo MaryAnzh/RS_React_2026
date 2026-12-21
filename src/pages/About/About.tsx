@@ -1,7 +1,8 @@
 import { Icon, Typography } from '~components';
-import * as Style from './styled';
 import { ABOUT } from '~constants';
+
 import { ABOUT_1, ABOUT_2, LINK_TO_RS } from './constants';
+import * as Style from './styled';
 
 const details = [
   ['Location', 'Minsk, Belarus'],

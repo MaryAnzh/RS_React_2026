@@ -12,7 +12,7 @@ export function Pagination({ page, onPageChange, totalPages, disabled, ...rest }
         iconName="arrow"
         IconButton
         colorVariant="SECONDARY"
-        aria-label="Предыдущая страница"
+        aria-label="Previous page"
         disabled={page === 1 || disabled || isEmpty}
         onClick={() => onPageChange(page - 1)}
       />
@@ -37,7 +37,7 @@ export function Pagination({ page, onPageChange, totalPages, disabled, ...rest }
         rotate={180}
         IconButton
         colorVariant="SECONDARY"
-        aria-label="Следующая страница"
+        aria-label="Next page"
         disabled={page === totalPages || disabled || isEmpty}
         onClick={() => onPageChange(page + 1)}
       />

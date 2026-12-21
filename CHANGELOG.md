@@ -645,3 +645,19 @@
 - **Decision & justification:** 300 ms — so the loader does not annoy the user ("Для того что бы лоадер не раздражал").
 - **Concepts explained:** `pendingMs` delays the pending state, so loads that finish quickly show no loader.
 - **TODO:** Confirm whether `pendingMs` on `catalogRoute` is intended, and why. Not yet answered by the student.
+
+## 2026-12-21 — Styling the loader wrapper in the detail panel
+
+- **Did:** The student styled the wrapper around `Loader` in `DetailPanel`. This closes the todo `detail-loader-wrapper-style`.
+- **Options considered:** A styled wrapper around `Loader` vs `styled(Loader)` with a `className` prop (`Loader` takes no props, so the class would be dropped). Reading: Emotion `styled` docs.
+- **Decision & justification:** Declined by student — chose a wrapper around `Loader`, but gave no reason. Justification still owed.
+- **Concepts explained:** None.
+- **TODO:** Give the one-line justification.
+
+## 2026-12-21 — Footer on the 404 page
+
+- **Did:** The student checked in the browser that the header and footer show on the 404 page. This closes the TODO "Check the footer on the 404 page in the browser" from "Layout on the 404 page and loader in the detail panel".
+- **Options considered:** None.
+- **Decision & justification:** None new in this step.
+- **Concepts explained:** None.
+- **TODO:** None.
