@@ -557,3 +557,19 @@
 - **Decision & justification:** None new in this step.
 - **Concepts explained:** None.
 - **TODO:** Add unit tests for search, and cover it in E2E (see "Testing strategy", still open).
+
+## 2026-12-21 — 404 page link target and layout
+
+- **Did:** Replaced the `Button` inside `Link` with a single `Link` to `/` containing an `Icon` and the text "Go to Catalog", styled as a block in `LinkToCatalog`. Removed the nested interactive element and the misleading "Go back" label. The page has a minimal layout: status code, message, link.
+- **Options considered:** Target `/` (goes through the root redirect to the catalog) vs `/catalog` (direct). Feature 7 requires "a link back to the app" without naming a URL. Criteria: what "the app" means for the user, whether an extra redirect is needed, and whether the link works the same on localhost and Netlify. Reading: `docs/TASK.md` Feature 7; TanStack Router docs for `Link`.
+- **Decision & justification:** Target `/`; "Так меньше писать" (shorter to write).
+- **Concepts explained:** A link must not contain another interactive element; the link's text is its accessible name.
+- **TODO:** Check that the arrow icon points in the direction of the link. Check whether the header and footer should appear on the 404 page: `notFoundComponent` is on the root route, which is currently only an `Outlet`.
+
+## 2026-12-21 — Header and footer on the 404 page
+
+- **Did:** No code change yet. The header and footer should also appear on the 404 page.
+- **Options considered:** Show the header and footer on 404 or not. Criteria: what is convenient for a user who reached an unknown address. The next question is how to attach `Layout`: right now `notFoundComponent` is on the root route, and `Layout` is attached only to the catalog and About routes. Options: move `Layout` into the root route component; or keep it on the child routes and wrap the 404 page separately. Criteria: duplication, and what the user sees on an unknown address. Reading: the Not Found section of the TanStack Router docs and layout routes.
+- **Decision & justification:** Header and footer are needed; it is convenient for the user.
+- **Concepts explained:** None.
+- **TODO:** Choose how to attach `Layout` to the 404 page, then check in the browser that the header and footer are visible.

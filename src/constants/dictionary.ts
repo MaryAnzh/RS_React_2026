@@ -12,6 +12,7 @@ export const {
   ERROR,
   TO_MANY_REQUESTS,
   ABORT_ERROR,
+  PAGE_NOT_FOUND,
 } = {
   CATALOG: 'Catalog',
   ABOUT: 'About',
@@ -26,4 +27,5 @@ export const {
   ERROR: 'error',
   TO_MANY_REQUESTS: '429 Api, Too many requests',
   ABORT_ERROR: 'Request was aborted',
+  PAGE_NOT_FOUND: 'Page not found',
 } as const;
