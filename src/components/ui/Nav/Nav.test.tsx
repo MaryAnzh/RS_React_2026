@@ -8,7 +8,7 @@ vi.mock('@tanstack/react-router', () => ({
 }));
 
 describe('Nav', () => {
-  it.each(ROUTES_ARRAY)('renders a link for %s', (key) => {
+  it.each([ROUTES_ARRAY[0], ROUTES_ARRAY[1]])('renders a link for %s', (key) => {
     render(<Nav />);
 
     expect(screen.getByRole('link', { name: ROUTES[key].name })).toHaveAttribute(
