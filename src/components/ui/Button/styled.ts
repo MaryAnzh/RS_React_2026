@@ -7,7 +7,7 @@ import { ButtonDefault } from './styled-base';
 import { buttonActions } from './styled-actions';
 export const ButtonWrap = styled(ButtonDefault)<ButtonStyleProps>`
   ${({ colorVariant = 'PRIMARY', buttonWidth = 'fit-content', size = 'MD', rotate = 0 }) => {
-    const { height, borderRadius, paddingHorizontal, paddingVertical, gap } = BUTTON_SIZES[size];
+    const { height, borderRadius, paddingHorizontal, paddingVertical } = BUTTON_SIZES[size];
     const {
       bg,
       color,
@@ -28,7 +28,7 @@ export const ButtonWrap = styled(ButtonDefault)<ButtonStyleProps>`
       padding: ${
         isGhostButton ? `${paddingVertical} 0` : `${paddingVertical} ${paddingHorizontal}`
       };
-      gap: ${gap};
+      gap: var(--s-2);
       background: ${bg};
       color: ${color};
       white-space: nowrap;
@@ -37,6 +37,11 @@ export const ButtonWrap = styled(ButtonDefault)<ButtonStyleProps>`
       transform: rotate(${rotate}deg);
     `;
   }}
+
+  svg {
+    height: var(--s-1-2);
+  }
+
   ${({ IconButton = false }) =>
     IconButton &&
     css`

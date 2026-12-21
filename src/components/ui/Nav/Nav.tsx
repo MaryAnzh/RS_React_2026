@@ -1,6 +1,5 @@
-import { ROUTES, ROUTES_ARRAY } from '~constants';
-
 import { Fragment } from 'react';
+import { ROUTES, ROUTES_ARRAY } from '~constants';
 
 import { Typography } from '../Typography';
 import * as Style from './styled';
