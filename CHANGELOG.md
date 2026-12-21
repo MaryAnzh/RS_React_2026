@@ -661,3 +661,75 @@
 - **Decision & justification:** None new in this step.
 - **Concepts explained:** None.
 - **TODO:** None.
+
+## 2026-12-21 — Note: footer content changed
+
+- **Did:** No code change in this note. The footer keeps its current content (year and author).
+- **Options considered:** Earlier logged decision (2026-12-17 "Footer content": date, GitHub link, RS School link) vs the current footer (date and author only). The GitHub and RS School links are on the About page.
+- **Decision & justification:** Changed by student — "достаточно того, что есть, остальное есть в About" (what is there is enough, the rest is on About). This replaces the 2026-12-17 "Footer content" decision.
+- **Concepts explained:** None.
+- **TODO:** None.
+
+## 2026-12-21 — Note: pendingMs on catalogRoute answered
+
+- **Did:** No code change in this note. Closes the open TODO from "Note: delay before loader on two routes".
+- **Options considered:** None in this note.
+- **Decision & justification:** `pendingMs: 300` on `catalogRoute` is intended, same as on `characterRoute`. Student's justification (already recorded above): so the loader does not annoy the user.
+- **Concepts explained:** None.
+- **TODO:** None.
+
+## 2026-12-21 — Testing strategy: unit vs E2E
+
+- **Did:** No code. Decision recorded before the remaining tests are written. Supersedes the Deferred entry "Testing strategy" for the criteria part.
+- **Options considered:** Unit/RTL tests (logic, branches, component states, mocked API) vs E2E tests (cross-cutting TASK Feature 9 scenarios on the built app). Reading: `docs/README.md` (Vitest/RTL and Playwright sections).
+- **Decision & justification:** Student's choice: unit tests check logic and branches without a browser (functions, mocked API responses, component states). E2E checks cross-cutting TASK Feature 9 scenarios on the built app.
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-21 — E2E structure: page-object helper
+
+- **Did:** No implementation yet. The student created an empty `e2e/detail.spec.ts`. Supersedes the Deferred part of "E2E scope and structure" for the structure choice.
+- **Options considered:** Page-object helper vs inline selectors in each spec. Reading: `docs/README.md` (Playwright section).
+- **Decision & justification:** Page-object helper. Student's words: "хочу попробовать" (wants to try it).
+- **Concepts explained:** A page object wraps a page's locators and actions in one helper. Specs then read as user journeys, and selectors live in one place.
+- **TODO:** Build the helper together with the student; agree on which page boundaries it covers.
+
+## 2026-12-21 — Selected character not on the current page
+
+- **Did:** No implementation.
+- **Options considered:** Show a message in the detail panel vs other handling. Reading: TASK Features 3–4; `docs/router.md` (Hooks: `useSearchParams`, `useParams`).
+- **Decision & justification:** Deferred by student — "Если успею, то решу" (will decide if time allows).
+- **Concepts explained:** None this step.
+- **TODO:** Revisit when the student has time to decide.
+
+## 2026-12-21 — Note: justification for the loader wrapper
+
+- **Did:** No code change in this note. Closes the open justification of "Styling the loader wrapper in the detail panel".
+- **Options considered:** None in this note.
+- **Decision & justification:** Student's justification: "Чтобы лоадер был посередине" (so the loader sits in the middle of the panel). The wrapper element is the decision recorded in that entry.
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-21 — Note: justification for alt text on About
+
+- **Did:** No code change in this note. Closes the open justification for the `alt` part of "About page".
+- **Options considered:** None in this note.
+- **Decision & justification:** Student's justification: "лучше больше информации" (more information is better). The `alt` on the author photo is the author's full name.
+- **Concepts explained:** None this step.
+- **TODO:** None.
+
+## 2026-12-21 — Note: E2E structure changed to inline selectors
+
+- **Did:** No code change in this note. Supersedes "E2E structure: page-object helper" (the student changed her choice). Specs keep their selectors inline.
+- **Options considered:** Page-object helper vs inline selectors in each spec. Criteria: repeated actions across specs, readability, role-based locators. Reading: `docs/README.md` (Playwright section).
+- **Decision & justification:** Declined by student — chose inline selectors but gave no reason. Justification still owed.
+- **Concepts explained:** None this step.
+- **TODO:** The student gives a one-line reason when she has time.
+
+## 2026-12-21 — Note: `rel` on the About link left unanswered
+
+- **Did:** No code change in this note. `rel="noopener noreferrer"` on the RS School link in About was suggested by the coach, not chosen on the student's own reasoning. Records the open question on "About page".
+- **Options considered:** Presented earlier: what the browser does with `target="_blank"` without `rel`. Reading: MDN page on `rel="noopener"`.
+- **Decision & justification:** Declined by student — the student left the `rel` question without an answer and named the coach's suggestion as the reason. Justification still owed.
+- **Concepts explained:** None this step.
+- **TODO:** The student decides the `rel` value and gives her own reason when she has time.

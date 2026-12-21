@@ -1,9 +1,19 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { mockCharactersApi } from './mock-api';
+import { CatalogPage } from './pages/CatalogPage';
 
-// Smoke test — proves the Playwright setup works end-to-end against the built app.
-// Replace / expand with real user-journey specs as you build the app (see TASK.md, Feature 9):
-// paginate the list, open and close a detail view, search, and hit a 404.
-test('app loads and shows the starting heading', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: /character catalog/iu })).toBeVisible();
+test.beforeEach(async ({ page }) => {
+  await mockCharactersApi(page);
+});
+
+test('next page updates the URL and survives a reload', async ({ page }) => {
+  const catalog = new CatalogPage(page);
+
+  await catalog.goto();
+  await catalog.goToNextPage();
+  await expect(page).toHaveURL(/page=2/);
+
+  await page.reload();
+  await expect(page).toHaveURL(/page=2/);
+  await expect(catalog.card(21)).toBeVisible();
 });
