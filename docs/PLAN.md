@@ -11,15 +11,26 @@ Write unit tests in the same phase as the code they cover, not at the end.
 
 ## Phase 1 — Structure and aliases (no feature code)
 
-- [ ] Confirm D1 (layer rules) and log it in `CHANGELOG.md` [D1]
-- [ ] Decide D2 (barrel `index.ts` files vs direct imports) and log it [D2]
-- [ ] Decide D3 (alias naming and scope) and log it [D3]
-- [ ] Decide D4 (home for store, Context, features, App) and log it [D4]
-- [ ] Add the alias in `vite.config.ts` (`resolve.alias`). Vitest reads the same config [D3]
-- [ ] Add matching entries in `tsconfig.json` (`compilerOptions.paths`). They must match the Vite entries [D3]
-- [ ] Create `src/` layer folders on demand, when the first file in a layer is needed [D1, D4]
-- [ ] Check that no layer imports from a layer above it (for example, `utils` must not import `api`). If `.oxlintrc.json` supports an import cycle rule, enable it [D1]
-- [ ] Verify: `pnpm build` and `pnpm test` pass with the alias in place
+- [x] Confirm D1 (layer rules) and log it in `CHANGELOG.md` [D1]
+      Why: Add constanst, other folders added when it need
+- [x] Decide D2 (barrel `index.ts` files vs direct imports) and log it [D2]
+      Why: it more clear code, add constants/index
+- [x] Decide D3 (alias naming and scope) and log it [D3]
+      Решение: Использовать ~ вместо @
+      Обоснование: Планируется папка types, @types --уже существует, что бы не было конфликтов
+      лучше использовать другой знак
+- [x] Decide D4 (home for store, Context, features, App) and log it [D4]
+      Решение: папки на верхнем уровне
+      Обоснование: удобство -- по структуре сразу можно найти и контекст и стор, они не спрятаны
+      в папках, а лежат на верхнем уровне, критерий -- читаемость, можно быстро найте
+      Отложенное решение: папка features -- приму решение, когда буду делать фичи
+- [x] Add the alias in `vite.config.ts` (`resolve.alias`). Vitest reads the same config [D3]
+      Решение: ~ вместо @.Обоснование выше
+- [x] Add matching entries in `tsconfig.json` (`compilerOptions.paths`). They must match the Vite entries [D3]
+- [x] Create src/ folders with placeholder exports so the aliases resolve (lint rejects empty files
+      Решение: Пока созданы 3 папки
+      Обоснование: Папки добавляются по мере необходимости, что бы не сделать лишние, и неиспользуемые папки, Создание шаг за шагом
+- [x] Verify: `pnpm build` and `pnpm test` pass with the alias in place
 
 ## Phase 2 — Decisions (no code)
 
@@ -91,6 +102,7 @@ Write unit tests in the same phase as the code they cover, not at the end.
 
 ## Phase 11 — Quality gate
 
+- [ ] Check that no layer imports from a layer above it (for example, `utils` must not import `api`). If `.oxlintrc.json` supports an import cycle rule, enable it [D1]
 - [ ] `pnpm lint` is clean
 - [ ] `pnpm format` is clean (use `pnpm format:fix` if needed)
 - [ ] `pnpm test` and `pnpm coverage` are green

@@ -15,6 +15,7 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -38,6 +39,13 @@ export default defineConfig({
         lines: 80,
       },
       exclude: ['src/main.tsx', 'src/vite-env.d.ts', '**/*.config.*', '**/*.test.{ts,tsx}'],
+    },
+  },
+  resolve: {
+    alias: {
+      '~constants': fileURLToPath(new URL('./src/constants', import.meta.url)),
+      '~context': fileURLToPath(new URL('./src/context', import.meta.url)),
+      '~state': fileURLToPath(new URL('./src/state', import.meta.url)),
     },
   },
 });

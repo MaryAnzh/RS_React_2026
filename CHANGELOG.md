@@ -55,3 +55,43 @@
 - **Decision & justification:** No design decision in this phase. Phase 0 completed by the student with all checks green.
 - **Concepts explained:** None.
 - **TODO:** The Node 24 version was not printed in the session; confirm with `node -v` if it matters for the record.
+
+## 2026-12-22 — D3: path aliases (replaces "Declined" entry above)
+
+- **Did:** Added `~constants`, `~context`, `~state` to `resolve.alias` in `vite.config.ts` and `compilerOptions.paths` in `tsconfig.json`.
+- **Options considered:** `@/` for `src/`; one alias per folder; relative imports only.
+- **Decision & justification:** One alias per folder, with the `~` prefix. `@types` is already used by npm's type packages, and the planned `types` folder would clash with it.
+- **Concepts explained:** Vite `resolve.alias` and tsconfig `paths` must point to the same folders. Vitest reads the Vite config.
+- **TODO:** `~context` and `~state` are not imported anywhere yet.
+
+## 2026-12-22 — D4: store and Context folders (replaces "Deferred" for these two)
+
+- **Did:** Created top-level `src/state/` and `src/context/`, each with an `index.ts` barrel and a placeholder export.
+- **Options considered:** Store and Context inside a layer folder vs top-level folders.
+- **Decision & justification:** Top-level folders, so the store and Context are easy to find and not hidden in nested folders. Criterion: readability.
+- **Concepts explained:** None.
+- **TODO:** Replace the placeholders when real code arrives. Features folder deferred until the first feature.
+
+## 2026-12-22 — Phase 1: folders created at once, not on demand
+
+- **Did:** Created `src/constants/`, `src/context/`, `src/state/` with placeholders, and added all three aliases at the same time.
+- **Options considered:** Create each folder when its first file is needed (plan) vs create all alias targets now.
+- **Decision & justification:** Create them now. The linter rejects empty files, and the aliases need real targets. Deviation from the plan's "on demand" wording; plan to be updated.
+- **Concepts explained:** None.
+- **TODO:** Update the plan wording. Remove placeholders as real code lands.
+
+## 2026-12-22 — Import rules for `state` and `context` (Deferred)
+
+- **Did:** No code.
+- **Options considered:** Presentational `components/ui` gets theme values via props from above, or imports `~context` directly. Depends on the store and Context decisions.
+- **Decision & justification:** Deferred by student — the app-level decisions (D6, D8, D10) are not made yet, and this choice depends on them.
+- **Concepts explained:** None.
+- **TODO:** Revisit before Phase 3.
+
+## 2026-12-22 — Phase 1: structure and aliases (closed)
+
+- **Did:** Phase 1 checks passed: `pnpm build`, `pnpm test`, lint, format, tsc. `~constants` is covered by `App.test.tsx`.
+- **Options considered:** None.
+- **Decision & justification:** Phase closed with the deviations above recorded.
+- **Concepts explained:** None.
+- **TODO:** Barrel self-import check (no file imports its own layer's barrel, see D2) moved to Phase 11 by student's choice.
