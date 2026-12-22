@@ -95,3 +95,91 @@
 - **Decision & justification:** Phase closed with the deviations above recorded.
 - **Concepts explained:** None.
 - **TODO:** Barrel self-import check (no file imports its own layer's barrel, see D2) moved to Phase 11 by student's choice.
+
+## 2026-12-22 — D5: products data source
+
+- **Did:** No code (decision only).
+- **Options considered:** FakeStore API vs local `products.json`. Criteria: real network errors to handle, closeness to a real project.
+- **Decision & justification:** FakeStore API. It is a real API, so error handling can be practiced.
+- **Concepts explained:** None.
+- **TODO:** D12 (Phase 10) decides how E2E stubs this API. The unit-test mock strategy is open (Phase 5).
+
+## 2026-12-22 — D6: state library
+
+- **Did:** No code (decision only).
+- **Options considered:** Redux Toolkit vs Zustand. Criteria: boilerplate, selective subscriptions, immutability model, persistence middleware, store reset in tests. Reading: `docs/state-management.md` → Theory and Questions to weigh.
+- **Decision & justification:** Zustand. Less setup for a small app, and the `persist` middleware covers `localStorage`.
+- **Concepts explained:** None.
+- **TODO:** D7 and D9 follow from this.
+
+## 2026-12-22 — D8: Context for theme, store for cart
+
+- **Did:** No code (decision only).
+- **Options considered:** Context vs store for theme and cart. Criteria: how often the value changes, how many components read it, Context has no selective subscription. Reading: `docs/context-api.md` → Understanding Context API.
+- **Decision & justification:** Theme in Context, cart in the store. The student's own explanation of re-rendering and selectors (to be confirmed by the student).
+- **Concepts explained:** Context re-renders every consumer on change.
+- **TODO:** Feature 6 written rationale is the student's (Phase 10).
+
+## 2026-12-22 — D10: router
+
+- **Did:** No code (decision only).
+- **Options considered:** React Router, TanStack Router, no router. Criteria: what "persists across navigation" requires, setup cost vs prior experience. Reading: `docs/router.md`.
+- **Decision & justification:** TanStack Router, justified by prior experience with it.
+- **Concepts explained:** None.
+- **TODO:** Phase 12: check direct links and reload on the deployed site (see D13).
+
+## 2026-12-22 — D11: testing strategy
+
+- **Did:** No code (decision only).
+- **Options considered:** Testing Trophy vs a unit-heavy pyramid. Criteria: whether tests prove UI–store interaction. Reading: `docs/README.md` → Vitest / RTL links (currently missing from `docs/`).
+- **Decision & justification:** Testing Trophy, with the test list the student drafted (Phase 2 of `docs/PLAN.md`).
+- **Concepts explained:** None.
+- **TODO:** Mock strategy for the API in unit and integration tests is open. Decide in Phase 5. E2E network handling is D12 (Phase 10).
+
+## 2026-12-22 — D13: deploy host
+
+- **Did:** No code (decision only).
+- **Options considered:** Hosting for an SPA with routing (GitHub Pages vs Netlify). Criteria: how client-side routes work on reload and direct links.
+- **Decision & justification:** Netlify. Routing is used, GitHub Pages works only with hash routes, and the student has prior experience with Netlify.
+- **Concepts explained:** Direct links and reloads of client-side routes need a host fallback to `index.html`.
+- **TODO:** Phase 12: verify the SPA fallback on the deployed site.
+
+## 2026-12-22 — D7: store shape
+
+- **Did:** No code (decision only).
+- **Options considered:** Cart item as `{ id, quantity }` vs a copy of the product plus quantity. Products in the store vs local to the list component. Totals and count derived by selectors vs stored. Reading: `docs/state-management.md` → Zustand Path, Questions to weigh (Structure, Immutability).
+- **Decision & justification:**
+  - Cart item: copy of the product plus quantity. "We must not mutate data."
+  - Products: local to the list component, loaded from the API. "Products come from the API, so don't clog memory; store only the cart."
+  - Totals and count: stored in the store. "If a component fails, the state can be restored; it is also easier to test."
+  - On add to cart: request the current product from the API. Details will be worked out during implementation.
+- **Concepts explained:** None.
+- **TODO:** Conflict: Phase 7 in `docs/PLAN.md` says "Do not store" derived totals, which contradicts the stored-totals choice. Resolve it at the start of Phase 7, before writing store code. Define how the request on add updates the copy.
+
+## 2026-12-22 — D7: deferred parts
+
+- **Did:** No code.
+- **Options considered:** Which components subscribe to which slice; how to check that adding an item does not re-render unrelated UI.
+- **Decision & justification:** Deferred by student — will be decided during implementation.
+- **Concepts explained:** None.
+- **TODO:** Revisit in Phase 7.
+
+## 2026-12-22 — D9: cart persistence
+
+- **Did:** No code.
+- **Options considered:** Zustand `persist` middleware; manual subscription that writes to `localStorage`; custom hook with `useEffect`. Reading: `docs/state-management.md` → Zustand Path, Testing. Zustand's official persistence docs are not yet linked in `docs/`.
+- **Decision & justification:** Deferred by student — will be decided during implementation.
+- **Concepts explained:** None.
+- **TODO:** Revisit in Phase 9.
+
+## 2026-12-22 — Phase 3 started: step breakdown
+
+- **Did:** No code yet. Phase 3 is split into four steps, in this order:
+  1. Connect CSS and the theme.
+  2. Build the context.
+  3. Connect the context to `App`.
+  4. Run checks.
+- **Options considered:** None presented for the step order. The theme-first order is recorded in the "Phase 3 order" entry above.
+- **Decision & justification:** Student's breakdown of Phase 3 into these four steps. No separate reason was given for this sequence; the theme-first reason is in the "Phase 3 order" entry.
+- **Concepts explained:** None.
+- **TODO:** The deferred import-rules question (`components/ui` gets theme values via props or imports `~context`) was due before Phase 3. Decide it before step 2 or record it as Deferred. Step 4 ("checks") has no commands listed yet; confirm them when reaching it.

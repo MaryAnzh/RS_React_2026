@@ -34,15 +34,103 @@ Write unit tests in the same phase as the code they cover, not at the end.
 
 ## Phase 2 — Decisions (no code)
 
-- [ ] Decide D5 (FakeStore API or local `products.json`). Needed first, because the store shape depends on the data [D5]
-- [ ] Decide D10 (router option). Needed before the store, together with D5 [D10]
-- [ ] Decide D8 (Context vs store for theme and cart). Needed before Phase 3 [D8]
-- [ ] Decide D11 (testing strategy). Needed before Phase 3, because tests are written alongside code [D11]
-- [ ] Decide D6 (Redux Toolkit or Zustand), after D5 and D10 [D6]
+- [x] Decide D5 (FakeStore API or local `products.json`). Needed first, because the store shape depends on the data [D5]
+      Решение: используем FakeStore API
+      Обоснование: Работа с api, более реальный проект, возможность поработать с отловом ошибок. Это лучше, чем замоканный json
+- [x] Decide D10 (router option). Needed before the store, together with D5 [D10]
+- Tanstack Router, я его использовала в прошлом таске -- будет проще использавать
+  Обоснование: есть опыт в использование
+- [x] Decide D8 (Context vs store for theme and cart). Needed before Phase 3 [D8]
+      Используем контекст для темы. Потому что тема нужна всему приложению, но изменяется редко.
+      При обновлении значения Context React повторно рендерит компоненты, которые его используют.
+      Для темы это нормально, а для корзины, которая часто обновляется, выгоднее использовать store
+      с селекторами.
+
+- [x] Decide D11 (testing strategy). Needed before Phase 3, because tests are written alongside code [D11]
+      Обоснование: в таком приложении важно проверить именно интеграцию, взаимодействие UI со стором, и обратно.Testing Trophy как раз делает акцент на интеграционных тестах, + unit и e2e тестирование
+      Testing Trophy Акцент на integration-тесты, дополненные unit и E2E
+      1, Unit tests: Vitest
+      (Проверка бизнес логики)
+- Cart Store
+  -- Initial state Корзина изначально пустая
+  -- Add product Товар добавляется
+  -- Add existing product Увеличивается количество, нет дубликатов
+  -- Remove product Товар удаляется
+  -- Update quantity Количество изменяется
+  -- Invalid quantity Некорректное количество обрабатывается
+  -- Total price Стоимость рассчитывается правильно
+  -- Total count Количество товаров рассчитывается правильно
+  -- Immutability Существующие объекты состояния не мутируются
+  -- Persistence Сохраняется и восстанавливается содержимое корзины
+
+Note: для Zustand нужно сбрасывать состояние store между тестами, чтобы результаты не зависели от порядка запуска. Рекомендации официальной документации
+
+2. Integration tests: Vitest + RTL
+   Проверка взаимодействия комопонентов с глобальным состоянием
+   Акцент на взаимодествие с пользователем, а не на внутреннюю реализацию.
+   одна из схкм:
+   UI → Action → Store → UI
+
+- ProductCard
+  -- Отображается информация о товаре.
+  -- Нажатие Add to cart добавляет товар.
+  -- Состояние корзины обновляется.
+- Cart
+  -- Отображаются добавленные товары.
+  -- Пользователь может изменить количество.
+  -- Можно удалить товар.
+  -- Общая стоимость обновляется.
+- CartSummary
+  -- Отображает количество товаров.
+  -- Отображает итоговую стоимость.
+  -- Реагирует на изменения store.
+- ThemeProvider + ThemeToggle
+- Начальная тема корректная.Переключатель меняет тему.
+- Изменяется атрибут data-theme.
+- Компоненты получают актуальное значение Context.
+
+3. E2E tests: Playwright
+   Проверка приложения в браузере
+   Из задания:
+   Мок для api? Правильно?
+   E2E 1. Add to cart
+   -- Открыть страницу товаров.
+   -- Добавить товар.
+   -- Проверить счётчик корзины.
+   -- Открыть корзину.
+   -- Проверить наличие товара.
+   E2E 2. Change quantity
+   -- Добавить товар.
+   -- Увеличить количество.
+   -- Проверить пересчёт стоимости.
+   -- Уменьшить количество.
+   -- Проверить итоговую сумму.
+   E2E 3. Cart persists across navigation
+   -- Добавить товар на странице Products.
+   -- Перейти на другую страницу.
+   -- Вернуться.
+   -- Проверить сохранность корзины.
+   -- Сохранение в
+
+E2E 4. Theme toggle
+-- Открыть приложение.
+-- Проверить начальную тему.
+-- Переключить на dark.
+-- Проверить data-theme="dark".
+-- Переключить обратно.
+-- Проверить data-theme="light".
+Это пример.
+Тесты могут немного менятся при реализации
+
+- [x] Decide D6 (Redux Toolkit or Zustand), after D5 and D10 [D6]
+      Решение: Zustand
+      Обоснование: Легче, у нас маленькое приложение, будет достаточно Zustand предлагает middleware persist, который позволяет сохранять состояние в localStorage.
 - [ ] Decide D7 (store shape and slices), after D6 [D7]
 - [ ] Decide D9 (cart persistence approach), after D6 [D9]
-- [ ] Decide D12 (E2E scope and network handling). Can wait until Phase 10 [D12]
-- [ ] Decide D13 (deploy host). Can wait until Phase 12 [D13]
+
+- [x] Decide D13 (deploy host). Can wait until Phase 12 [D13]
+      Решение: Netlify
+      Обоснование: Будет использоваться роутинг, он работает на гитхаб только с #, На нетливай у меня есть аккаунт, и я с ним уже работала, знаю его нюансы
 
 ## Phase 3 — Theme via Context
 
@@ -94,6 +182,7 @@ Write unit tests in the same phase as the code they cover, not at the end.
 
 ## Phase 10 — Rationale, coverage, E2E
 
+- [ ] Decide D12 (E2E scope and network handling). Can wait until Phase 10 [D12]
 - [ ] Write the context-vs-store rationale in `README.md` (Feature 6) in your own words. The coach reviews it but does not write it [D8]
 - [ ] `pnpm coverage`: statements at least 80%. Add tests for real behavior gaps, not just for coverage numbers
 - [ ] Write Playwright specs in `e2e/` for: add to cart, change quantity, cart persists across navigation, cart persists across reload, theme toggle [D12]
@@ -102,6 +191,7 @@ Write unit tests in the same phase as the code they cover, not at the end.
 
 ## Phase 11 — Quality gate
 
+- [ ] Check that no file imports its own layer's barrel (index.ts)»
 - [ ] Check that no layer imports from a layer above it (for example, `utils` must not import `api`). If `.oxlintrc.json` supports an import cycle rule, enable it [D1]
 - [ ] `pnpm lint` is clean
 - [ ] `pnpm format` is clean (use `pnpm format:fix` if needed)
