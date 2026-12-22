@@ -183,3 +183,48 @@
 - **Decision & justification:** Student's breakdown of Phase 3 into these four steps. No separate reason was given for this sequence; the theme-first reason is in the "Phase 3 order" entry.
 - **Concepts explained:** None.
 - **TODO:** The deferred import-rules question (`components/ui` gets theme values via props or imports `~context`) was due before Phase 3. Decide it before step 2 or record it as Deferred. Step 4 ("checks") has no commands listed yet; confirm them when reaching it.
+
+## 2026-12-22 — Phase 3: theme attribute on `<html>`
+
+- **Did:** `ThemeProvider` (`src/context/ThemeProvider.tsx`) sets `data-theme="dark"` on `<html>` for the dark theme and removes the attribute for the light theme, inside a `useEffect`.
+- **Options considered:** Not presented by the coach before this choice. Recorded as the student's own choice.
+- **Decision & justification:** Light is the default, and dark tokens are used only for dark, so the attribute is added only for dark and removed for light. (Student's words.)
+- **Concepts explained:** None.
+- **TODO:** None.
+
+## 2026-12-22 — Phase 3: theme hook `useTheme`
+
+- **Did:** Created `useTheme` in `src/hooks/index.ts`. It reads `ThemeContext` and throws outside `ThemeProvider`. `src/hooks/useTheme.ts` exists but is empty.
+- **Options considered:** Calling `useContext(ThemeContext)` in each component vs a custom hook. Reading: `docs/context-api.md` → Understanding Context API.
+- **Decision & justification:** Custom hook. It is easier to reach the theme, and components do not call the context directly each time. (Student's words.) Current use: only the theme toggle (`ThemeToggle`).
+- **Concepts explained:** None.
+- **TODO:** Decide whether the hook stays in the barrel or moves to `useTheme.ts`, and delete the empty file if not used. Decide the layer for `hooks` (see the structure entry below).
+
+## 2026-12-22 — Phase 3: aliases `~types` and `~hooks`
+
+- **Did:** Added `~types` and `~hooks` to `vite.config.ts` (`resolve.alias`) and `tsconfig.json` (`compilerOptions.paths`).
+- **Options considered:** None presented to the student before this step.
+- **Decision & justification:** Declined by student — justification owed. The student added both aliases but did not give a reason when asked.
+- **Concepts explained:** None.
+- **TODO:** Justification owed for `~types` and `~hooks`.
+
+## 2026-12-22 — D1 update: layer structure of `src/` (Phase 3)
+
+- **Did:** Updated the import map for `src/` (see `docs/PLAN.md` for the structure).
+- **Options considered:** Earlier D1 covered only `assets`, `constants`, `types`, `utils`, `api`, `components/ui`. Store, Context and hooks were not in the map (see D4).
+- **Decision & justification:** Student's import map:
+  - `constants`: "not now" (student's words, no imports listed).
+  - `types` → `constants`.
+  - `context` → `constants`, `types`.
+  - `hooks` (new) → `constants`, `types`, `context`.
+  - `components` → `constants`, `types`, `context`, `hooks`.
+  - `state` — template, not defined yet.
+  - `styles` → none.
+  - `App.tsx` → `constants`, `styles`.
+  - `assets`, `utils`, `api`: deferred by student.
+- **Concepts explained:** None.
+- **TODO:**
+  - `App.tsx` also imports `ThemeProvider` (`~context`) and `ThemeToggle` (`components`). The map above does not list them. Student to decide: either `App` is the composition root and may import everything (write that in the map), or add `context` and `components` to its list.
+  - Whether presentational `components/ui` may import `hooks` and `context`. The earlier decision (colors via CSS tokens) suggests not. Not yet answered.
+  - `STATE` export: removed from `src/constants/themes.ts`, but `src/constants/index.ts` still re-exports it. Remove it from the barrel as well.
+  - `state` import rules: decide in Phase 7.

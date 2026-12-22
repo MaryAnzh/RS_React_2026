@@ -1,1 +1,1 @@
-export type { ThemesType } from './themes';
+export type { ThemesType, ThemeContextValue } from './themes';

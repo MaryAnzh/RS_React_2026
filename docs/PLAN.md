@@ -3,6 +3,18 @@
 Legend: `[D#]` = gated by decision D# in `docs/DECISIONS.md`. Log the decision in `CHANGELOG.md` before writing code for that step.
 Write unit tests in the same phase as the code they cover, not at the end.
 
+Структура проекта вне плана, дополняется
+src
+
+- /constants <- not now
+- /types <- constants
+- /context <- constants, types
+- /hooks (new) <- constants, types, context
+- /component <- constants, types, context hooks
+- /state template
+- /styles <- none
+- App.ts <- Точка входа, импортирует все, сам импортируется в main и тесты
+
 ## Phase 0 — Baseline
 
 - [x] Use Node 24 and pnpm, then run `pnpm install`

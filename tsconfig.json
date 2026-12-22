@@ -28,7 +28,9 @@
       "~constants": ["./src/constants"],
       "~types": ["./src/types"],
       "~context": ["./src/context"],
-      "~state": ["./src/state"]
+      "~state": ["./src/state"],
+      "~hooks": ["./src/hooks"],
+      "~components": ["./src/components"]
     }
   },
   "include": ["src", "vitest.setup.ts", "vite.config.ts"]
