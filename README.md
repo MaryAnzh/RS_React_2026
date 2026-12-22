@@ -218,3 +218,18 @@ headless, and configured with `--codegen none`.
    the CI browser/E2E steps, and `playwright.config.ts` from `sentinelFiles`.
 8. Rename the placeholder heading (`index.html` title, `src/App.tsx`, both smoke tests), set the
    `CHANGELOG.md` title, then run `pnpm install && pnpm verify:harness && pnpm lint && pnpm format && pnpm test`.
+
+\*\* Branch Updating from Template
+
+1. Check
+
+```
+git remote -v
+```
+
+should be origin and
+upstream https://github.com/rolling-scopes-school/rs-react-setup.git 2.
+git switch --track origin/<task branch>
+git fetch upstream
+git merge upstream/<task branch> --allow-unrelated-histories
+git push -f origin <task branch>
