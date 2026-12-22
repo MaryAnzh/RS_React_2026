@@ -47,3 +47,11 @@
 - **Decision & justification:** Deferred by student — store placement postponed. Revisit before creating the store and theme Context folders.
 - **Concepts explained:** None.
 - **TODO:** The theme Context folder is needed in Phase 3, so decide D4 (at least for Context) before Phase 3.
+
+## 2026-12-22 — Phase 0: baseline
+
+- **Did:** Ran `pnpm install` (already up to date, pnpm 12.4.1), `pnpm lint` (0 warnings, 0 errors), `pnpm run tsc` (clean), `pnpm format` (clean), `pnpm test` (1 passed), `pnpm verify:harness` (intact), `pnpm build` (succeeded). No code changed.
+- **Options considered:** None. Baseline phase with no design choice.
+- **Decision & justification:** No design decision in this phase. Phase 0 completed by the student with all checks green.
+- **Concepts explained:** None.
+- **TODO:** The Node 24 version was not printed in the session; confirm with `node -v` if it matters for the record.

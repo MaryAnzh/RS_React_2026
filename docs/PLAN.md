@@ -5,9 +5,9 @@ Write unit tests in the same phase as the code they cover, not at the end.
 
 ## Phase 0 — Baseline
 
-- [ ] Use Node 24 and pnpm, then run `pnpm install`
-- [ ] Confirm the untouched starter is green: `pnpm lint`, `pnpm format`, `pnpm test`, `pnpm build`
-- [ ] Run `pnpm verify:harness` and confirm it passes
+- [x] Use Node 24 and pnpm, then run `pnpm install`
+- [x] Confirm the untouched starter is green: `pnpm lint`, `pnpm format`, `pnpm test`, `pnpm build`
+- [x] Run `pnpm verify:harness` and confirm it passes
 
 ## Phase 1 — Structure and aliases (no feature code)
 
