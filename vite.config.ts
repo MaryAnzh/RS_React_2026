@@ -44,6 +44,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '~constants': fileURLToPath(new URL('./src/constants', import.meta.url)),
+      '~types': fileURLToPath(new URL('./src/types', import.meta.url)),
       '~context': fileURLToPath(new URL('./src/context', import.meta.url)),
       '~state': fileURLToPath(new URL('./src/state', import.meta.url)),
     },

@@ -1,0 +1,83 @@
+:root {
+  --base-00: #ffffff;
+  --base-01: #f5faff;
+  --base-02: #eaf4ff;
+  --base-03: #d6e8fa;
+  --base-04: #b9d4f0;
+  --base-05: #8fb5dd;
+
+  --secondary-00: #0b1e3a;
+  --secondary-01: #1d3557;
+  --secondary-02: #36567a;
+  --secondary-03: #58779a;
+  --secondary-04: #7e9ab8;
+  --secondary-05: #a8bed5;
+
+  --error-00: #d92d20;
+  --error-01: #b42318;
+
+  --font-main: 'Roboto', sans-serif;
+  --font-secondary: 'Inter', sans-serif;
+
+  --black: #000;
+  --white: #fff;
+
+  --accent-00: #0aa8ff;
+  --accent-01: #33b9ff;
+  --accent-02: #66ccff;
+  --accent-03: #99deff;
+  --accent-04: #c2edff;
+  --accent-05: #067bc2;
+
+  --size-05: 4px;
+  --size-1: 8px;
+  --size-1-2: 10px;
+  --size-1-4: 12px;
+  --size-1-6: 14px;
+  --size-2: 16px;
+  --size-2-2: 18px;
+  --size-2-4: 20px;
+  --size-3: 24px;
+  --size-4: 32px;
+  --size-5: 40px;
+  --size-6: 48px;
+  --size-7: 56px;
+  --size-8: 64px;
+  --size-9: 72px;
+  --size-10: 80px;
+
+  --br-sm: 4px;
+  --br-md: 8px;
+  --br-lg: 12px;
+
+  --bg: var(--base-00);
+  --text-primary: var(--secondary-00);
+  --text-secondary: var(--secondary-01);
+  --card-bg: var(--base-01);
+  --border-color: var(--base-03);
+
+  --success-00: #12b76a;
+  --warning-00: #f79009;
+  --info-00: var(--accent-00);
+  --focus-ring: var(--accent-01);
+  --overlay: rgb(11 30 58 / 45%);
+}
+
+:root[data-theme='dark'] {
+  --base-00: #0b0f14;
+  --base-01: #111823;
+  --base-02: #162233;
+  --base-03: #22354d;
+  --base-04: #304b6b;
+  --base-05: #4a6a91;
+
+  --secondary-00: #f5f7fa;
+  --secondary-01: #dce4ef;
+  --secondary-02: #bfcde0;
+  --secondary-03: #9fb3cc;
+  --secondary-04: #7f98b7;
+  --secondary-05: #607ba0;
+
+  --error-00: #ff7a7a;
+  --error-01: #ff9696;
+}
