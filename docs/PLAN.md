@@ -1,9 +1,12 @@
 # Mini-shop — Task 3 execution plan
 
+Данный файл ипользуется как план, и как помошь AI помошнику для обоснования того или иного решения, что бы они не терялись
+
 Legend: `[D#]` = gated by decision D# in `docs/DECISIONS.md`. Log the decision in `CHANGELOG.md` before writing code for that step.
 Write unit tests in the same phase as the code they cover, not at the end.
 
-Структура проекта вне плана, дополняется
+Структура проекта вне плана, дополняется по ходу
+Для избежания цикличных зависимостей,
 src
 
 - /constants <- not now
@@ -97,14 +100,16 @@ Note: для Zustand нужно сбрасывать состояние store м
   -- Отображает итоговую стоимость.
   -- Реагирует на изменения store.
 - ThemeProvider + ThemeToggle
-- Начальная тема корректная.Переключатель меняет тему.
+- Начальная тема корректная.
+- Переключатель меняет тему.
 - Изменяется атрибут data-theme.
 - Компоненты получают актуальное значение Context.
 
 3. E2E tests: Playwright
    Проверка приложения в браузере
    Из задания:
-   Мок для api? Правильно?
+   Мок для api.
+
    E2E 1. Add to cart
    -- Открыть страницу товаров.
    -- Добавить товар.
@@ -131,8 +136,9 @@ E2E 4. Theme toggle
 -- Проверить data-theme="dark".
 -- Переключить обратно.
 -- Проверить data-theme="light".
-Это пример.
-Тесты могут немного менятся при реализации
+
+Это только примерное содержание тестов, не окончательное решение!! Что бы не было вопросов по решениям, что что-то убрала или добавила.
+Тесты могут немного меняться при реализации, возможно буду менять некоторые сценарии.
 
 - [x] Decide D6 (Redux Toolkit or Zustand), after D5 and D10 [D6]
       Решение: Zustand
@@ -146,10 +152,10 @@ E2E 4. Theme toggle
 
 ## Phase 3 — Theme via Context
 
-- [ ] Theme context, provider, and hook with a default value and a toggle (simple button) [D8]
-- [ ] CSS color tokens for light and dark themes (CSS custom properties) that components will use
-- [ ] Set the theme attribute on `<html>` inside `useEffect`. This is the only direct DOM access allowed
-- [ ] Theme toggle control at the top of the app
+- [x] Theme context, provider, and hook with a default value and a toggle (simple button) [D8]
+- [x] CSS color tokens for light and dark themes (CSS custom properties) that components will use
+- [x] Set the theme attribute on `<html>` inside `useEffect`. This is the only direct DOM access allowed
+- [x] Create Toogle theme button
 - [ ] Unit tests for the theme context (provider and consumer) [D11]
 
 ## Phase 4 — Base UI kit
@@ -174,7 +180,7 @@ E2E 4. Theme toggle
 
 - [ ] Set up the store with the library from D6 [D6]
 - [ ] Cart state: add, remove, change quantity. Updates go only through actions or `set`, never direct mutation [D7]
-- [ ] Derived selectors for item count and total. Do not store them [D7]
+- [ ] Derived selectors for item count and total.
 - [ ] Product list renders from the `api` layer, with loading and error states [D5]
 - [ ] Components subscribe only to the slice they read (partial updates) [D6, D7]
 - [ ] Check that adding an item does not re-render unrelated UI, using the method you chose in D11 [D11]
@@ -203,7 +209,7 @@ E2E 4. Theme toggle
 
 ## Phase 11 — Quality gate
 
-- [ ] Check that no file imports its own layer's barrel (index.ts)»
+- [ ] Check that no file imports its own layer's barrel (index.ts)
 - [ ] Check that no layer imports from a layer above it (for example, `utils` must not import `api`). If `.oxlintrc.json` supports an import cycle rule, enable it [D1]
 - [ ] `pnpm lint` is clean
 - [ ] `pnpm format` is clean (use `pnpm format:fix` if needed)

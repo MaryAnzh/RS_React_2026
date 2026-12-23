@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState, type PropsWithChildren } from 'react';
+
 import { DARK, LIGHT } from '~constants';
 import type { ThemesType } from '~types';
 
-import { ThemeContext } from './ThemeContext';
+import { ThemeContext } from '../ThemeContext';
 
 export function ThemeProvider({ children }: PropsWithChildren) {
   const [theme, setTheme] = useState<ThemesType>(LIGHT);

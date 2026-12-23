@@ -184,47 +184,26 @@
 - **Concepts explained:** None.
 - **TODO:** The deferred import-rules question (`components/ui` gets theme values via props or imports `~context`) was due before Phase 3. Decide it before step 2 or record it as Deferred. Step 4 ("checks") has no commands listed yet; confirm them when reaching it.
 
-## 2026-12-22 — Phase 3: theme attribute on `<html>`
+## 2026-12-22 — Phase 3 checks
 
-- **Did:** `ThemeProvider` (`src/context/ThemeProvider.tsx`) sets `data-theme="dark"` on `<html>` for the dark theme and removes the attribute for the light theme, inside a `useEffect`.
-- **Options considered:** Not presented by the coach before this choice. Recorded as the student's own choice.
-- **Decision & justification:** Light is the default, and dark tokens are used only for dark, so the attribute is added only for dark and removed for light. (Student's words.)
+- **Did:** Ran `pnpm run lint` and `pnpm run format` after the theme provider changes. Both pass.
+- **Options considered:** None; verification step.
+- **Decision & justification:** Unit tests for the theme context are deferred to the next session.
 - **Concepts explained:** None.
-- **TODO:** None.
+- **TODO:** Write theme context tests (provider and `useTheme`), then close the Phase 3 test item in `docs/PLAN.md`.
 
-## 2026-12-22 — Phase 3: theme hook `useTheme`
+## 2026-12-22 — App as composition root
 
-- **Did:** Created `useTheme` in `src/hooks/index.ts`. It reads `ThemeContext` and throws outside `ThemeProvider`. `src/hooks/useTheme.ts` exists but is empty.
-- **Options considered:** Calling `useContext(ThemeContext)` in each component vs a custom hook. Reading: `docs/context-api.md` → Understanding Context API.
-- **Decision & justification:** Custom hook. It is easier to reach the theme, and components do not call the context directly each time. (Student's words.) Current use: only the theme toggle (`ThemeToggle`).
+- **Did:** Recorded the planned role of `src/App.tsx` in `docs/PLAN.md` (structure notes). No code.
+- **Options considered:** `App` as the entry point that may import every layer (composition root) vs `App` limited to the layers below it, with providers wired elsewhere. Criteria: whether the import-direction rules in D1 still hold, and where providers are mounted.
+- **Decision & justification:** `App.tsx` is the entry point. It imports everything and is imported by `main` and the tests. Justification: Declined by student — choice made, reason not given yet. Justification still owed.
 - **Concepts explained:** None.
-- **TODO:** Decide whether the hook stays in the barrel or moves to `useTheme.ts`, and delete the empty file if not used. Decide the layer for `hooks` (see the structure entry below).
+- **TODO:** Student to give a one-line justification. The `/component` and `App.ts` typos in the plan's structure notes are still open. Phase 7 "Do not store" conflict with D7 is still open; the student has not chosen how to resolve it.
 
-## 2026-12-22 — Phase 3: aliases `~types` and `~hooks`
+## 2026-12-23 — E2E: how theme colours are asserted
 
-- **Did:** Added `~types` and `~hooks` to `vite.config.ts` (`resolve.alias`) and `tsconfig.json` (`compilerOptions.paths`).
-- **Options considered:** None presented to the student before this step.
-- **Decision & justification:** Declined by student — justification owed. The student added both aliases but did not give a reason when asked.
-- **Concepts explained:** None.
-- **TODO:** Justification owed for `~types` and `~hooks`.
-
-## 2026-12-22 — D1 update: layer structure of `src/` (Phase 3)
-
-- **Did:** Updated the import map for `src/` (see `docs/PLAN.md` for the structure).
-- **Options considered:** Earlier D1 covered only `assets`, `constants`, `types`, `utils`, `api`, `components/ui`. Store, Context and hooks were not in the map (see D4).
-- **Decision & justification:** Student's import map:
-  - `constants`: "not now" (student's words, no imports listed).
-  - `types` → `constants`.
-  - `context` → `constants`, `types`.
-  - `hooks` (new) → `constants`, `types`, `context`.
-  - `components` → `constants`, `types`, `context`, `hooks`.
-  - `state` — template, not defined yet.
-  - `styles` → none.
-  - `App.tsx` → `constants`, `styles`.
-  - `assets`, `utils`, `api`: deferred by student.
-- **Concepts explained:** None.
-- **TODO:**
-  - `App.tsx` also imports `ThemeProvider` (`~context`) and `ThemeToggle` (`components`). The map above does not list them. Student to decide: either `App` is the composition root and may import everything (write that in the map), or add `context` and `components` to its list.
-  - Whether presentational `components/ui` may import `hooks` and `context`. The earlier decision (colors via CSS tokens) suggests not. Not yet answered.
-  - `STATE` export: removed from `src/constants/themes.ts`, but `src/constants/index.ts` still re-exports it. Remove it from the barrel as well.
-  - `state` import rules: decide in Phase 7.
+- **Did:** Wrote `e2e/themes.spec.ts`: checks `data-theme` and the body background after toggling, and that the theme resets to light after reload. No code changed in `src/`.
+- **Options considered:** (A) Hardcode the expected colour values in the spec. (B) Read the CSS custom property and convert it to `rgb()` in the test. (C) Check only the `data-theme` attribute and that the background changes. Criteria: what E2E must prove (user-visible behaviour), fragility when the palette changes, duplication with the CSS tokens. Reading: `docs/README.md` (Playwright section), MDN `getComputedStyle`.
+- **Decision & justification:** (A) Hardcode the expected values. Justification (student's words): the interaction is checked, but the colour can only be read in E2E in a real browser, and hardcoding is needed anyway.
+- **Concepts explained:** `getComputedStyle` returns colours as `rgb()` or `rgba()`, whatever format the CSS uses.
+- **TODO:** Correction for the record: the student said the hardcoded values should be hex. A computed style never returns hex, so the expected values in the spec must be `rgb(...)` strings, as they are now. The student's test name fix is done. The unused `baseToken` constant is still in the spec; remove it or use it. Phase 3 unit tests remain open (see the Phase 3 checks entry).

@@ -33,12 +33,6 @@
   --br-md: 8px;
   --br-lg: 12px;
 
-  --bg: var(--base-00);
-  --text-primary: var(--secondary-00);
-  --text-secondary: var(--secondary-01);
-  --card-bg: var(--base-01);
-  --border-color: var(--base-03);
-
   --success-00: #12b76a;
   --warning-00: #f79009;
   --info-00: var(--accent-00);
@@ -63,6 +57,12 @@
 
   --error-00: #d92d20;
   --error-01: #b42318;
+
+  --bg: var(--base-00);
+  --text-primary: var(--secondary-00);
+  --text-secondary: var(--secondary-01);
+  --card-bg: var(--base-01);
+  --border-color: var(--base-03);
 }
 
 :root[data-theme='dark'] {
@@ -82,4 +82,10 @@
 
   --error-00: #ff7a7a;
   --error-01: #ff9696;
+
+  --bg: var(--base-00);
+  --text-primary: var(--secondary-00);
+  --text-secondary: var(--secondary-01);
+  --card-bg: var(--base-01);
+  --border-color: var(--base-03);
 }
