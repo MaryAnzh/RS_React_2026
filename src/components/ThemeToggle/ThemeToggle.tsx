@@ -1,17 +1,18 @@
 import { DARK, LIGHT, TOGGLE_THEME } from '~constants';
 import { useTheme } from '~hooks';
+import { Button } from '../ui';
 
 export function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <button
+    <Button
+      text={theme === LIGHT ? DARK : LIGHT}
+      colorVariant="SECONDARY"
       type="button"
       onClick={toggleTheme}
       aria-label={TOGGLE_THEME}
       aria-pressed={theme === DARK}
-    >
-      {theme === LIGHT ? DARK : LIGHT}
-    </button>
+    />
   );
 }

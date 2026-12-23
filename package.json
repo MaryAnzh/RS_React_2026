@@ -23,6 +23,8 @@
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
@@ -42,6 +44,7 @@
     "oxlint": "^1.82.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.0",
+    "vite-plugin-svgr": "^5.2.0",
     "vitest": "^5.0.0"
   },
   "engines": {

@@ -207,3 +207,11 @@
 - **Decision & justification:** (A) Hardcode the expected values. Justification (student's words): the interaction is checked, but the colour can only be read in E2E in a real browser, and hardcoding is needed anyway.
 - **Concepts explained:** `getComputedStyle` returns colours as `rgb()` or `rgba()`, whatever format the CSS uses.
 - **TODO:** Correction for the record: the student said the hardcoded values should be hex. A computed style never returns hex, so the expected values in the spec must be `rgb(...)` strings, as they are now. The student's test name fix is done. The unused `baseToken` constant is still in the spec; remove it or use it. Phase 3 unit tests remain open (see the Phase 3 checks entry).
+
+## 2026-12-23 — UI kit token names
+
+- **Did:** Moved the UI kit from Task 2 into `src/components/ui`. Renamed the design tokens in `src/styles/variable.css` and the UI kit styles to a hyphenated scheme (`--base-01`, `--size-1`, `--secondary-02`). Fixed references to undefined tokens (`--main-font`, `--s-*`, `--base00`, `--secondary02`).
+- **Options considered:** None presented by the coach. The rename was the student's own initiative.
+- **Decision & justification:** Renamed tokens to the hyphenated scheme. Justification: readability of the tokens.
+- **Concepts explained:** None.
+- **TODO:** Confirm two value changes were intended: `Image` outline `--secondary-02` → `--secondary-03`, and IconButton hover/focus outline `--base-00` → `--base-01`. Transition in `ButtonDefault` is now inline `0.3s ease` instead of a token; record the reason if it stays.

@@ -9,14 +9,15 @@ Write unit tests in the same phase as the code they cover, not at the end.
 Для избежания цикличных зависимостей,
 src
 
-- /constants <- not now
+- /assets <- none
+- /constants <- assets
 - /types <- constants
 - /context <- constants, types
 - /hooks (new) <- constants, types, context
-- /component <- constants, types, context hooks
+- /components <- constants, types, context hooks
 - /state template
 - /styles <- none
-- App.ts <- Точка входа, импортирует все, сам импортируется в main и тесты
+- App.tsx <- Точка входа, импортирует все, сам импортируется в main и тесты
 
 ## Phase 0 — Baseline
 
