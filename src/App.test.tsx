@@ -1,12 +1,18 @@
 import { render, screen } from '@testing-library/react';
 import { App } from './App';
 import { APP_TITLE } from '~constants';
+import { ThemeProvider } from '~context';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see docs/TASK.md, Feature 8).
+const app = (
+  <ThemeProvider>
+    <App />
+  </ThemeProvider>
+);
+
 describe('App', () => {
   it('renders the starting heading', () => {
-    render(<App />);
+    render(app);
+
     expect(screen.getByRole('heading', { name: APP_TITLE })).toBeInTheDocument();
   });
 });
