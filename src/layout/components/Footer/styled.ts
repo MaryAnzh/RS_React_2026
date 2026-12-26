@@ -5,7 +5,7 @@ export const FooterWrap = styled.footer`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: var(--base03);
-  padding: var(--s-3) var(--s-4);
-  gap: var(--s-4);
+  background-color: var(--base-03);
+  padding: var(--size-3) var(--size-4);
+  gap: var(--size-4);
 `;
