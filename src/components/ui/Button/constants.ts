@@ -2,15 +2,15 @@ import { LG, MD, SM, XS } from '~constants';
 
 export const BUTTON_SIZES = {
   [LG]: {
-    height: '40px',
-    paddingVertical: '10px',
+    height: 'auto',
+    paddingVertical: '12px',
     paddingHorizontal: '16px',
     gap: '6px',
     borderRadius: '12px',
   },
   [MD]: {
-    height: '32px',
-    paddingVertical: '8px',
+    height: 'auto',
+    paddingVertical: '12px',
     paddingHorizontal: '16px',
     gap: '6px',
     borderRadius: '8px',
