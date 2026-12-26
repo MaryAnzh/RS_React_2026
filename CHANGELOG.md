@@ -287,3 +287,35 @@
 - **Decision & justification:** Declined by student — no decision made; the student does not want to decide this point.
 - **Concepts explained:** None.
 - **TODO:** Open. Resolve before any store code for Phase 7.
+
+## 2026-12-26 — Phase 6: router (justification from PLAN)
+
+- **Did:** No code in this entry. TanStack Router is used for the routes in `src/router/`.
+- **Options considered:** React Router, TanStack Router, no router (see D10, 2026-12-22).
+- **Decision & justification:** TanStack Router. Justification (student's words): опыт работы с ним (experience working with it).
+- **Concepts explained:** None.
+- **TODO:** None.
+
+## 2026-12-26 — Phase 6: layout and Nav moved from Task 2
+
+- **Did:** Folders `layout` and `Nav` (Header, Footer, Nav, ComponentLoader) moved from Task 2 into this project.
+- **Options considered:** Not presented at the time of the move. Recorded from the PLAN note. The PLAN item was written for the "no router" branch, which did not apply.
+- **Decision & justification:** Move from Task 2. Justification (student's words): экономия времени (saves time).
+- **Concepts explained:** None.
+- **TODO:** Layer placement of `Nav` is still open (see the entry on `Nav`).
+
+## 2026-12-26 — Phase 6: temporary page set, justification
+
+- **Did:** No code. Adds the justification status for the entry "Phase 6: temporary page set".
+- **Options considered:** See the entry "Phase 6: temporary page set" above.
+- **Decision & justification:** Declined by student — the only reason given is that the student decided this way ("потому что студент так решил"). No task-specific reason was given. Justification still owed.
+- **Concepts explained:** None.
+- **TODO:** Revisit the page set during Phases 6–8.
+
+## 2026-12-26 — Phase 6: closed
+
+- **Did:** Phase 6 is closed by the student. Current state: TanStack Router with the routes for catalogue, product and cart, the 404 fallback, and the layout moved from Task 2.
+- **Options considered:** None in this entry.
+- **Decision & justification:** Closed by student. Justification: none given beyond the closure.
+- **Concepts explained:** None.
+- **TODO:** Placeholder pages are replaced when the real UI is built (Phases 7–8). Open items are in the earlier entries.

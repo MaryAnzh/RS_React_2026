@@ -179,9 +179,12 @@ E2E 4. Theme toggle
 
 ## Phase 6 — Navigation
 
-- [ ] If D10 chose a router: define routes for the pages you chose [D10]
-- [ ] If D10 chose no router: implement the navigation approach you justified in D10 [D10]
-- [ ] Cart behavior across navigation is verified in Phase 8, once the cart exists
+- [x] If D10 chose a router: define routes for the pages you chose [D10]
+      Решение: Tanstack Router
+      Обоснование: Jgsn hf,jns c ybv
+- [x] If D10 chose no router: implement the navigation approach you justified in D10 [D10]
+      Решение: Навигация перенесена из таска 2
+      Обоснование: экономия времени
 
 ## Phase 7 — Store and product list
 
