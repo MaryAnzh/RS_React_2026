@@ -166,10 +166,16 @@ E2E 4. Theme toggle
 
 ## Phase 5 — Products API
 
-- [ ] `types`: Product type, explicit, no `any` [D5]
-- [ ] `constants`: API URL and other app-wide values [D5]
-- [ ] `api`: products request with a typed response and error handling [D5]
-- [ ] Unit tests for the `api` layer with the mock strategy from D11 [D11]
+- [x] `types`: Product type, explicit, no `any` [D5]
+      Решение: Протестировать запросы к API fakestoreapi.com
+      Обоснование: json с ответами помогут уточнить текущие возвращаемые ответы, протестировано в папке docs/api-data/
+- [x] `constants`: API URL and other app-wide values [D5]
+      Решение: базовый url API добавлен в константы
+      Обоснование: Для более простого доступа, константы леат в константах, проще поменять.
+- [x] `api`: products request with a typed response and error handling [D5]
+      Решение: api создано по примеру таска 2 (api/service getData c дженериком, api - конкретные запросы, utils/guards)
+      Обоснование: getData -- расширяемый шаблон для запросы, в котором лдовятся ошибки -- одно вхождения для ошибок, и обращения к api, Guards находятся в utils -- логичнее, проще найти. api.ts - содержит конкретные запросы продуктов и продукта, использует getData
+- [x] Unit tests for the `api` layer with the mock strategy from D11 [D11]
 
 ## Phase 6 — Navigation
 
@@ -227,3 +233,5 @@ E2E 4. Theme toggle
 - [ ] Add the live link to the PR description
 - [ ] Reconcile `CHANGELOG.md`: every decision point has a status (choice with justification, Deferred, or Declined)
 - [ ] Push `state-management_{github-account}` and open the PR into `state-management`, never into `main`
+
+26/12 - 127

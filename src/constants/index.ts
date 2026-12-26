@@ -13,3 +13,4 @@ export {
   SM,
   XS,
 } from './common';
+export { BASE_URL } from './api';

@@ -5,3 +5,10 @@ export type {
   KeysTemplateType,
   ButtonColorVariantType,
 } from './common';
+export type {
+  ProductRatingType,
+  ProductType,
+  ApiErrorType,
+  ApiResponseType,
+  ProductsParamsPayloadType,
+} from './api';

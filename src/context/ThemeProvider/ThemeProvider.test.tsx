@@ -58,7 +58,7 @@ describe('ThemeProvider', () => {
     expect(screen.getByLabelText(labelText)).toHaveTextContent(DARK);
     expect(document.documentElement).toHaveAttribute('data-theme', DARK);
 
-    await user.click(screen.getByRole('button', { name: 'Toggle' }));
+    await user.click(screen.getByRole('button', { name: buttonName }));
 
     expect(screen.getByLabelText('Current theme')).toHaveTextContent(LIGHT);
     expect(document.documentElement).toHaveAttribute('data-theme', LIGHT);

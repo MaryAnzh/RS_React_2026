@@ -215,3 +215,27 @@
 - **Decision & justification:** Renamed tokens to the hyphenated scheme. Justification: readability of the tokens.
 - **Concepts explained:** None.
 - **TODO:** Confirm two value changes were intended: `Image` outline `--secondary-02` → `--secondary-03`, and IconButton hover/focus outline `--base-00` → `--base-01`. Transition in `ButtonDefault` is now inline `0.3s ease` instead of a token; record the reason if it stays.
+
+## 2026-12-24 — Phase 5: how `getData` reports an aborted request
+
+- **Did:** Changed `getData` in `src/api/service/service.ts` to detect `AbortError` and return a message `ABORT_ERROR` instead of the network error. Added a test in `service.test.ts`. The code still returns `status: "error"` for this case. The chosen option (a separate response status) is not in `ApiResponseType` yet.
+- **Options considered:** (A) A separate status in the response for an aborted request. (B) Rethrow `AbortError` and ignore it in the caller. (C) Keep the abort mapped to the network error. Criteria: what the UI shows to the user, whether the `status` branching stays exhaustive, what the test proves. Reading: MDN `AbortController` and `fetch` with `signal` (not yet in `docs/`).
+- **Decision & justification:** (A) A separate status. Justification (student's words): a clear, human-readable error shown in the UI; this is a training project, so it is acceptable.
+- **Concepts explained:** `fetch` rejects with an `AbortError` (a `DOMException`) when its signal aborts. A discriminated union narrows by `status`, so a new status must be handled wherever the status is checked.
+- **TODO:** Align the code with the decision: add the aborted status to `ApiResponseType` in `src/types/api.ts` and handle it in the UI. Rename `describe("getData-2")` in `service.test.ts`. Open, not yet decided: the network-failure message currently includes the 429 text for any `fetch` rejection (`service.ts`).
+
+## 2026-12-24 — Phase 5: aborted request, final choice
+
+- **Did:** No code change in this entry. Records the final choice for `src/api/service/service.ts`, which returns `status: "error"` with the `ABORT_ERROR` message on abort.
+- **Options considered:** As in the entry "how `getData` reports an aborted request" above: (A) a separate response status, (B) rethrow and ignore in the caller, (C) the network error.
+- **Decision & justification:** A separate error from `getData` (`ABORT_ERROR`, not `NETWORK_ERROR`), shown by the UI later. Justification (student's words): the UI will display it as its own error.
+- **Concepts explained:** None new.
+- **TODO:** No `aborted` status is added to `ApiResponseType`; this entry replaces the earlier TODO about it. UI display is deferred. Rename `describe("getData-2")` in `service.test.ts` is still open. The network-failure message that includes the 429 text is still open.
+
+## 2026-12-26 — Phase 6: temporary page set
+
+- **Did:** No code. Records the temporary page set for Phase 6: product catalogue, product page, cart, and a 404 fallback (three pages plus the fallback).
+- **Options considered:** Which pages exist: list only / list + product page / list + separate cart page; and whether unknown URLs get a 404 page. Criteria: what Feature 4 needs (the summary persists across navigation), which pages the E2E journeys move between, and the cost of each route. Reading: `docs/router.md`, TanStack Router quick start.
+- **Decision & justification:** Temporary set chosen by student: three pages (catalogue, product, cart) plus 404. Declined by student — choice made, reason not given. Justification still owed.
+- **Concepts explained:** None.
+- **TODO:** Student to give the reason behind the choice in one line, in her own words. Revisit the set during Phases 6–8. Record any page that is removed as a new entry.

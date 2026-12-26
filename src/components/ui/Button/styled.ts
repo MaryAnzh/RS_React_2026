@@ -5,8 +5,9 @@ import type { ButtonStyleProps } from './types';
 import { BUTTON_COLOR, BUTTON_SIZES } from './constants';
 import { ButtonDefault } from './styled-base';
 import { buttonActions } from './styled-actions';
+import { PRIMARY } from '~constants';
 export const ButtonWrap = styled(ButtonDefault)<ButtonStyleProps>`
-  ${({ colorVariant = 'PRIMARY', buttonWidth = 'fit-content', size = 'MD', rotate = 0 }) => {
+  ${({ colorVariant = PRIMARY, buttonWidth = 'fit-content', size = 'MD', rotate = 0 }) => {
     const { height, borderRadius, paddingHorizontal, paddingVertical } = BUTTON_SIZES[size];
     const {
       bg,
