@@ -33,15 +33,15 @@ describe('ThemeProvider', () => {
     delete document.documentElement.dataset.theme;
   });
 
-  it('provides the light theme by default', () => {
+  it('provides the dark theme by default', () => {
     render(
       <ThemeProvider>
         <ThemeConsumer />
       </ThemeProvider>,
     );
 
-    expect(screen.getByLabelText(labelText)).toHaveTextContent(LIGHT);
-    expect(document.documentElement).toHaveAttribute('data-theme', LIGHT);
+    expect(screen.getByLabelText(labelText)).toHaveTextContent(DARK);
+    expect(document.documentElement).toHaveAttribute('data-theme', DARK);
   });
 
   it('toggles the theme and updates the html attribute', async () => {
@@ -55,12 +55,12 @@ describe('ThemeProvider', () => {
 
     await user.click(screen.getByRole('button', { name: buttonName }));
 
-    expect(screen.getByLabelText(labelText)).toHaveTextContent(DARK);
-    expect(document.documentElement).toHaveAttribute('data-theme', DARK);
+    expect(screen.getByLabelText(labelText)).toHaveTextContent(LIGHT);
+    expect(document.documentElement).toHaveAttribute('data-theme', LIGHT);
 
     await user.click(screen.getByRole('button', { name: buttonName }));
 
-    expect(screen.getByLabelText('Current theme')).toHaveTextContent(LIGHT);
-    expect(document.documentElement).toHaveAttribute('data-theme', LIGHT);
+    expect(screen.getByLabelText(labelText)).toHaveTextContent(DARK);
+    expect(document.documentElement).toHaveAttribute('data-theme', DARK);
   });
 });

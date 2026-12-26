@@ -12,7 +12,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={TOGGLE_THEME}
-      aria-pressed={theme === DARK}
+      aria-pressed={theme === LIGHT}
     />
   );
 }

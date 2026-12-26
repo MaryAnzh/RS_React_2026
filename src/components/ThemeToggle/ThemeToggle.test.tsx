@@ -21,24 +21,6 @@ describe('ThemeToggle', () => {
     const user = userEvent.setup();
 
     vi.mocked(useTheme).mockReturnValue({
-      theme: LIGHT,
-      toggleTheme,
-    });
-
-    render(<ThemeToggle />);
-
-    const button = screen.getByRole('button', { name: TOGGLE_THEME });
-
-    expect(button).toHaveTextContent(DARK);
-    expect(button).toHaveAttribute('aria-pressed', 'false');
-
-    await user.click(button);
-
-    expect(toggleTheme).toHaveBeenCalledOnce();
-  });
-
-  it('renders dark theme state', () => {
-    vi.mocked(useTheme).mockReturnValue({
       theme: DARK,
       toggleTheme,
     });
@@ -48,6 +30,24 @@ describe('ThemeToggle', () => {
     const button = screen.getByRole('button', { name: TOGGLE_THEME });
 
     expect(button).toHaveTextContent(LIGHT);
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+
+    await user.click(button);
+
+    expect(toggleTheme).toHaveBeenCalledOnce();
+  });
+
+  it('renders dark theme state', () => {
+    vi.mocked(useTheme).mockReturnValue({
+      theme: LIGHT,
+      toggleTheme,
+    });
+
+    render(<ThemeToggle />);
+
+    const button = screen.getByRole('button', { name: TOGGLE_THEME });
+
+    expect(button).toHaveTextContent(DARK);
     expect(button).toHaveAttribute('aria-pressed', 'true');
   });
 });
