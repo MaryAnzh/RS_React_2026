@@ -12,4 +12,5 @@ export type TypographyComponentProps = {
   onClick?: () => void;
   as?: ElementType;
   role?: string;
+  maxLines?: number;
 };

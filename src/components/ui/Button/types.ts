@@ -13,4 +13,5 @@ export type ButtonStyleProps = {
 export type ButtonProps = ButtonStyleProps & {
   text?: string;
   iconName?: IconPickerType;
+  linkTo?: string;
 } & ButtonHTMLAttributes<HTMLButtonElement>;

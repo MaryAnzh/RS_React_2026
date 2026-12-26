@@ -5,14 +5,16 @@ import {
   redirect,
   type RouterHistory,
 } from '@tanstack/react-router';
+import { useShopStore } from '~state';
 
 import { ROUTES } from '~constants';
 import { Layout } from '~layout';
-import { NotFoundPage } from '~pages';
+import { NotFoundPage, Products } from '~pages';
 
 const rootRoute = createRootRoute({
   component: Layout,
   notFoundComponent: NotFoundPage,
+  loader: () => useShopStore.getState().loadProducts(),
 });
 
 const { PRODUCTS, BASKET, PRODUCT } = ROUTES;
@@ -28,7 +30,7 @@ const indexRoute = createRoute({
 const ProductRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: PRODUCTS.path,
-  component: () => <h2>{PRODUCTS.name}</h2>,
+  component: Products,
 });
 
 const productDetailRoute = createRoute({

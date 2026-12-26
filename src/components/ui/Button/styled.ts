@@ -7,7 +7,12 @@ import { ButtonDefault } from './styled-base';
 import { buttonActions } from './styled-actions';
 import { PRIMARY } from '~constants';
 export const ButtonWrap = styled(ButtonDefault)<ButtonStyleProps>`
-  ${({ colorVariant = PRIMARY, buttonWidth = 'fit-content', size = 'MD', rotate = 0 }) => {
+  position: relative ${({
+    colorVariant = PRIMARY,
+    buttonWidth = 'fit-content',
+    size = 'MD',
+    rotate = 0,
+  }) => {
     const { height, borderRadius, paddingHorizontal, paddingVertical } = BUTTON_SIZES[size];
     const {
       bg,
@@ -37,9 +42,7 @@ export const ButtonWrap = styled(ButtonDefault)<ButtonStyleProps>`
       transform-origin: center;
       transform: rotate(${rotate}deg);
     `;
-  }}
-
-  svg {
+  }} svg {
     height: var(--size-1-2);
   }
 
@@ -79,5 +82,14 @@ export const ButtonWrap = styled(ButtonDefault)<ButtonStyleProps>`
   transition: 0.3s ease;
   span {
     color: inherit;
+  }
+  a {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: transparent;
   }
 `;

@@ -8,8 +8,6 @@ export const ImageWrap = styled.div`
   align-items: center;
   justify-content: center;
   border-radius: var(--size-1);
-  outline: 1px solid var(--secondary-03);
-  outline-offset: -1px;
   overflow: hidden;
 `;
 

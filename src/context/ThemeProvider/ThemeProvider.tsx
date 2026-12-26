@@ -6,7 +6,7 @@ import type { ThemesType } from '~types';
 import { ThemeContext } from '../ThemeContext';
 
 export function ThemeProvider({ children }: PropsWithChildren) {
-  const [theme, setTheme] = useState<ThemesType>(LIGHT);
+  const [theme, setTheme] = useState<ThemesType>(DARK);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === LIGHT ? DARK : LIGHT));
