@@ -53,6 +53,9 @@ export default defineConfig({
       '~api': fileURLToPath(new URL('./src/api', import.meta.url)),
       '~state': fileURLToPath(new URL('./src/state', import.meta.url)),
       '~components': fileURLToPath(new URL('./src/components', import.meta.url)),
+      '~layout': fileURLToPath(new URL('./src/layout', import.meta.url)),
+      '~router': fileURLToPath(new URL('./src/router', import.meta.url)),
+      '~pages': fileURLToPath(new URL('./src/pages', import.meta.url)),
     },
   },
 });

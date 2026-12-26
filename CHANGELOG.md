@@ -239,3 +239,51 @@
 - **Decision & justification:** Temporary set chosen by student: three pages (catalogue, product, cart) plus 404. Declined by student — choice made, reason not given. Justification still owed.
 - **Concepts explained:** None.
 - **TODO:** Student to give the reason behind the choice in one line, in her own words. Revisit the set during Phases 6–8. Record any page that is removed as a new entry.
+
+## 2026-12-26 — Phase 6: heading of the product page
+
+- **Did:** Placeholder heading of the product route uses `ROUTES.PRODUCT.name` in `src/router/routeTree.tsx`. The literal "Product detail" is removed from the route and from `App.test.tsx`.
+- **Options considered:** (a) text constant in `dictionary.ts`; (b) `ROUTES.PRODUCT.name`; (c) keep the literal until the real product page exists.
+- **Decision & justification:** (b) `ROUTES.PRODUCT.name`. Declined by student — chose option b but gave no reason. Justification still owed.
+- **Concepts explained:** None.
+- **TODO:** Revisit when the real product page UI is built.
+
+## 2026-12-26 — Layer rules: scope and placement of layout, pages, router
+
+- **Did:** No code change. Import rules apply only to folders inside `src`; library imports are not counted. `layout` and `pages` may import every layer below them. `router` may import `layout` and `pages`, and the layers below them.
+- **Options considered:** Rules for internal folders only vs. including library imports; placement of `layout`, `pages` and `router` relative to the lower layers (reference: the layer spec from D1).
+- **Decision & justification:** Internal folders only; `layout` and `pages` above the lower layers; `router` above `layout` and `pages`. Declined by student — decision made, justification still owed.
+- **Concepts explained:** None.
+- **TODO:** Decide whether to write the scope and placement into the docs.
+
+## 2026-12-26 — Phase 5: mocking fetch in service tests
+
+- **Did:** `service.test.ts` mocks the network with `vi.stubGlobal('fetch', fetchMock)` and sets a response per case with `fetchMock.mockResolvedValueOnce(...)`.
+- **Options considered:** Not restated here; the choice is taken from the student's decision as it is in code.
+- **Decision & justification:** `vi.stubGlobal` with a `fetchMock`. Declined by student — decision made, justification still owed.
+- **Concepts explained:** None.
+- **TODO:** The abort case is still missing from `service.test.ts`.
+
+## 2026-12-26 — Open decision: placement of `Nav`
+
+- **Did:** No code change. `Nav` stays in `src/components/ui/Nav`, where it is now.
+- **Options considered:** (a) keep in `components/ui`, accepting a router dependency in the base layer; (b) move to `components/` next to `ThemeToggle`. Criteria: what belongs in `components/ui` under the layer spec, and whether the base layer may depend on the router.
+- **Decision & justification:** Declined by student — no decision made; the student does not want to decide this point.
+- **Concepts explained:** None.
+- **TODO:** Open. Revisit if the layer rules change.
+
+## 2026-12-26 — Open decision: order of HTTP status check and JSON parsing in `getData`
+
+- **Did:** No code change. `getData` in `service.ts` currently parses JSON before it checks `response.ok`.
+- **Options considered:** Check status first, then parse; or parse first, then check status. Criteria: what the error message shows for a non-JSON error page (for example 502), and what the tests need to prove.
+- **Decision & justification:** Declined by student — no decision made; the student does not want to decide this point.
+- **Concepts explained:** None.
+- **TODO:** Open. Test cases for non-JSON 500 and 502 responses depend on this.
+
+## 2026-12-26 — Open decision: derived selectors vs. stored totals (D7 vs. Phase 7)
+
+- **Did:** No code change.
+- **Options considered:** The D7 entry from 2026-12-22 stores totals and count in the store. Phase 7 of `docs/PLAN.md` asks for derived selectors. Criteria: what is server data vs. client state, and what is derived rather than stored (see D7).
+- **Decision & justification:** Declined by student — no decision made; the student does not want to decide this point.
+- **Concepts explained:** None.
+- **TODO:** Open. Resolve before any store code for Phase 7.

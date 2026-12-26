@@ -14,3 +14,4 @@ export {
   XS,
 } from './common';
 export { BASE_URL } from './api';
+export { ROUTES, ROUTES_ARRAY } from './router';

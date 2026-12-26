@@ -12,6 +12,8 @@ export const {
   THE_NOTHING_HERE,
   DISC,
   ASC,
+  PAGE_NOT_FOUND,
+  GO_TO_CATALOG,
 } = {
   APP_TITLE: 'Mini-shop — Task 3',
   TOGGLE_THEME: 'Toggle theme',
@@ -26,4 +28,6 @@ export const {
   THE_NOTHING_HERE: 'There is nothing here',
   DISC: 'desc',
   ASC: 'asc',
+  PAGE_NOT_FOUND: 'Page not found',
+  GO_TO_CATALOG: 'Go to catalog',
 } as const;

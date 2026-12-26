@@ -1,5 +1,9 @@
 # RS React — Task 3 starter (State Management + Context)
 
+## Deploy: https://react-state-t3-maryanzh.netlify.app
+
+---
+
 A pre-configured starter for **Task 3** of the RS School React course (AI era). You build a small
 **Mini-shop** — a product list, a cart with quantities and totals, and a light/dark theme switch — with a
 **global store** (Redux Toolkit or Zustand), **React Context** for the theme, unit tests, and
