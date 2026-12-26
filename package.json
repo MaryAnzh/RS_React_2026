@@ -27,7 +27,8 @@
     "@emotion/styled": "^11.14.1",
     "@tanstack/react-router": "^1.171.0",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

@@ -1,6 +1,6 @@
 import { BASE_URL } from '~constants';
 import type { ApiResponseType, ProductsParamsPayloadType, ProductType } from '~types';
-import { isProduct, isProducts, isCategories } from '~utils';
+import { isProducts } from '~utils';
 
 import { getData } from './service';
 
@@ -23,12 +23,3 @@ export const getProducts = (
   const suffix = query.toString() ? `?${query}` : '';
   return getData(`${BASE_URL}/products${suffix}`, isProducts, signal);
 };
-
-export const getProduct = (
-  id: number,
-  signal?: AbortSignal,
-): Promise<ApiResponseType<ProductType>> =>
-  getData(`${BASE_URL}/products/${id}`, isProduct, signal);
-
-export const getCategories = (signal?: AbortSignal): Promise<ApiResponseType<string[]>> =>
-  getData(`${BASE_URL}/products/categories`, isCategories, signal);

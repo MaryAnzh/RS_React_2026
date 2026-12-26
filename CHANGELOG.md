@@ -319,3 +319,43 @@
 - **Decision & justification:** Closed by student. Justification: none given beyond the closure.
 - **Concepts explained:** None.
 - **TODO:** Placeholder pages are replaced when the real UI is built (Phases 7–8). Open items are in the earlier entries.
+
+## 2026-12-26 — Phase 7: products kept in the store
+
+- **Did:** No code. Decision recorded for the cart store.
+- **Options considered:** Products in the store vs. kept in the list component (criteria: TASK Feature 3 title "Products + cart in the store"; whether navigation re-requests the list).
+- **Decision & justification:** Products are loaded on page load and kept in the store; they are not requested again on navigation. Justification (student's words): заголовок Feature 3 «Products + cart in the store» теперь выполнен; раз продукты в store, запрос при добавлении не нужен (the Feature 3 title is now met; with products in the store, adding to the cart needs no request).
+- **Concepts explained:** None.
+- **TODO:** Supersedes the part of D7 (2026-12-22) that kept products local to the list, and the step "request the product from the API on add". Persistence contents (D9) still open.
+
+## 2026-12-26 — Phase 7: quantity 0 removes the item
+
+- **Did:** No code. Decision recorded for the cart store.
+- **Options considered:** Quantity 0 removes the item vs. a separate remove action only (criteria: TASK Feature 3 "add / remove / change quantity"; PLAN Phase 2 "Invalid quantity" test).
+- **Decision & justification:** Quantity 0 removes the item. Justification (student's words): закрывает один случай из «Invalid quantity» и совпадает с удалением (covers one case of "Invalid quantity" and matches the remove action).
+- **Concepts explained:** None.
+- **TODO:** None.
+
+## 2026-12-26 — Phase 7: totals stored or computed (still open)
+
+- **Did:** No code change.
+- **Options considered:** Totals stored in the store vs. computed by a selector (criteria: TASK Feature 4 "item count and totals"; Feature 7 persistence; when totals change; testability).
+- **Decision & justification:** Declined by student — no decision made. The student stated both "total cost stored" and "total price computed by a selector" in the chat; the final answer was not given.
+- **Concepts explained:** None.
+- **TODO:** Open. Resolve before any store code for totals in Phase 7.
+
+## 2026-12-26 — Sorting and filtering of products via the API
+
+- **Did:** No code.
+- **Options considered:** Sorting and filtering in the API request (query parameters) vs. on the client. Not compared in this session.
+- **Decision & justification:** Deferred by student — "оставим на потом, вдруг хватит времени и это будет именно моя фича" (leave it for later; if there is time, it will be the student's own feature).
+- **Concepts explained:** None.
+- **TODO:** Revisit only if time allows after the core Features 1–9 are done.
+
+## 2026-12-26 — Phase 7: totals computed, not stored
+
+- **Did:** No code. Decision recorded for the cart store.
+- **Options considered:** Totals stored in the store vs. computed by a selector (criteria: TASK Feature 4 "item count and totals"; Feature 7 persistence; when totals change; testability).
+- **Decision & justification:** Totals are computed by a selector, not stored. Justification (student's words): я попробую вычислять итоги, посмотрим, получится ли (I will try computing totals and see whether it works).
+- **Concepts explained:** None.
+- **TODO:** Resolves the open entry "totals stored or computed (still open)" from the same date. If the trial fails, log a new decision with the reason. Check during the trial: the summary updates after add, remove and quantity change; totals are covered by a unit test. Persistence contents (D9) still open.

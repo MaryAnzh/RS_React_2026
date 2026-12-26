@@ -1,1 +1,1 @@
-export { getProducts, getProduct, getCategories } from './api';
+export { getProducts } from './api';
