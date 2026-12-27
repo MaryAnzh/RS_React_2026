@@ -51,19 +51,18 @@ export const ButtonWrap = styled(ButtonDefault)<ButtonStyleProps>`
     css`
       width: var(--size-4);
       height: var(--size-4);
-      border-radius: 50%;
+      border-radius: 6px;
       padding: 0;
       margin: 0;
       border: none;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 1rem;
       outline: 1px solid var(--base-01);
       overflow: hidden;
 
       svg {
-        height: 12px;
+        height: var(--size-2);
         width: auto;
       }
 

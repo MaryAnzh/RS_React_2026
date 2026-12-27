@@ -9,7 +9,7 @@ import { useShopStore } from '~state';
 
 import { ROUTES } from '~constants';
 import { Layout } from '~layout';
-import { NotFoundPage, Products } from '~pages';
+import { BasketPage, NotFoundPage, Products } from '~pages';
 
 const rootRoute = createRootRoute({
   component: Layout,
@@ -42,7 +42,7 @@ const productDetailRoute = createRoute({
 const basketRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: BASKET.path,
-  component: () => <h2>{BASKET.name}</h2>,
+  component: BasketPage,
 });
 
 export const routeTree = rootRoute.addChildren([

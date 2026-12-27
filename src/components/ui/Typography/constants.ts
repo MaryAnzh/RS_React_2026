@@ -28,7 +28,7 @@ export const TYPOGRAPHY_STYLES = {
   },
   'heading-sm': {
     size: '24px',
-    lineHeight: '32px',
+    lineHeight: '40px',
     weight: 600,
     media: {
       size: '20px',
@@ -37,7 +37,7 @@ export const TYPOGRAPHY_STYLES = {
   },
   'body-xl': {
     size: '22px',
-    lineHeight: '28px',
+    lineHeight: '32px',
     weight: 400,
     media: {
       size: '18px',
@@ -46,7 +46,7 @@ export const TYPOGRAPHY_STYLES = {
   },
   'body-lg': {
     size: '18px',
-    lineHeight: '22px',
+    lineHeight: '30px',
     weight: 400,
     media: {
       size: '16px',
@@ -56,7 +56,7 @@ export const TYPOGRAPHY_STYLES = {
   /* default */
   'body-md': {
     size: '16px',
-    lineHeight: '20px',
+    lineHeight: '28px',
     weight: 400,
     media: {
       size: '14px',
@@ -65,7 +65,7 @@ export const TYPOGRAPHY_STYLES = {
   },
   'body-sm': {
     size: '14px',
-    lineHeight: '18px',
+    lineHeight: '24px',
     weight: 400,
     media: {
       size: '12px',
@@ -74,16 +74,16 @@ export const TYPOGRAPHY_STYLES = {
   },
   'text-lg': {
     size: '12px',
-    lineHeight: '16px',
+    lineHeight: '20px',
     weight: 400,
     media: {
       size: '10px',
-      lineHeight: '14px',
+      lineHeight: '20px',
     },
   },
   'text-md': {
     size: '10px',
-    lineHeight: '14px',
+    lineHeight: '18px',
     weight: 400,
     media: {
       size: '8px',
@@ -92,7 +92,7 @@ export const TYPOGRAPHY_STYLES = {
   },
   'text-sm': {
     size: '8px',
-    lineHeight: '12px',
+    lineHeight: '16px',
     weight: 400,
     media: {
       size: '8px',
