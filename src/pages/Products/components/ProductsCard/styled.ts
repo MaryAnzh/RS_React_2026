@@ -40,6 +40,7 @@ export const StockTag = styled(Typography)`
   top: var(--size-2);
   right: var(--size-2);
   display: flex;
+  align-items: center;
   gap: var(--size-1);
   background-color: var(--base-03);
   padding: var(--size-1);

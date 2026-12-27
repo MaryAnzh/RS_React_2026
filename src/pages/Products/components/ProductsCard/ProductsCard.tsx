@@ -28,7 +28,12 @@ export function ProductCard({
       </Typography>
       <Button colorVariant="PRIMARY" text="Detail" linkTo={`/products/${id}`} />
       {quantity > 0 ? (
-        <QuantityControl quantity={quantity} onAdd={onAdd} onRemove={onRemove} />
+        <QuantityControl
+          disabled={!inStock}
+          quantity={quantity}
+          onAdd={onAdd}
+          onRemove={onRemove}
+        />
       ) : (
         <Button iconName="basket" colorVariant="ACCENT" text="Add to Cart" onClick={onAdd} />
       )}

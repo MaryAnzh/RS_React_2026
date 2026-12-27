@@ -407,3 +407,11 @@
 - **Decision & justification:** Set quantity to the available stock and show a message that the number of items went down. Justification (student's words): это как в жизни.
 - **Concepts explained:** None.
 - **TODO:** Decide the message text and where it is shown; decide what happens when available stock is 0; D9 (what goes to localStorage) is still open.
+
+## 2026-12-27 — Phase 7: "+" blocked at zero stock
+
+- **Did:** "+" is disabled when the remaining stock is 0 (`QuantityControl` `disabled` prop, set from `ProductsCard` as `disabled={!inStock}`). Replaces the earlier Deferred entry for this point.
+- **Options considered:** block "+" in advance vs show a popup on click.
+- **Decision & justification:** Block "+" at zero stock. Declined by student — chose this option, justification still owed.
+- **Concepts explained:** None.
+- **TODO:** Disabled state is only shown by opacity 0.8 (`src/components/ui/Button/styled-base.ts`, line 20). Behaviour for stock 0 with items already in the cart after reload is still open. The 5000 total limit is not implemented.
