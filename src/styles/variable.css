@@ -63,6 +63,7 @@
   --text-secondary: var(--secondary-01);
   --card-bg: var(--base-01);
   --border-color: var(--base-03);
+  --box-shadow: 4px 4px 4px rgba(54, 86, 122, 0.3);
 }
 
 :root[data-theme='dark'] {
@@ -88,4 +89,5 @@
   --text-secondary: var(--secondary-01);
   --card-bg: var(--base-01);
   --border-color: var(--base-03);
+  --box-shadow: 4px 4px 4px rgba(191, 205, 224, 0.3);
 }

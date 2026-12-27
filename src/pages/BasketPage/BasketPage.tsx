@@ -21,7 +21,7 @@ export function BasketPage() {
         {ROUTES.BASKET.name}
       </Typography>
       <Typography view="heading-sm" as="h3">
-        Items in your basket {count}. Total: {total} $.
+        Items in your basket {count}. Total: {total.toFixed(2)} $.
       </Typography>
       {cartItems.length > 0 ? (
         <Style.BasketItems>
