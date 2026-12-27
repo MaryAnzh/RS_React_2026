@@ -1,4 +1,4 @@
-import type { BasketProductCardProps, ProductCardProps } from './types';
+import type { BasketProductCardProps } from './types';
 import * as Style from './styled';
 
 export function BasketProductCard({
@@ -23,7 +23,7 @@ export function BasketProductCard({
         {description}
       </Style.ProductDescription>
       <Style.ProductPrice view="body-lg" as="span">
-        Price: $ {price}. Total: $ {price * quantity}
+        Price: $ {price.toFixed(2)}. Total: $ {(price * quantity).toFixed(2)}
       </Style.ProductPrice>
 
       <Style.Controls disabled={!inStock} quantity={quantity} onAdd={onAdd} onRemove={onRemove} />

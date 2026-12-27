@@ -14,6 +14,7 @@ export const {
   ASC,
   PAGE_NOT_FOUND,
   GO_TO_CATALOG,
+  EMPTY_BASKET,
 } = {
   APP_TITLE: 'Mini-shop — Task 3',
   TOGGLE_THEME: 'Toggle theme',
@@ -30,4 +31,5 @@ export const {
   ASC: 'asc',
   PAGE_NOT_FOUND: 'Page not found',
   GO_TO_CATALOG: 'Go to catalog',
+  EMPTY_BASKET: 'Your basket is empty',
 } as const;

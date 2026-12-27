@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 
-export const BasketPAgeWrap = styled.section`
+export const BasketPageWrap = styled.section`
   width: 100%;
   height: 100%;
   display: flex;

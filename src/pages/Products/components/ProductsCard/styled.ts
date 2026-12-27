@@ -49,7 +49,7 @@ export const StockTag = styled(Typography)`
   outline: 1px solid var(--secondary-02);
   outline-offset: -1px;
   font-weight: 600;
-  box-shadow: 4px 4px 4px var (--secondary-02);
+  box-shadow: 4px 4px 4px var(--secondary-02);
 
   span {
     font-weight: 700;
