@@ -8,8 +8,10 @@ export function ThemeToggle(rest: HTMLAttributes<HTMLButtonElement>) {
 
   return (
     <Button
-      text={theme === LIGHT ? DARK : LIGHT}
+      title={`Go to ${theme === LIGHT ? DARK : LIGHT} theme`}
       colorVariant={SECONDARY}
+      iconName={theme === LIGHT ? 'moon' : 'sun'}
+      IconButton
       type="button"
       onClick={toggleTheme}
       aria-label={TOGGLE_THEME}

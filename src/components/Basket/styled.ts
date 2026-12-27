@@ -19,10 +19,10 @@ export const IconWrap = styled.div`
 
 export const BasketCount = styled(Typography)`
   position: absolute;
-  width: fit-content;
-  height: 20px;
-  top: -8px;
-  right: -8px;
+  width: var(--size-4);
+  height: var(--size-4);
+  top: -16px;
+  right: -16px;
   border-radius: 50%;
   background-color: var(--accent-04);
   color: var(--white);
@@ -31,4 +31,9 @@ export const BasketCount = styled(Typography)`
   justify-content: center;
   font-weight: 200;
   padding: var(--size-05);
+`;
+
+export const BasketPrice = styled(Typography)`
+  width: var(--size-10);
+  min-width: var(--size-10);
 `;

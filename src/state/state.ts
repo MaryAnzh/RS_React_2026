@@ -1,22 +1,7 @@
-export const themes = 'themes';
 import { create } from 'zustand';
 import { getProducts } from '~api';
-import type { ProductType } from '~types';
-
-export type CartItem = { product: ProductType; quantity: number };
-export type RequestStatus = 'idle' | 'loading' | 'success' | 'error';
-
-type ShopState = {
-  products: ProductType[];
-  productsStatus: RequestStatus;
-  productsError: string | null;
-  loadProducts: () => Promise<void>;
-
-  items: Record<number, CartItem>;
-  addItem: (product: ProductType) => void;
-  removeItem: (id: number) => void;
-  setQuantity: (id: number, quantity: number) => void;
-};
+import type { CartItem, ShopState } from './types';
+import { randomStock } from '~utils';
 
 const withoutItem = (items: Record<number, CartItem>, id: number) => {
   const next = { ...items };
@@ -34,7 +19,13 @@ export const useShopStore = create<ShopState>()((set, get) => ({
     set({ productsStatus: 'loading', productsError: null });
     const response = await getProducts();
     if (response.status === 'success') {
-      set({ products: response.data, productsStatus: 'success' });
+      set({
+        products: response.data.map((product) => ({
+          ...product,
+          stock: randomStock(),
+        })),
+        productsStatus: 'success',
+      });
     } else {
       set({ productsStatus: 'error', productsError: response.error });
     }
@@ -42,23 +33,24 @@ export const useShopStore = create<ShopState>()((set, get) => ({
 
   items: {},
   addItem: (product) =>
-    set((state) => ({
-      items: {
-        ...state.items,
-        [product.id]: {
-          product,
-          quantity: (state.items[product.id]?.quantity ?? 0) + 1,
+    set((state) => {
+      const quantity = state.items[product.id]?.quantity ?? 0;
+      if (quantity >= product.stock) return state;
+      return {
+        items: {
+          ...state.items,
+          [product.id]: { product, quantity: quantity + 1 },
         },
-      },
-    })),
+      };
+    }),
   removeItem: (id) => set((state) => ({ items: withoutItem(state.items, id) })),
   setQuantity: (id, quantity) =>
     set((state) => {
-      if (!state.items[id] || !Number.isInteger(quantity) || quantity < 0) return state;
+      const item = state.items[id];
+      if (!item || !Number.isInteger(quantity) || quantity < 0 || quantity > item.product.stock)
+        return state;
       if (quantity === 0) return { items: withoutItem(state.items, id) };
-      return {
-        items: { ...state.items, [id]: { ...state.items[id], quantity } },
-      };
+      return { items: { ...state.items, [id]: { ...item, quantity } } };
     }),
 }));
 

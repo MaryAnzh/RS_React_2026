@@ -359,3 +359,51 @@
 - **Decision & justification:** Totals are computed by a selector, not stored. Justification (student's words): я попробую вычислять итоги, посмотрим, получится ли (I will try computing totals and see whether it works).
 - **Concepts explained:** None.
 - **TODO:** Resolves the open entry "totals stored or computed (still open)" from the same date. If the trial fails, log a new decision with the reason. Check during the trial: the summary updates after add, remove and quantity change; totals are covered by a unit test. Persistence contents (D9) still open.
+
+## 2026-12-27 — Phase 7: card button replaced by quantity controller
+
+- **Did:** Decision only, no code yet.
+- **Options considered:** Keep the button and add a separate quantity control; replace the button with the +/- controller after adding; always show the +/- controller. Criteria: what the user sees right after adding, and how many elements change on each click.
+- **Decision & justification:** Replace the button with the +/- controller after adding. Justification (student's words): удобство пользования (ease of use).
+- **Concepts explained:** None.
+- **TODO:** Decide what the card shows when quantity drops to 0 (the item is removed by the store rule). Not decided yet.
+
+## 2026-12-27 — Phase 7: quantity 0 in the card
+
+- **Did:** Decision only, no code yet.
+- **Options considered:** Return the add-to-basket button at 0; keep the +/- controller showing 0; hide the card control entirely. Criteria: the store removes the item at 0, so the card must match the basket; what the user sees after the last click.
+- **Decision & justification:** At 0, remove the controller and show the add-to-basket button again. Quantity 0 removes the product from the basket automatically. Justification (student's words): удобство пользования, и обычная логика: 0 = товара нет (ease of use, and the usual logic: 0 means the product is not there).
+- **Concepts explained:** None.
+- **TODO:** Covered by unit tests for the card (button returns at 0) and the store (item removed at 0).
+
+## 2026-12-27 — Phase 7: order limits (10 per item, 5000 total)
+
+- **Did:** Decision only, no code yet. TASK.md has no limits, so this is an added rule.
+- **Options considered:** Limit per item only; limit order total only; both limits. Enforcement options (store action vs card component) and the reaction at the limit (block button, popup, silent clamp) were presented as criteria in the coaching conversation.
+- **Decision & justification:** Both limits: 10 units of one product and a 5000 total for the order. At 10 units the "+" button is blocked and a popup says the limit is reached. The same behaviour applies to the 5000 total. Justification still owed (student did not give a reason).
+- **Concepts explained:** None.
+- **TODO:** Decide where the check lives (store action or card component) and how the total limit blocks an add (the "+" that would exceed 5000). Justification owed. Unit tests for both limits and the popup.
+
+## 2026-12-27 — Phase 7: random stock 2–10 per product
+
+- **Did:** Decision only. Stock is assigned on load in state.ts (randomStock).
+- **Options considered:** Fixed cap of 10 per item vs. random stock per product. Criteria: how close the rule is to a real shop.
+- **Decision & justification:** Random stock 2–10 per product. Justification (student's words): фиксированный лимит неправильно, рандомная функция от 2 до 10 ближе к реальной ситуации.
+- **Concepts explained:** None.
+- **TODO:** Decide whether the fixed 10-per-item limit from the order-limit entry is removed, since stock already caps at 10.
+
+## 2026-12-27 — Phase 7: blocking "+" and localStorage
+
+- **Did:** Nothing yet.
+- **Options considered:** Block "+" at the limit vs. popup on attempt (order-limit entry); persist the cart in localStorage (D9).
+- **Decision & justification:** Deferred by student — will decide the "+" behaviour and localStorage later; revisit before writing code for them.
+- **Concepts explained:** None.
+- **TODO:** Revisit the "+" behaviour from the order-limit entry and D9.
+
+## 2026-12-27 — Phase 9: cart after stock changes on reload
+
+- **Did:** Decision only.
+- **Options considered:** Not presented as a list. Student's proposal: keep the item, set quantity to the available stock, and show a message that the stock went down.
+- **Decision & justification:** Set quantity to the available stock and show a message that the number of items went down. Justification (student's words): это как в жизни.
+- **Concepts explained:** None.
+- **TODO:** Decide the message text and where it is shown; decide what happens when available stock is 0; D9 (what goes to localStorage) is still open.

@@ -1,7 +1,8 @@
 import styled from '@emotion/styled';
-import { Image, MEDIA_MAX_WIDTH } from '~components';
+import { Image, MEDIA_MAX_WIDTH, Typography } from '~components';
 
 export const ProductsCardWrap = styled.article`
+  position: relative;
   width: 100%;
   display: grid;
   grid-template-rows: 360px 64px max-content max-content auto;
@@ -33,12 +34,35 @@ export const ProductsCardWrap = styled.article`
   }
 `;
 
+export const StockTag = styled(Typography)`
+  z-index: 2;
+  position: absolute;
+  top: var(--size-2);
+  right: var(--size-2);
+  display: flex;
+  gap: var(--size-1);
+  background-color: var(--base-03);
+  padding: var(--size-1);
+  border-radius: var(--size-2);
+  color: var(--secondary-02);
+  outline: 1px solid var(--secondary-02);
+  outline-offset: -1px;
+  font-weight: 600;
+  box-shadow: 4px 4px 4px var (--secondary-02);
+
+  span {
+    font-weight: 700;
+    font-size: var(--size-2);
+  }
+`;
+
 export const CardImage = styled(Image)`
   grid-column: 1 / 3;
   width: 100%;
   aspect-ratio: 1 / 1;
   border-radius: var(--size-1);
   overflow: hidden;
+  z-index: 1;
 
   img {
     width: 100%;
