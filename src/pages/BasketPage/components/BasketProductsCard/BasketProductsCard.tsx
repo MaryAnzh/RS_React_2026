@@ -55,7 +55,7 @@ export function BasketProductCard({
       <Style.CardImage src={image} alt={title} />
       <PageTitle title={title} />
       {!notice?.unavailable && !operationsDisabled && <StockTag count={inStock} />}
-      <Style.ProductDescription view="body-md" as="p" maxLines={6}>
+      <Style.ProductDescription view="body-md" as="p">
         {description}
       </Style.ProductDescription>
       <Style.ProductPrice view="body-lg" as="span">

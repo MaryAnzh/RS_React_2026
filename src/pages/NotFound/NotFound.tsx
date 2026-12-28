@@ -12,7 +12,7 @@ export function NotFoundPage() {
       <Typography as="h2" view="heading-md">
         {PAGE_NOT_FOUND}
       </Typography>
-      <Button linkTo="/" text={GO_TO_CATALOG} colorVariant="PRIMARY" />
+      <Button aria-label={GO_TO_CATALOG} linkTo="/" text={GO_TO_CATALOG} colorVariant="PRIMARY" />
     </Style.NotFoundWrap>
   );
 }

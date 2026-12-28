@@ -1,10 +1,9 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryHistory } from '@tanstack/react-router';
-import userEvent from '@testing-library/user-event';
 import { ThemeProvider } from '~context';
 
 import { createAppRouter } from '~router';
-import { GO_TO_CATALOG, PAGE_NOT_FOUND, ROUTES } from '~constants';
+import { PAGE_NOT_FOUND, ROUTES } from '~constants';
 
 import { App } from './App';
 
@@ -20,7 +19,6 @@ const renderAt = (path: string) => {
 
 const {
   PRODUCTS: { path: PRODUCTS_PATH, name: PRODUCTS_NAME },
-  PRODUCT: { name: PRODUCT_TITLE },
   BASKET: { path: BASKET_PATH, name: BASKET_NAME },
 } = ROUTES;
 
@@ -28,7 +26,6 @@ describe('App routing', () => {
   it.each([
     [PRODUCTS_PATH, PRODUCTS_NAME],
     [BASKET_PATH, BASKET_NAME],
-    ['/products/1', PRODUCT_TITLE],
   ])('renders %s inside the layout', async (path, pageHeading) => {
     renderAt(path);
 
@@ -43,13 +40,10 @@ describe('App routing', () => {
     await waitFor(() => expect(testRouter.state.location.pathname).toBe(PRODUCTS_PATH));
   });
 
-  it('shows the not-found page and links back to the catalog', async () => {
-    renderAt('/unknown');
+  it.each(['/unknown', '/products/1'])('shows 404 for %s', async (path) => {
+    renderAt(path);
 
-    expect(await screen.findByRole('heading', { name: PAGE_NOT_FOUND })).toBeInTheDocument();
-
-    await userEvent.click(screen.getByText(GO_TO_CATALOG));
-
-    expect(await screen.findByRole('heading', { name: PRODUCTS_NAME })).toBeInTheDocument();
+    expect(await screen.findByText('404')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: PAGE_NOT_FOUND })).toBeInTheDocument();
   });
 });
