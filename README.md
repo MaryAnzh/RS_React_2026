@@ -4,6 +4,24 @@
 
 ---
 
+## How it works
+
+The app loads products from FakeStore API. Each time the catalog is loaded,
+the app generates a simulated stock of 2–10 units per product.
+
+The cart is saved in `localStorage` and restored after a reload. The restored
+cart is compared with the current catalog:
+
+- If fewer units are available, the quantity is reduced and a warning is shown.
+- If a product is missing, it remains in the cart and is marked as unavailable.
+- Changes to a product's title, description, or price are shown to the user.
+
+Setting a product's quantity to zero removes it from the cart. The increase
+button is disabled when no more units are available.
+
+The app starts in dark mode. The switch in the header changes the theme;
+the selected theme is not saved between reloads.
+
 ## Why the theme is in Context and the cart is in the store
 
 The theme (and other rarely changing global values, such as the site locale) is read by many components but changes rarely, so it fits React Context.
