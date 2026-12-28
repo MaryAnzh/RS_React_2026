@@ -1,12 +1,12 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
-import { getProducts } from '~api';
-import { randomStock } from '~utils';
+import { getProducts } from "~api";
+import { randomStock } from "~utils";
 
-import type { ShopProduct, ShopState } from './types';
-import { reconcileCart } from './utils';
-import type { PersistOptions } from 'zustand/middleware';
+import type { ShopProduct, ShopState } from "./types";
+import { reconcileCart } from "./utils";
+import type { PersistOptions } from "zustand/middleware";
 
 const deleteItemFromCart = (state: ShopState, id: number) => {
   const items = { ...state.items };
@@ -19,7 +19,7 @@ const deleteItemFromCart = (state: ShopState, id: number) => {
 };
 
 const addCartItem = (state: ShopState, product: ShopProduct) => {
-  if (state.productsStatus !== 'success') return state;
+  if (state.productsStatus !== "success") return state;
 
   const current = state.products.find((item) => item.id === product.id);
   if (!current) return state;
@@ -40,7 +40,7 @@ const updateCartQuantity = (state: ShopState, id: number, quantity: number) => {
   const current = state.products.find((product) => product.id === id);
 
   if (
-    state.productsStatus !== 'success' ||
+    state.productsStatus !== "success" ||
     !item ||
     !current ||
     !Number.isInteger(quantity) ||
@@ -58,7 +58,7 @@ const updateCartQuantity = (state: ShopState, id: number, quantity: number) => {
 };
 
 const localStorageOptions = {
-  name: 'shop-cart',
+  name: "shop-cart",
 
   partialize: (state: ShopState) => ({
     items: state.items,
@@ -66,24 +66,25 @@ const localStorageOptions = {
 
   onRehydrateStorage: () => (_state, error) => {
     if (error !== undefined) {
-      console.error('Failed to restore cart from localStorage:', error);
+      console.error("Failed to restore cart from localStorage:", error);
     }
   },
-} satisfies PersistOptions<ShopState, Pick<ShopState, 'items'>>;
+} satisfies PersistOptions<ShopState, Pick<ShopState, "items">>;
 
 export const useShopStore = create<ShopState>()(
   persist(
     (set, get) => ({
       products: [],
-      productsStatus: 'idle',
+      productsStatus: "idle",
       productsError: null,
       loadProducts: async () => {
         const { productsStatus } = get();
-        if (productsStatus === 'loading' || productsStatus === 'success') return;
+        if (productsStatus === "loading" || productsStatus === "success")
+          return;
 
-        set({ productsStatus: 'loading', productsError: null });
+        set({ productsStatus: "loading", productsError: null });
         const response = await getProducts();
-        if (response.status === 'success') {
+        if (response.status === "success") {
           const products = response.data.map((product) => ({
             ...product,
             stock: randomStock(),
@@ -91,10 +92,10 @@ export const useShopStore = create<ShopState>()(
           set({
             products,
             ...reconcileCart(get().items, products),
-            productsStatus: 'success',
+            productsStatus: "success",
           });
         } else {
-          set({ productsStatus: 'error', productsError: response.error });
+          set({ productsStatus: "error", productsError: response.error });
         }
       },
 
@@ -104,10 +105,11 @@ export const useShopStore = create<ShopState>()(
       addItem: (product) => set((state) => addCartItem(state, product)),
       removeItem: (id) =>
         set((state) => {
-          if (state.productsStatus !== 'success') return state;
+          if (state.productsStatus !== "success") return state;
           return deleteItemFromCart(state, id);
         }),
-      setQuantity: (id, quantity) => set((state) => updateCartQuantity(state, id, quantity)),
+      setQuantity: (id, quantity) =>
+        set((state) => updateCartQuantity(state, id, quantity)),
     }),
     localStorageOptions,
   ),
@@ -123,6 +125,6 @@ export const selectTotalPrice = (s: ShopState) =>
 
 export const selectTotalItemPrice = (s: ShopState, id: number) => {
   const item = s.items[id];
-  if (!item) return '0';
+  if (!item) return 0;
   return (item.product.price * item.quantity).toFixed(2);
 };
