@@ -6,6 +6,7 @@ import { createAppRouter } from '~router';
 import { PAGE_NOT_FOUND, ROUTES } from '~constants';
 
 import { App } from './App';
+import { getProducts } from '~api';
 
 const renderAt = (path: string) => {
   const testRouter = createAppRouter(createMemoryHistory({ initialEntries: [path] }));
@@ -21,6 +22,17 @@ const {
   PRODUCTS: { path: PRODUCTS_PATH, name: PRODUCTS_NAME },
   BASKET: { path: BASKET_PATH, name: BASKET_NAME },
 } = ROUTES;
+
+vi.mock('~api', () => ({
+  getProducts: vi.fn(),
+}));
+
+beforeEach(() => {
+  vi.mocked(getProducts).mockResolvedValue({
+    status: 'success',
+    data: [],
+  });
+});
 
 describe('App routing', () => {
   it.each([
