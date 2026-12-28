@@ -1,37 +1,41 @@
 import { test, expect } from '@playwright/test';
 
-const dataTheme = 'data-theme';
-const lightTheme = 'light';
-const darkTheme = 'dark';
-const buttonName = 'Toggle theme';
+import { DARK, LIGHT } from '../src/constants/themes';
+import { THEME_ATTRIBUTE, TOGGLE_THEME } from '../src/constants/dictionary';
+import { mockApi } from './api.mock';
 
-test.describe('Theme toggle', () => {
-  test('switches theme attribute and CSS tokens', async ({ page }) => {
-    await page.goto('/');
+const DARK_BACKGROUND = 'rgb(11, 15, 20)';
+const LIGHT_BACKGROUND = 'rgb(255, 255, 255)';
 
-    const html = page.locator('html');
-    const toggle = page.getByRole('button', { name: buttonName });
+test.beforeEach(async ({ page }) => {
+  await mockApi(page);
+  await page.goto('/');
+});
 
-    await expect(html).toHaveAttribute(dataTheme, lightTheme);
+test('switches from dark to light and back', async ({ page }) => {
+  const html = page.locator('html');
+  const body = page.locator('body');
+  const toggle = page.getByRole('button', { name: TOGGLE_THEME });
 
-    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(html).toHaveAttribute(THEME_ATTRIBUTE, DARK);
+  await expect(body).toHaveCSS('background-color', DARK_BACKGROUND);
 
-    await toggle.click();
+  await toggle.click();
+  await expect(html).toHaveAttribute(THEME_ATTRIBUTE, LIGHT);
+  await expect(body).toHaveCSS('background-color', LIGHT_BACKGROUND);
 
-    await expect(html).toHaveAttribute(dataTheme, darkTheme);
+  await toggle.click();
+  await expect(html).toHaveAttribute(THEME_ATTRIBUTE, DARK);
+  await expect(body).toHaveCSS('background-color', DARK_BACKGROUND);
+});
 
-    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(11, 15, 20)');
-  });
+test('resets to dark after reload', async ({ page }) => {
+  const html = page.locator('html');
 
-  test('reset to light theme after reload', async ({ page }) => {
-    await page.goto('/');
+  await page.getByRole('button', { name: TOGGLE_THEME }).click();
+  await expect(html).toHaveAttribute(THEME_ATTRIBUTE, LIGHT);
 
-    await page.getByRole('button', { name: buttonName }).click();
+  await page.reload();
 
-    await expect(page.locator('html')).toHaveAttribute(dataTheme, darkTheme);
-
-    await page.reload();
-
-    await expect(page.locator('html')).toHaveAttribute(dataTheme, lightTheme);
-  });
+  await expect(html).toHaveAttribute(THEME_ATTRIBUTE, DARK);
 });

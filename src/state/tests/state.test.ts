@@ -26,6 +26,7 @@ beforeEach(() => {
     items: {},
     cartNotices: {},
   });
+  localStorage.clear();
 });
 
 afterEach(() => {
@@ -70,9 +71,13 @@ describe('loadProducts, persisted state', () => {
       },
     });
     const saved = localStorage.getItem('shop-cart');
-    expect(saved).not.toBeNull();
+
+    if (saved === null) {
+      throw new Error('Cart was not saved to localStorage');
+    }
+
     useShopStore.setState({ items: {} });
-    localStorage.setItem('shop-cart', saved!);
+    localStorage.setItem('shop-cart', saved);
     await useShopStore.persist.rehydrate();
 
     vi.spyOn(Math, 'random').mockReturnValue(0);
@@ -102,7 +107,9 @@ describe('loadProducts, persisted state', () => {
     expect(items[2].quantity).toBe(1);
     expect(cartNotices[2].unavailable).toBe(true);
   });
+});
 
+describe('loadProducts, error handling', () => {
   it('keeps the cart and blocks changes when products fail to load', async () => {
     const product = { ...sampleProduct, stock: 3 };
     useShopStore.setState({ items: { 1: { product, quantity: 1 } } });

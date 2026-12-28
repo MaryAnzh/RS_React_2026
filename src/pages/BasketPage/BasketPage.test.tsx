@@ -14,19 +14,19 @@ const product = {
   stock: 2,
 };
 
-describe('BasketPage reconciliation', () => {
-  afterEach(() => {
-    cleanup();
-    useShopStore.setState({
-      items: {},
-      cartNotices: {},
-      products: [],
-      productsStatus: 'idle',
-      productsError: null,
-    });
-    localStorage.removeItem('shop-cart');
+afterEach(() => {
+  cleanup();
+  useShopStore.setState({
+    items: {},
+    cartNotices: {},
+    products: [],
+    productsStatus: 'idle',
+    productsError: null,
   });
+  localStorage.removeItem('shop-cart');
+});
 
+describe('BasketPage reconciliation', () => {
   it('shows updated product details and notices', () => {
     useShopStore.setState({
       productsStatus: 'success',
@@ -51,7 +51,9 @@ describe('BasketPage reconciliation', () => {
     expect(screen.getByText('The product description has changed.')).toBeInTheDocument();
     expect(screen.getByText('The product price has changed.')).toBeInTheDocument();
   });
+});
 
+describe('BasketPage error handling', () => {
   it('disables cart operations when the catalog cannot be loaded', () => {
     useShopStore.setState({
       productsStatus: 'error',

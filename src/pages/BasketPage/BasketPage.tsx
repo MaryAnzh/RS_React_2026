@@ -5,6 +5,14 @@ import { useShopStore, selectTotalCount, selectTotalPrice } from '~state';
 import { BasketProductCard } from './components';
 import * as Style from './styled';
 
+function BasketPageHeader() {
+  return (
+    <Typography view="heading-md" as="h2">
+      {ROUTES.BASKET.name}
+    </Typography>
+  );
+}
+
 function AlertMessage({
   productsStatus,
   productsError,
@@ -41,14 +49,10 @@ export function BasketPage() {
   const setQuantity = useShopStore((s) => s.setQuantity);
   const removeItem = useShopStore((s) => s.removeItem);
   const productsError = useShopStore((s) => s.productsError);
-
   const cartItems = Object.values(items);
-
   return (
     <Style.BasketPageWrap>
-      <Typography view="heading-md" as="h2">
-        {ROUTES.BASKET.name}
-      </Typography>
+      <BasketPageHeader />
       <Typography view="heading-sm" as="h3">
         Items in your basket {count}. Total: {total} $.
       </Typography>

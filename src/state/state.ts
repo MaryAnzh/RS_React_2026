@@ -123,6 +123,6 @@ export const selectTotalPrice = (s: ShopState) =>
 
 export const selectTotalItemPrice = (s: ShopState, id: number) => {
   const item = s.items[id];
-  if (!item) return 0;
-  return item.product.price * item.quantity;
+  if (!item) return '0';
+  return (item.product.price * item.quantity).toFixed(2);
 };

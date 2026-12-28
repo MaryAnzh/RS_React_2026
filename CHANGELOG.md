@@ -471,3 +471,67 @@
 - **Decision & justification:** Keep the current behaviour: block the add button and show 0 in the tag. Justification (student's words): there is only one user, so blocking the add button and showing 0 is enough. This is the justification for the 2026-12-27 entry "+ blocked at zero stock".
 - **Concepts explained:** None.
 - **TODO:** Check in the basket card that the decrease button still works at zero stock (`disabled` on the controls vs. `disableDecrease`). Feedback for the disabled state is only opacity 0.8 (`src/components/ui/Button/styled-base.ts`, line 20).
+
+## 2026-12-28 — Order of work: E2E and selector tests before the popup
+
+- **Did:** Decision only. Order: E2E and selector tests first; the popup comes after them, only if time allows.
+- **Options considered:** Popup first vs. tests first. Criteria: TASK.md grading (the popup is not in Features 1–9, the tests are graded in Features 8 and 9) and the time left.
+- **Decision & justification:** Tests first, popup later. Justification (student's words): "за него баллы не дают, а времени пару часов" (the popup gives no points, and there are about two hours left).
+- **Concepts explained:** None.
+- **TODO:** Selector tests and E2E specs are next. Revisit the popup after them.
+
+## 2026-12-28 — Phase 7: popup implementation deferred
+
+- **Did:** Implementation status changed to deferred. No popup code exists in `src`.
+- **Options considered:** Build the popup now vs. after the tests vs. drop it. Criteria: time left and points in TASK.md.
+- **Decision & justification:** Deferred by student — revisit after the E2E and selector tests. Build the popup or drop the idea, depending on the time left.
+- **Concepts explained:** None.
+- **TODO:** Choose a native `<dialog>` or a custom component when the popup is built. Keep the direct-DOM rule in mind for any `showModal()` call made through a ref.
+
+## 2026-12-28 — D12: E2E network handling
+
+- **Did:** Decision only. E2E specs will stub the product API with `page.route` (the existing `e2e/api.mock.ts`). No E2E test will call the real API.
+- **Options considered:** Stub the API with `page.route` vs. hit the real API. Criteria: CI reliability (no network or rate limits) and what the spec proves (the cart behaviour, not the external service). Reading: `docs/README.md` → Playwright.
+- **Decision & justification:** Stub with mocks. Justification (student's words): "Реальный API нет смысла тестировать" (there is no point in testing the real API).
+- **Concepts explained:** None.
+- **TODO:** D12 scope is still open: whether reload is a separate scenario or part of "cart persists across navigation", the unfinished text of scenario 3 in `docs/PLAN.md`, and whether the theme toggle stays in the E2E list.
+
+## 2026-12-28 — Feature 5: theme is not saved to localStorage
+
+- **Did:** Decision only. The theme is not saved. After a reload it returns to light, as checked by the reset test in `e2e/themes.spec.ts`.
+- **Options considered:** Save the theme to `localStorage` vs. do not save it. Criteria: TASK.md Feature 5 has no persistence requirement, and Feature 7 requires persistence for the cart only.
+- **Decision & justification:** Not saved. Justification (student's words): "нет в задании" (it is not in the task).
+- **Concepts explained:** None.
+- **TODO:** Confirm the reload scope for D12: part of the navigation scenario in `e2e/cart.spec.ts`, or a separate scenario.
+
+## 2026-12-28 — E2E: removal from the basket
+
+- **Did:** Added the E2E test "removes a product from the basket" in `e2e/cart.spec.ts`.
+- **Options considered:** Add a removal scenario vs. skip it. Criteria: TASK.md Feature 3 requires users to add, remove and change the quantity of cart items (TASK.md, product list section).
+- **Decision & justification:** Add the test. Justification (student's words): "этого требует задание" (the task requires it).
+- **Concepts explained:** None.
+- **TODO:** `docs/PLAN.md` lists four E2E scenarios and does not include removal yet.
+
+## 2026-12-28 — D12: reload inside the navigation scenario
+
+- **Did:** Decision only. The reload check stays in the test "keeps the basket across navigation and reload" in `e2e/cart.spec.ts`. No separate reload test is written.
+- **Options considered:** Reload in the same test as navigation vs. a separate reload test. Criteria: what each test proves, and how easy the test is to read.
+- **Decision & justification:** Keep it as is. Justification (student's words): "удобство" (convenience).
+- **Concepts explained:** None.
+- **TODO:** Align the E2E list in `docs/PLAN.md` with this decision. Scenario 3 in the list is unfinished.
+
+## 2026-12-28 — Return format of `selectTotalItemPrice`
+
+- **Did:** Decision only. No code was written by the AI in this step.
+- **Options considered:** A number (current behaviour, `item.product.price * quantity`) vs. a string with two decimals (`toFixed(2)`, same as `selectTotalPrice`). Criteria: consistency with the price the user sees, and one return type for the selectors.
+- **Decision & justification:** Fixed (`toFixed(2)`) string. Justification (student's words): "унификация показанной цены" (unify the displayed price).
+- **Concepts explained:** None.
+- **TODO:** In `src/state/state.ts` the branch for a missing id still returns the number `0`, so the return type is `string | number`. The student decides how to resolve this. `src/state/tests/selectors.test.ts` still expects `20.5` and `0`; the student updates it to the new format. Re-run lint, tests and coverage after the change.
+
+## 2026-12-28 — Grade check against TASK.md
+
+- **Did:** Checked the implemented features against the points in `docs/TASK.md`. Results: F1 5, F2 15, F3 15, F4 15, F5 15, F6 5, F7 5, F8 10, F9 15. Total 100 of 100, if the checks below pass. No penalty found: no `any`, no `ts-ignore`, no direct state mutation, direct DOM only in `ThemeProvider.tsx`, no component library. Coverage run: statements 92.28%, branches 85.78%, functions 91.59%, lines 93.13%, above the 80% threshold. Lint: 0 warnings, 0 errors. Build passes. E2E: 6 tests passed in an earlier run.
+- **Options considered:** None. This is a verification record, not a decision.
+- **Decision & justification:** Not applicable to this entry.
+- **Concepts explained:** None.
+- **TODO:** Not yet confirmed: `src/state/tests/selectors.test.ts` still expects `0` and `20.5`, so it fails until the expectations match the string format. Husky hook present in `.husky/` (F1). PR link into the `state-management` branch (not `main`). Deploy link in the PR description (penalty −20 if missing). Re-run `pnpm run test` and `pnpm run e2e` after the test fix.

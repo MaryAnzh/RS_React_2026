@@ -1,7 +1,7 @@
 import type { Page, Route } from '@playwright/test';
 
 import type { ProductType } from '../src/types/api';
-import products from '../docs/api-data/all-products.json';
+import products from '../docs/api-data/all-products.json' with { type: 'json' };
 
 const API_ORIGIN = 'https://fakestoreapi.com';
 const CORS = { 'access-control-allow-origin': '*' };
