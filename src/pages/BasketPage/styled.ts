@@ -1,4 +1,5 @@
 import styled from '@emotion/styled';
+import { MEDIA_MAX_WIDTH } from '~components';
 
 export const BasketPageWrap = styled.section`
   width: 100%;
@@ -8,6 +9,19 @@ export const BasketPageWrap = styled.section`
   gap: var(--size-2);
   padding: var(--size-2);
   overflow: hidden;
+
+  @media ${MEDIA_MAX_WIDTH.MOBILE} {
+    padding: var(--size-1);
+    gap: var(--size-1);
+
+    h2 {
+      font-size: var(--size-3);
+    }
+    h3 {
+      font-size: var(--size-2);
+      font-weight: 300;
+    }
+  }
 `;
 
 export const BasketItems = styled.div`

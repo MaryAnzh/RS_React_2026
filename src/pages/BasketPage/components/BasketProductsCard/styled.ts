@@ -14,6 +14,8 @@ export const ProductsCardWrap = styled.article`
   @media ${MEDIA_MAX_WIDTH.MOBILE} {
     display: flex;
     flex-direction: column;
+    padding: var(--size-2);
+    gap: var(--size-1);
   }
 `;
 
@@ -29,11 +31,18 @@ export const CardImage = styled(Image)`
     height: 100%;
     object-fit: contain;
   }
+
+  @media ${MEDIA_MAX_WIDTH.MOBILE} {
+    height: 120px;
+  }
 `;
 
 export const ProductTitle = styled(Typography)`
   grid-column: 2 / 3;
   grid-row: 1 / 2;
+  @media ${MEDIA_MAX_WIDTH.MOBILE} {
+    font-size: var(--size-2);
+  }
 `;
 
 export const StockTag = styled(Typography)`
@@ -55,11 +64,21 @@ export const StockTag = styled(Typography)`
     font-weight: 700;
     font-size: var(--size-2);
   }
+
+  @media ${MEDIA_MAX_WIDTH.MOBILE} {
+    position: absolute;
+    top: var(--size-1);
+    right: var(--size-1);
+    font-size: var(--size-1-2);
 `;
 
 export const ProductDescription = styled(Typography)`
   grid-column: 2 / 4;
   grid-row: 2;
+
+  @media ${MEDIA_MAX_WIDTH.MOBILE} {
+    font-size: var(--size-1-2);
+  }
 `;
 
 export const ProductPrice = styled(Typography)`
@@ -75,4 +94,10 @@ export const Controls = styled(QuantityControl)`
 export const DeleteButton = styled(Button)`
   grid-column: 3 / 4;
   grid-row: 5;
+
+  @media ${MEDIA_MAX_WIDTH.MOBILE} {
+    position: absolute;
+    top: var(--size-1);
+    left: var(--size-1);
+  }
 `;
