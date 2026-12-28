@@ -17,7 +17,7 @@ const rootRoute = createRootRoute({
   loader: () => useShopStore.getState().loadProducts(),
 });
 
-const { PRODUCTS, BASKET, PRODUCT } = ROUTES;
+const { PRODUCTS, BASKET } = ROUTES;
 
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -27,16 +27,10 @@ const indexRoute = createRoute({
   },
 });
 
-const ProductRoute = createRoute({
+const ProductsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: PRODUCTS.path,
   component: Products,
-});
-
-const productDetailRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: PRODUCT.path,
-  component: () => <h2>{PRODUCT.name}</h2>,
 });
 
 const basketRoute = createRoute({
@@ -45,11 +39,6 @@ const basketRoute = createRoute({
   component: BasketPage,
 });
 
-export const routeTree = rootRoute.addChildren([
-  indexRoute,
-  ProductRoute,
-  productDetailRoute,
-  basketRoute,
-]);
+export const routeTree = rootRoute.addChildren([indexRoute, ProductsRoute, basketRoute]);
 
 export const createAppRouter = (history?: RouterHistory) => createRouter({ routeTree, history });

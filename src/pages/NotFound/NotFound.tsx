@@ -1,6 +1,4 @@
-import { Link } from '@tanstack/react-router';
-
-import { Icon, Typography } from '~components';
+import { Button, Typography } from '~components';
 import { GO_TO_CATALOG, PAGE_NOT_FOUND } from '~constants';
 
 import * as Style from './styled';
@@ -8,21 +6,13 @@ import * as Style from './styled';
 export function NotFoundPage() {
   return (
     <Style.NotFoundWrap>
-      <Typography as="p" view="body-md">
+      <Typography as="p" view="heading-lg">
         404
       </Typography>
       <Typography as="h2" view="heading-md">
         {PAGE_NOT_FOUND}
       </Typography>
-
-      <Style.LinkToCatalog>
-        <Link to="/">
-          <Icon iconName="arrow" />
-          <Typography as="span" view="body-md">
-            {GO_TO_CATALOG}
-          </Typography>
-        </Link>
-      </Style.LinkToCatalog>
+      <Button linkTo="/" text={GO_TO_CATALOG} colorVariant="PRIMARY" />
     </Style.NotFoundWrap>
   );
 }
