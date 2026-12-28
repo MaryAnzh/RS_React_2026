@@ -41,7 +41,7 @@ describe('cart selectors', () => {
 
     expect(selectTotalCount(state)).toBe(5);
     expect(selectTotalPrice(state)).toBe('31.00');
-    expect(selectTotalItemPrice(state, 1)).toBe(20.5);
+    expect(selectTotalItemPrice(state, 1)).toBe('20.50');
     expect(selectTotalItemPrice(state, 999)).toBe(0);
   });
 });
