@@ -4,6 +4,18 @@
 
 ---
 
+## Why the theme is in Context and the cart is in the store
+
+The theme (and other rarely changing global values, such as the site locale) is read by many components but changes rarely, so it fits React Context.
+
+Context has no selective subscription: when its value changes, every component that consumes it re-renders, even if it does not use the changed part.
+
+Context avoids prop drilling: a value is passed through the tree once, and any component that needs it can read it directly, without intermediate components receiving props they don't use.
+
+The cart changes constantly: item quantities, adding and removing items. Keeping it in Context would re-render every consumer on each change, which wastes resources. A store (Zustand) lets each component subscribe only to the data it reads, so unrelated components do not re-render.
+
+---
+
 ## How it works
 
 The app loads products from FakeStore API. Each time the catalog is loaded,
@@ -21,18 +33,6 @@ button is disabled when no more units are available.
 
 The app starts in dark mode. The switch in the header changes the theme;
 the selected theme is not saved between reloads.
-
-## Why the theme is in Context and the cart is in the store
-
-The theme (and other rarely changing global values, such as the site locale) is read by many components but changes rarely, so it fits React Context.
-
-Context has no selective subscription: when its value changes, every component that consumes it re-renders, even if it does not use the changed part.
-
-Context avoids prop drilling: a value is passed through the tree once, and any component that needs it can read it directly, without intermediate components receiving props they don't use.
-
-The cart changes constantly: item quantities, adding and removing items. Keeping it in Context would re-render every consumer on each change, which wastes resources. A store (Zustand) lets each component subscribe only to the data it reads, so unrelated components do not re-render.
-
----
 
 A pre-configured starter for **Task 3** of the RS School React course (AI era). You build a small
 **Mini-shop** — a product list, a cart with quantities and totals, and a light/dark theme switch — with a
