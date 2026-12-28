@@ -1,0 +1,1 @@
+export { validateProductsQuery } from './validateProductsQuery';

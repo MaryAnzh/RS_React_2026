@@ -23,7 +23,21 @@
     "noUncheckedSideEffectImports": true,
 
     /* Types available in tests + Vite config */
-    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"]
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
+    "paths": {
+      "~assets/*": ["./src/assets/*"],
+      "~constants": ["./src/constants"],
+      "~types": ["./src/types"],
+      "~context": ["./src/context"],
+      "~state": ["./src/state"],
+      "~hooks": ["./src/hooks"],
+      "~utils": ["./src/utils"],
+      "~api": ["./src/api"],
+      "~components": ["./src/components"],
+      "~layout": ["./src/layout"],
+      "~router": ["./src/router"],
+      "~pages": ["./src/pages"]
+    }
   },
   "include": ["src", "vitest.setup.ts", "vite.config.ts"]
 }

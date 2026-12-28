@@ -1,5 +1,39 @@
 # RS React — Task 3 starter (State Management + Context)
 
+## Deploy: https://react-state-t3-maryanzh.netlify.app
+
+---
+
+## Why the theme is in Context and the cart is in the store
+
+The theme (and other rarely changing global values, such as the site locale) is read by many components but changes rarely, so it fits React Context.
+
+Context has no selective subscription: when its value changes, every component that consumes it re-renders, even if it does not use the changed part.
+
+Context avoids prop drilling: a value is passed through the tree once, and any component that needs it can read it directly, without intermediate components receiving props they don't use.
+
+The cart changes constantly: item quantities, adding and removing items. Keeping it in Context would re-render every consumer on each change, which wastes resources. A store (Zustand) lets each component subscribe only to the data it reads, so unrelated components do not re-render.
+
+---
+
+## How it works
+
+The app loads products from FakeStore API. Each time the catalog is loaded,
+the app generates a simulated stock of 2–10 units per product.
+
+The cart is saved in `localStorage` and restored after a reload. The restored
+cart is compared with the current catalog:
+
+- If fewer units are available, the quantity is reduced and a warning is shown.
+- If a product is missing, it remains in the cart and is marked as unavailable.
+- Changes to a product's title, description, or price are shown to the user.
+
+Setting a product's quantity to zero removes it from the cart. The increase
+button is disabled when no more units are available.
+
+The app starts in dark mode. The switch in the header changes the theme;
+the selected theme is not saved between reloads.
+
 A pre-configured starter for **Task 3** of the RS School React course (AI era). You build a small
 **Mini-shop** — a product list, a cart with quantities and totals, and a light/dark theme switch — with a
 **global store** (Redux Toolkit or Zustand), **React Context** for the theme, unit tests, and
