@@ -23,7 +23,7 @@ export function Basket(rest: HTMLAttributes<HTMLDivElement>) {
           </Style.BasketCount>
         </Style.IconWrap>
         <Style.BasketPrice view="body-sm" as="span">
-          {total.toFixed(2)} $
+          {total} $
         </Style.BasketPrice>
       </Link>
     </Style.BasketWrap>

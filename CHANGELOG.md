@@ -415,3 +415,59 @@
 - **Decision & justification:** Block "+" at zero stock. Declined by student — chose this option, justification still owed.
 - **Concepts explained:** None.
 - **TODO:** Disabled state is only shown by opacity 0.8 (`src/components/ui/Button/styled-base.ts`, line 20). Behaviour for stock 0 with items already in the cart after reload is still open. The 5000 total limit is not implemented.
+
+## 2026-12-28 — Phase 7: what goes to localStorage
+
+- **Did:** `persist` middleware (name `shop-cart`) saves only `items` via `partialize` in `src/state/state.ts`. Products, status and cart notices are not saved. After a reload, `loadProducts` reconciles the restored items with the fresh API data.
+- **Options considered:** Persist the whole store vs. `items` only. Criteria: whether saved product data can go stale between visits, and whether the notices are needed after a reload.
+- **Decision & justification:** Save `items` only. Justification (student's words): the store imitates a real shop where the number of products changes, so saved products would be stale; notices are only needed after a reload with changes, so saving them adds nothing.
+- **Concepts explained:** `reconcileCart` runs after the fetch, caps quantities with `Math.min` and builds the notices.
+- **TODO:** Rehydrate plus reconcile is covered in `src/state/tests/state.test.ts`. Re-check when the tests are written at the end.
+
+## 2026-12-28 — Phase 7: name of the cart-removal helper
+
+- **Did:** Renamed `withoutItem` to `deleteItemFromCart` in `src/state/state.ts`.
+- **Options considered:** Keep `withoutItem` vs. a name that says what the function does.
+- **Decision & justification:** `deleteItemFromCart`. Justification (student's words): a clearer name, it sounds more understandable.
+- **Concepts explained:** The helper returns a copy of the state without the item, so the store is not mutated and Zustand gets a new reference.
+- **TODO:** None.
+
+## 2026-12-28 — Phase 7: formatting money in selectors
+
+- **Did:** `toFixed(2)` moved from the UI into the selectors in `src/state/state.ts`. `selectTotalPrice` returns a formatted string. `selectTotalItemPrice` was added for the cost of one cart line. `selectTotalCount` no longer formats.
+- **Options considered:** Format in the component vs. format once in the selector. Criteria: how many places repeat the formatting, and whether the UI should only render.
+- **Decision & justification:** Format once in the selector; the UI only renders. Justification (student's words): so the code is not repeated, the value is fixed once, and the UI just renders it.
+- **Concepts explained:** None.
+- **TODO:** `selectTotalPrice` returns a string while `selectTotalItemPrice` returns a number. Decide whether the two should follow the same rule. Check how the line price is formatted in `BasketProductsCard.tsx`. Selector tests are not written yet (see the tests entry).
+
+## 2026-12-28 — Phase 7: product details as a popup
+
+- **Did:** Decision only. The separate product details page is removed from the plan; product details will open in a popup (dialog).
+- **Options considered:** Separate product details page vs. popup. Criteria: TASK.md (Features 1–9) has no details-page requirement, so this is a UI choice.
+- **Decision & justification:** Popup. Justification (student's words): "хочу попробовать компонент Диалог в React" (she wants to try the Dialog component in React).
+- **Concepts explained:** None.
+- **TODO:** Choose how to build it: a native `<dialog>` or a custom component. Component libraries are not allowed (TASK.md penalties). Check the direct-DOM rule for any `showModal()` call made through a ref.
+
+## 2026-12-28 — Tests: order of work
+
+- **Did:** Decision only. Writing the remaining tests is moved to the end of the work.
+- **Options considered:** Write tests with each feature vs. at the end of the work. Criteria: TASK.md Feature 8 (unit) and Feature 9 (E2E) are graded.
+- **Decision & justification:** Declined by student — chose tests at the end. Justification still owed (student: "Так решил студент, обосновывать не буду").
+- **Concepts explained:** None.
+- **TODO:** Selector tests and E2E specs for add to cart, change quantity, cart persistence across reload, and navigation are not written yet. Revisit before finishing.
+
+## 2026-12-28 — Phase 7: 5000 order total limit
+
+- **Did:** Not implemented. No check for the 5000 total exists in `src`.
+- **Options considered:** Implement the 5000 total limit vs. leave it out. Criteria: whether TASK.md requires it, and how much time is left.
+- **Decision & justification:** Not implemented. Justification (student's words): it is not in TASK.md and there is no time.
+- **Concepts explained:** None.
+- **TODO:** The 10-per-item limit from the 2026-12-27 order-limits entry is still open. Stock already caps quantity at 10, so decide whether the fixed limit is removed.
+
+## 2026-12-28 — Phase 7: "+" at zero stock, including items already in the cart
+
+- **Did:** Decision that matches the current code. In `ProductsCard`, "+" is disabled at zero stock. In `BasketProductsCard`, the controls are disabled when `inStock <= 0`, and the stock tag shows 0. This also answers the open question from the 2026-12-27 entries about stock 0 after reload.
+- **Options considered:** Keep "+" blocked at zero stock and show 0 in the tag vs. other behaviour, such as removing the item or showing a message. Criteria: TASK.md requirements and the number of users.
+- **Decision & justification:** Keep the current behaviour: block the add button and show 0 in the tag. Justification (student's words): there is only one user, so blocking the add button and showing 0 is enough. This is the justification for the 2026-12-27 entry "+ blocked at zero stock".
+- **Concepts explained:** None.
+- **TODO:** Check in the basket card that the decrease button still works at zero stock (`disabled` on the controls vs. `disableDecrease`). Feedback for the disabled state is only opacity 0.8 (`src/components/ui/Button/styled-base.ts`, line 20).

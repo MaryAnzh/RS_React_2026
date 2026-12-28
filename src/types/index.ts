@@ -12,3 +12,4 @@ export type {
   ApiResponseType,
   ProductsParamsPayloadType,
 } from './api';
+export type { NoticeType } from './state';

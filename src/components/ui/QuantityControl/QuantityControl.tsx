@@ -6,13 +6,20 @@ import type { QuantityControlProps } from './types';
 export function QuantityControl({
   quantity,
   disabled,
+  disableDecrease,
   onAdd,
   onRemove,
   ...rest
 }: QuantityControlProps) {
   return (
     <Style.QuantityWrap {...rest}>
-      <Button text="-" colorVariant="PRIMARY" aria-label="Decrease quantity" onClick={onRemove} />
+      <Button
+        text="-"
+        colorVariant="PRIMARY"
+        aria-label="Decrease quantity"
+        onClick={onRemove}
+        disabled={disableDecrease}
+      />
       <Typography as="span" view="body-md">
         {quantity}
       </Typography>

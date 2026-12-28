@@ -161,8 +161,8 @@ E2E 4. Theme toggle
 
 ## Phase 4 — Base UI kit
 
-- [ ] Bring the UI kit into `components/ui` (Typography, Icon, Button, Image, …), using the theme tokens from Phase 3. Adapt it to the rules: TypeScript, no `any`, no component libraries, function components only
-- [ ] Unit tests for kit components that contain logic. Do not test trivial rendering [D11]
+- [x] Bring the UI kit into `components/ui` (Typography, Icon, Button, Image, …), using the theme tokens from Phase 3. Adapt it to the rules: TypeScript, no `any`, no component libraries, function components only
+- [x] Unit tests for kit components that contain logic. Do not test trivial rendering [D11]
 
 ## Phase 5 — Products API
 
@@ -188,19 +188,22 @@ E2E 4. Theme toggle
 
 ## Phase 7 — Store and product list
 
-- [ ] Set up the store with the library from D6 [D6]
-- [ ] Cart state: add, remove, change quantity. Updates go only through actions or `set`, never direct mutation [D7]
-- [ ] Derived selectors for item count and total.
+- [x] Set up the store with the library from D6 [D6]
+- [x] Cart state: add, remove, change quantity. Updates go only through actions or `set`, never direct mutation [D7]
+- [x] Derived selectors for item count and total.
 - [ ] Product list renders from the `api` layer, with loading and error states [D5]
-- [ ] Components subscribe only to the slice they read (partial updates) [D6, D7]
+      Частично изменено:
+      API -- превая загрузка, дальше используем стор
+      Обоснование: в задание написано, что данные хранятся в стор
+- [x] Components subscribe only to the slice they read (partial updates) [D6, D7]
 - [ ] Check that adding an item does not re-render unrelated UI, using the method you chose in D11 [D11]
 - [ ] Unit tests for actions and selectors, with a store reset between tests [D11]
 
 ## Phase 8 — Cart UI and summary flyout
 
-- [ ] Add-to-cart button on product cards, quantity controls, remove action [D7]
-- [ ] Sticky cart summary with item count and total [D10]
-- [ ] Verify that cart contents and the summary survive navigation [D10]
+- [x] Add-to-cart button on product cards, quantity controls, remove action [D7]
+- [x] Sticky cart summary with item count and total [D10]
+- [x] Verify that cart contents and the summary survive navigation [D10]
 - [ ] Component tests for the cart UI [D11]
 
 ## Phase 9 — Cart persistence
@@ -211,8 +214,8 @@ E2E 4. Theme toggle
 ## Phase 10 — Rationale, coverage, E2E
 
 - [ ] Decide D12 (E2E scope and network handling). Can wait until Phase 10 [D12]
-- [ ] Write the context-vs-store rationale in `README.md` (Feature 6) in your own words. The coach reviews it but does not write it [D8]
-- [ ] `pnpm coverage`: statements at least 80%. Add tests for real behavior gaps, not just for coverage numbers
+- [x] Write the context-vs-store rationale in `README.md` (Feature 6) in your own words. The coach reviews it but does not write it [D8]
+- [x] `pnpm coverage`: statements at least 80%. Add tests for real behavior gaps, not just for coverage numbers
 - [ ] Write Playwright specs in `e2e/` for: add to cart, change quantity, cart persists across navigation, cart persists across reload, theme toggle [D12]
 - [ ] Stub the product API with `page.route` if D12 chose that. Start each test with a clean `localStorage` [D12]
 - [ ] Run `pnpm build && pnpm preview`, then `pnpm e2e` headless and green
@@ -231,11 +234,12 @@ E2E 4. Theme toggle
 
 ## Phase 12 — Deploy and PR
 
-- [ ] Deploy to the host from D13. This is the last phase, so routing is already in place [D13]
-- [ ] On the deployed site, check that a direct link and a page reload work for each route (SPA fallback) [D10, D13]
-- [ ] Add the live link to the PR description
+- [x] Deploy to the host from D13. This is the last phase, so routing is already in place [D13]
+- [x] On the deployed site, check that a direct link and a page reload work for each route (SPA fallback) [D10, D13]
+- [x] Add the live link to the PR description
 - [ ] Reconcile `CHANGELOG.md`: every decision point has a status (choice with justification, Deferred, or Declined)
 - [ ] Push `state-management_{github-account}` and open the PR into `state-management`, never into `main`
 
 26/12 - 127
 27/12 - 167
+28/12 - 202
